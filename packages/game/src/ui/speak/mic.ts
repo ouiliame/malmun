@@ -4,7 +4,7 @@ type Maker = (new () => Rec) & { available?(o: { langs: string[]; processLocally
 const Make = ((window as never as Record<string, unknown>).SpeechRecognition ?? (window as never as Record<string, unknown>).webkitSpeechRecognition) as Maker | undefined;
 const KEY = 'growing-up/voice';
 export const mic = {
-  /** An artifact's frame gives no microphone. */ can: !!Make && !(window as { claude?: { use?: unknown } }).claude?.use, here: false, on: false, rec: null as Rec | null,
+  /** An artifact's frame gives no microphone, and a page shared with strangers (data-shared) does without it until it has been tried. */ can: !!Make && !(typeof document !== 'undefined' && 'shared' in document.documentElement.dataset) && !(window as { claude?: { use?: unknown } }).claude?.use, here: false, on: false, rec: null as Rec | null,
   allowed: () => { try { return localStorage.getItem(KEY) === 'yes'; } catch { return false; } }, allow() { try { localStorage.setItem(KEY, 'yes'); } catch { /* Asked again next time. */ } },
   /** True when this browser can do it without sending anything away. */
   async local(): Promise<boolean> { try { this.here = (await Make?.available?.({ langs: ['ko-KR'], processLocally: true })) === 'available'; } catch { this.here = false; } return this.here; },

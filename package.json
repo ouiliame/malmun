@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "scripts": {
+    "site": "bun run --cwd packages/game build && bun scripts/pages.ts",
     "start": "bun run --cwd apps/yunpo start",
     "yunpo": "bun run --cwd apps/yunpo start",
     "clervanne": "bun run --cwd apps/clervanne start",

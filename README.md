@@ -10,7 +10,7 @@
 [![Gemma 4, on your own computer](https://img.shields.io/badge/Gemma_4-runs_locally-2e7d5b)](#local-models)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-cf4a22)](#current-state)
 
-[**Watch the trailer**](https://github.com/ouiliame/malmun/releases/tag/v0.1) · [**Play it**](#play-it) · [**Vision**](#vision) · [**All seven projects**](#projects)
+[**▶ Play now**](https://ouiliame.github.io/malmun/) · [**Watch the trailer**](https://github.com/ouiliame/malmun/releases/tag/v0.1) · [**Run it yourself**](#play-it) · [**Vision**](#vision) · [**All seven projects**](#projects)
 
 <a href="https://github.com/ouiliame/malmun/releases/tag/v0.1"><img src="assets/trailer.webp" alt="Scenes from the trailer: a small child picks the word for bread, says no to a boy, and grows up on one street" width="760"></a>
 
@@ -19,6 +19,8 @@
 Malmun is an early experiment in learning a language by living a simulated life in it. You wake up as a five-year-old in a Korean harbor town. You get hungry, ask for breakfast, walk to kindergarten and make friends, and the people around you answer what you say.
 
 말문이 트이다 is what Koreans say when a child begins to talk. The [70-second trailer](https://github.com/ouiliame/malmun/releases/tag/v0.1) was filmed inside the game and shows a whole life. Today you can play ages five and six.
+
+**[Play it in your browser](https://ouiliame.github.io/malmun/)**, or arrive as an adult in [Clervanne](https://ouiliame.github.io/malmun/clervanne/) or [Port-Salvane](https://ouiliame.github.io/malmun/port-salvane/). It works best on a computer. The online copy has no AI model behind it, so people answer with lines written into the game.
 
 ## Projects
 
@@ -79,7 +81,7 @@ My agents came up with this while they were looking through my journals. I've be
 
 They also found something I disliked about learning languages. I wanted to reach a native level, and I always felt inferior. To get there I had to push myself into social situations that you'd almost never end up in when you're learning a second language. A native speaker went through those situations as a kid, without choosing to.
 
-I gave Claude Opus 5.6 a handful of prompts, and it built the first version overnight. I'm still surprised that worked. The game is rough, and this is the worst it will ever be.
+I gave Claude Opus 5.6 a handful of prompts, and it built the first version overnight. I'm still surprised that worked. The game is rough, and this is the worst it will ever be. I'm sure what comes out of a night like that will be different next year.
 
 ## Vision
 
@@ -204,7 +206,7 @@ This is highly experimental.
 
 ## Play it
 
-Install [Bun](https://bun.sh), then:
+[Play it online](https://ouiliame.github.io/malmun/), or run it yourself. Install [Bun](https://bun.sh), then:
 
 ```sh
 git clone https://github.com/ouiliame/malmun
