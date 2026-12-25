@@ -1,0 +1,12 @@
+{
+  "name": "clervanne",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "PORT=${PORT:-4350} BRAIN=none bun ../../packages/game/server/index.ts --town clervanne"
+  },
+  "dependencies": {
+    "@malmun/game": "workspace:*"
+  }
+}

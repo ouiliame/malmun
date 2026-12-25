@@ -10,7 +10,7 @@
 [![Gemma 4, on your own computer](https://img.shields.io/badge/Gemma_4-runs_locally-2e7d5b)](#local-models)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-cf4a22)](#current-state)
 
-[**Watch the trailer**](https://github.com/ouiliame/malmun/releases/tag/v0.1) · [**Play it**](#play-it) · [**Vision**](#vision) · [**All five projects**](#projects)
+[**Watch the trailer**](https://github.com/ouiliame/malmun/releases/tag/v0.1) · [**Play it**](#play-it) · [**Vision**](#vision) · [**All seven projects**](#projects)
 
 <a href="https://github.com/ouiliame/malmun/releases/tag/v0.1"><img src="assets/trailer.webp" alt="Scenes from the trailer: a small child picks the word for bread, says no to a boy, and grows up on one street" width="760"></a>
 
@@ -22,15 +22,33 @@ Malmun is an early experiment in learning a language by living a simulated life 
 
 ## Projects
 
-This repository holds the main game and four smaller experiments, each about a different way into a language.
+### The towns
+
+Three invented towns, each a place to live in one language. About a thousand people live in each one.
 
 <table>
 <tr><td colspan="2" align="center">
-<a href="apps/malmun"><img src="assets/yunpo.webp" alt="A child and her mother walk hand in hand past cherry trees in Yunpo" width="100%"></a><br>
-<b><a href="apps/malmun">Malmun</a></b> · Korean and French<br>
-Grow up in a Korean town, or arrive as an adult in one of three towns. The trailer's film code is in here too.<br>
-<code>bun start</code>
+<a href="apps/yunpo"><img src="assets/yunpo.webp" alt="A child and her mother walk hand in hand past cherry trees in Yunpo" width="100%"></a><br>
+<b><a href="apps/yunpo">Yunpo 윤포</a></b> · 🇰🇷 Korean harbor town<br>
+Grow up here from age five: breakfast on the floor, kindergarten, a dog named Kong, and a boy who takes your toy car. You can also arrive as an adult.<br>
+<code>bun run yunpo</code>
 </td></tr>
+<tr><td width="50%" align="center" valign="top">
+<a href="apps/clervanne"><img src="assets/clervanne.webp" alt="A traveler with a suitcase in front of timber-framed houses in Clervanne" width="100%"></a><br>
+<b><a href="apps/clervanne">Clervanne</a></b> · 🇫🇷 French river town<br>
+You step off the train with a suitcase and €310. Find a room, a meal and a job, and work out who to call <i>tu</i>.<br>
+<code>bun run clervanne</code>
+</td><td width="50%" align="center" valign="top">
+<a href="apps/port-salvane"><img src="assets/port-salvane.webp" alt="A traveler by the canal in front of painted houses in Port-Salvane" width="100%"></a><br>
+<b><a href="apps/port-salvane">Port-Salvane</a></b> · 🇫🇷 French Mediterranean port<br>
+A canal town with a fish auction, where quarrels are settled by jousting from boats.<br>
+<code>bun run port-salvane</code>
+</td></tr>
+</table>
+
+### Other ways into a language
+
+<table>
 <tr><td width="50%" align="center" valign="top">
 <img src="assets/language-island.webp" alt="A woodblock-print beach at dawn with a broken boat" width="100%"><br>
 <b><a href="apps/language-island">Language Island</a></b> · an invented language<br>
@@ -112,17 +130,19 @@ You can walk anywhere in town with a controller, a keyboard or a phone. I want t
 
 ## Towns and languages
 
-![The three towns from above: Yunpo, Clervanne and Port-Salvane](apps/malmun/docs/towns.jpg)
+![The three towns from above: Yunpo, Clervanne and Port-Salvane](packages/game/docs/towns.jpg)
 
-All three towns are invented. About a thousand people live in each one, with homes, jobs and families.
+People in each town have homes, jobs and families, and they go on with their day when you aren't there.
 
 | Town | Language | What you can play |
 |---|---|---|
-| **Yunpo (윤포)**, a Korean harbor town | Korean | The childhood, or arriving as an adult |
-| **Clervanne**, a French river town | French | Arriving as an adult |
-| **Port-Salvane**, a French town on the Mediterranean | French | Arriving as an adult |
+| [**Yunpo (윤포)**](apps/yunpo) | Korean | The childhood, or arriving as an adult |
+| [**Clervanne**](apps/clervanne) | French | Arriving as an adult |
+| [**Port-Salvane**](apps/port-salvane) | French | Arriving as an adult |
 
-[Arriving as an adult](apps/malmun/docs/towns.md) is the earlier game that the childhood grew out of. You step off a train with a suitcase and have to find a room, food and work.
+![A woman in Clervanne answers a traveler who is looking for a room](assets/clervanne-talk.webp)
+
+When you arrive as an adult, nobody knows you. You type what you want to say or build it from suggestions, and people act on it. Tell somebody you're looking for a room and they send you to the housing agency.
 
 I'd like every language to have its own childhood, with its own family, school and trouble, because growing up in France is different from growing up in Korea. The French childhood isn't made yet. Chinese comes after that.
 
@@ -132,7 +152,7 @@ I want the people in Malmun to run on your own computer. You should be able to s
 
 | Part | Today | Where it's going |
 |---|---|---|
-| **What people say** | Most replies are written in the game. When you say something nobody wrote a reply for, Gemma 4 12B answers on your own graphics card in one to two seconds. | A local model that knows each person's character and history well enough to carry long conversations |
+| **What people say** | Most replies are written in the game. In the Korean childhood, when you say something nobody wrote a reply for, Gemma 4 12B answers on your own graphics card in one to two seconds. The French towns don't use a model yet. | A local model that knows each person's character and history well enough to carry long conversations |
 | **Hearing you** | You can type, pick a sentence, or use a microphone button that relies on your browser. Some browsers send that audio to the company that makes them. The button hasn't been tested. | A local speech-to-text model, so you can talk out loud and nothing leaves your computer |
 | **Their voices** | Your browser's Korean voice if it has one, or a simple voice made by the game. | A local voice model that gives everybody their own voice, with a mood and an age |
 
@@ -171,15 +191,15 @@ This is highly experimental.
 
 | | |
 |---|---|
-| ![Choosing what to say to your mother at breakfast](apps/malmun/shots/02-what-to-say.jpg) | ![The family eats breakfast on the floor](apps/malmun/shots/03-breakfast.jpg) |
+| ![Choosing what to say to your mother at breakfast](packages/game/shots/02-what-to-say.jpg) | ![The family eats breakfast on the floor](packages/game/shots/03-breakfast.jpg) |
 | **Say what you want for breakfast.** Pick a sentence, build one, or type in Korean or English. | **Eat with your family.** |
-| ![Walking to kindergarten holding your mother's hand](apps/malmun/shots/04-hand-in-hand.jpg) | ![A crayon diary page about a boy who took your toy car](apps/malmun/shots/09-picture-diary.jpg) |
+| ![Walking to kindergarten holding your mother's hand](packages/game/shots/04-hand-in-hand.jpg) | ![A crayon diary page about a boy who took your toy car](packages/game/shots/09-picture-diary.jpg) |
 | **Walk to kindergarten**, or run off. | **Read your diary.** It draws what happened to you that day. |
 
 - A day takes about 45 minutes, and English can be switched on or off at any time.
 - Age five has been played through for a few days. Age six has only been run in tests.
 - Ages eight and up aren't made. The adult game is separate, so you can't grow from one into the other yet.
-- No native speaker has checked the Korean or the French. [These lines](apps/malmun/docs/native-speakers.md) are the ones to check first.
+- No native speaker has checked the Korean or the French. [These lines](packages/game/docs/native-speakers.md) are the ones to check first.
 - Nobody has tried it with a real Xbox controller, on a phone or on an ordinary laptop.
 
 ## Play it
@@ -193,7 +213,9 @@ bun install
 bun start
 ```
 
-Open `http://127.0.0.1:4340` in Chrome and press **Wake up**. It has only been tested on Linux with an RTX 3090.
+`bun start` opens Yunpo at `http://127.0.0.1:4340`. Open it in Chrome and press **Wake up**.
+
+To play in French, run `bun run clervanne` or `bun run port-salvane` and open the address it prints. It has only been tested on Linux with an RTX 3090.
 
 <details>
 <summary><b>Controls</b></summary>
@@ -215,38 +237,41 @@ On a phone, the left thumb walks, the right thumb looks, and the actions are but
 
 </details>
 
-The four smaller projects run on any recent computer with a browser. Each command in [Projects](#projects) builds one and prints its address.
+The four smaller projects need only a recent browser. Each command in [Projects](#projects) builds one and prints its address.
 
 ## Code
 
 ```
 malmun/
 ├── apps/
-│   ├── malmun/            the game
-│   │   ├── src/           childhood, languages, towns and the people in them
-│   │   ├── server/        serves the game and talks to the local model
-│   │   ├── film/          the trailer: one file for each shot
-│   │   └── tests/
-│   ├── language-island/
-│   ├── pongdang/
-│   ├── baat-pal/
-│   └── white-horse/
-└── package.json           Bun workspaces
+│   ├── yunpo/             Korean: grow up, or arrive as an adult
+│   ├── clervanne/         French
+│   ├── port-salvane/      French
+│   ├── language-island/   an invented language
+│   ├── pongdang/          Korean sound words
+│   ├── baat-pal/          Cantonese to Korean
+│   └── white-horse/       Classical Chinese
+└── packages/
+    └── game/              what the three towns run on
+        ├── src/           towns, people, languages and the childhood
+        ├── server/        serves a town and talks to the local model
+        ├── film/          the trailer: one file for each shot
+        └── tests/
 ```
 
 | Command | |
 |---|---|
-| `bun start` | Play the main game |
-| `bun run dev` | Work on it with live reload |
+| `bun start` | Play Yunpo |
+| `bun run dev` | Work on the towns with live reload |
 | `bun run build` | Build every project |
-| `bun run test` | Test every project. The main game takes several minutes |
+| `bun run test` | Test every project. The towns take several minutes |
 | `bun run check` | Check types |
 
-To change the game, start with the [development notes](apps/malmun/docs/development.md). To shoot a scene of the trailer, read the [film guide](apps/malmun/film/README.md). It also needs Node 24, ffmpeg and an NVIDIA card.
+To change the game, start with the [development notes](packages/game/docs/development.md). To shoot a scene of the trailer, read the [film guide](packages/game/film/README.md). It also needs Node 24, ffmpeg and an NVIDIA card.
 
 ## Help wanted
 
-- **Korean and French speakers.** No native speaker has checked the lines yet. If one sounds wrong, open an issue with the line and what a real person would say. [Start with these](apps/malmun/docs/native-speakers.md).
+- **Korean and French speakers.** No native speaker has checked the lines yet. If one sounds wrong, open an issue with the line and what a real person would say. [Start with these](packages/game/docs/native-speakers.md).
 - **Childhood memories.** What happened to you growing up that a language class would never cover? Open an issue and tell the story.
 - **Players.** Tell me where it stopped feeling real.
 

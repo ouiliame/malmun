@@ -4,11 +4,15 @@
   "type": "module",
   "packageManager": "bun@1.5.0",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
   "scripts": {
-    "start": "bun run --cwd apps/malmun start",
-    "dev": "bun run --cwd apps/malmun dev",
+    "start": "bun run --cwd apps/yunpo start",
+    "yunpo": "bun run --cwd apps/yunpo start",
+    "clervanne": "bun run --cwd apps/clervanne start",
+    "port-salvane": "bun run --cwd apps/port-salvane start",
+    "dev": "bun run --cwd packages/game dev",
     "island": "bun run --cwd apps/language-island build && bun scripts/serve.ts apps/language-island/dist",
     "pongdang": "bun scripts/serve.ts apps/pongdang/dist",
     "baat-pal": "bun run --cwd apps/baat-pal build && bun scripts/serve.ts apps/baat-pal/dist",

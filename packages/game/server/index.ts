@@ -2,6 +2,8 @@
  *  PORT=4340 HOST=127.0.0.1 · BRAIN=gemma|kanana|ax|none, or http://localhost:… of a server that already runs. Without a model it still serves the whole game. */
 import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from 'node:fs'; import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'; import { execFileSync } from 'node:child_process'; import { dirname, extname, join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
 import type { Ask, Reply } from '../src/brain/contract'; import { start, think, warm, type Brain } from './model.ts';
+const TOWN = process.argv.includes('--town') ? process.argv[process.argv.indexOf('--town') + 1] : '';
+if (TOWN && !['clervanne', 'salvane', 'yunpo'].includes(TOWN)) { console.log(`There is no town '${TOWN}'. Choose clervanne, salvane or yunpo.`); process.exit(1); }
 const DIST = process.env.DIST ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'dist'), PORT = Number(process.env.PORT ?? 4340), HOST = process.env.HOST ?? '127.0.0.1';
 // Built on the first start, whenever a source file is newer than the build, and after `npm start -- --build`.
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), built = join(DIST, 'index.html'), stale = (): boolean => { const at = statSync(built).mtimeMs; return ['index.html', 'vite.config.ts', 'src'].some(f => (statSync(join(root, f)).isDirectory() ? (readdirSync(join(root, f), { recursive: true }) as string[]).map(x => join(root, f, x)) : [join(root, f)]).some(x => { const s = statSync(x); return s.isFile() && s.mtimeMs > at; })); };
@@ -23,6 +25,8 @@ const server = createServer((q, r) => void (async () => {
     const a = await body(q) as Ask, key = JSON.stringify([a.text, a.scene[0], a.voices.map(v => [v.name, v.deeds, v.meant]), a.talk.slice(-2), a.asked, a.after, a.memory]), had = kept.get(key), gone = new AbortController(); if (had) return json(r, 200, had); r.on('close', () => gone.abort()); asking++;
     try { const t = performance.now(), d = await think(brain, a, gone.signal); if (process.env.BRAIN_LOG) console.log(Math.round(performance.now() - t), 'ms', a.text, JSON.stringify(d)); if (d) { kept.set(key, d); if (kept.size > 400) kept.delete(kept.keys().next().value!); } return json(r, 200, d); } finally { asking--; }
   }
+  // `--town clervanne` opens that town and no other.
+  if (TOWN && path === '/' && !new URL(q.url ?? '/', 'http://x').searchParams.has('town')) { r.writeHead(302, { location: `/?town=${TOWN}`, 'cache-control': 'no-store' }).end(); return; }
   const f = join(DIST, path === '/' ? 'index.html' : path); if (!f.startsWith(DIST) || !existsSync(f) || !statSync(f).isFile()) { r.writeHead(404).end(); return; }
   r.writeHead(200, { 'content-type': MIME[extname(f)] ?? 'application/octet-stream', 'cache-control': f.endsWith('.html') ? 'no-store' : 'max-age=3600' });
   // The page learns here that somebody can think. Opened from anywhere else it never asks.

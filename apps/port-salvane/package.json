@@ -1,0 +1,12 @@
+{
+  "name": "port-salvane",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "PORT=${PORT:-4351} BRAIN=none bun ../../packages/game/server/index.ts --town salvane"
+  },
+  "dependencies": {
+    "@malmun/game": "workspace:*"
+  }
+}

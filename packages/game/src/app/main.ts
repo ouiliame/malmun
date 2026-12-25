@@ -13,6 +13,8 @@ const root = document.getElementById('app')!, ask = new URLSearchParams(location
 /** Lets the browser draw what was just put on the page. */
 const breath = () => new Promise<void>(r => requestAnimationFrame(() => setTimeout(r)));
 async function pick(): Promise<Choice> {
+  // One town and nothing else, as apps/clervanne and apps/port-salvane open it: the life kept there goes on, and &new begins another.
+  const only = ask.get('town') as Town | null; if (only && TOWNS[only]) return { town: only, city: TOWNS[only].city, seed: TOWNS[only].seed('one'), again: !ask.has('new') && !!(await noteOf(only).catch(() => null)), say() {}, lift() {} };
   // For pictures and tests: ?city=yunpo skips the choice, ?at=20.5 sets the hour, ?webgl forces WebGL 2, ?seed=two lays out another city.
   const want = ask.get('city') as CityId | null, seed = ask.get('seed') ?? 'one';
   if (want === 'yunpo' || want === 'clervanne') return { town: seed.startsWith('salvane') ? 'salvane' : want, city: want, seed, again: false, say() {}, lift() {} };
@@ -23,7 +25,7 @@ async function pick(): Promise<Choice> {
 /** For pictures and tests: ?child begins at once, &name=, &sex=f. */
 async function first(): Promise<Start> {
   if (ask.has('child')) return { kind: 'child', beginning: { how: 'child', name: ask.get('name') ?? '하루', sex: ask.get('sex') === 'f' ? 'f' : 'm' }, again: false, say() {}, lift() {} };
-  if (ask.has('city') || sessionStorage.getItem('living-cities/back')) return { kind: 'arrive' }; const n = await noteOf('child').catch(() => null); return chooseStart(root, n ? `day ${Math.max(1, Math.floor(n.now / 86400) - 14)}` : null);
+  if (ask.has('city') || ask.has('town') || sessionStorage.getItem('living-cities/back')) return { kind: 'arrive' }; const n = await noteOf('child').catch(() => null); return chooseStart(root, n ? `day ${Math.max(1, Math.floor(n.now / 86400) - 14)}` : null);
 }
 async function grow(s: Extract<Start, { kind: 'child' }>) {
   document.documentElement.lang = 'ko'; s.say('Yunpo is waking up', 0.15); await breath(); const kept = s.again ? await lifeOf('child') : null, trial = ask.has('child') && !ask.has('keep'), sim = kept ? Sim.load(kept, modules) : new Sim('yunpo', 'one', modules, s.beginning); if (ask.has('at')) sim.now = Math.floor(sim.now / 86400) * 86400 + Number(ask.get('at')) * 3600;

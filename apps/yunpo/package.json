@@ -1,0 +1,12 @@
+{
+  "name": "yunpo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "bun ../../packages/game/server/index.ts"
+  },
+  "dependencies": {
+    "@malmun/game": "workspace:*"
+  }
+}
