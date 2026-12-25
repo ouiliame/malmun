@@ -1,0 +1,30 @@
+import { cos, hands, lerp, P, shot, sin, smooth, spring, Strokes, type V3 } from '../rig';
+import { ASK, PALM } from './_ask';
+import { beats, HER, WEARS } from './_film';
+import { eyes, isRed, repaint, sunOn, whole } from './_little';
+/** The palm in the middle of the picture is somebody else's now. Doyun wants the car, and he asks for it with the word she used two pictures ago. It is her turn to answer. She knows what the word means, and she takes the car home to her chest. 08 begins on the last frame. */
+export default shot({ id: '07c-pretty', idea: 'who you ask decides how you ask, and now you are asked', seconds: beats(1.5) + 0.1, setting: { ticks: 48, ...HER, month: 4, weekday: 1, hour: 10.9, alone: true, before: 1 }, play(s) {
+  const K = s.sim.service('house').kindergarten, R = s.within(K), { me } = s, him = s.who('doyun'), at0 = R.put(4.0, 2.2, Math.PI / 2), yaw = at0.yaw, f: V3 = [sin(yaw), 0, cos(yaw)], r: V3 = [-f[2], 0, f[0]], at = (a: number, b: number, u: number): V3 => [at0.x + f[0] * a + r[0] * b, at0.y! + u, at0.z + f[2] * a + r[2] * b], dir = (a: number, b: number, u: number): V3 => [f[0] * a + r[0] * b, u, f[2] * a + r[2] * b];
+  sunOn(s, K, [4.5, 0.6, 2.2], { aside: -0.35, up: 0.75, half: 0.42, tall: 1.5, n: 2, gap: 0.12, sun: 1.7, shade: 0.76 }); s.lamp(at(0.95, 0.95, 1.05), 0xffe0c0, 2.8, 2.2);
+  const ASKS = 0.12, SEES = 0.3, HUG = 0.4, DONE = 0.62;
+
+  // ---------- she has it, and has eyes for nothing else ----------
+  me.put({ ...at0, yaw: yaw - 0.55 }).wears(WEARS.five).hair('bob').look(() => car.group.position.toArray() as V3).look(him, SEES).feel({ smile: 1, joy: 0.75, lift: 0.7, open: 0.15 }).feel({ smile: 0.1, joy: 0, lift: 0.9, open: 0.12 }, SEES, 9).feel({ worry: -0.95, smile: -0.35, lift: -0.35, open: 0 }, HUG + 0.04, 9); eyes(s, me, [SEES - 0.04]);
+  const mine = hands(s, me), hug = (t: number) => { const k = spring(t - HUG, 2.5, 0.22); return t < HUG ? -0.06 * smooth(HUG - 0.1, HUG, t) : k; }, low: V3 = at(PALM[0], PALM[1], PALM[2]), chest: V3 = at(0.2, 0.13, 0.66), mid = (t: number): V3 => { const k = hug(t), h = 0.05 * sin(Math.min(1, Math.max(0, k)) * Math.PI); return [0, 1, 2].map(i => lerp(low[i], chest[i], k) + (i === 1 ? h : 0)) as V3; };
+  /* From under it to round it: the palms turn in towards each other and press it to the red of her jumper. */ const turn = (t: number) => smooth(HUG, DONE, t), way = (a: V3, b: V3, k: number): V3 => [0, 1, 2].map(i => lerp(a[i], b[i], k)) as V3, holdR = (t: number) => ({ fingers: way(dir(0.95, 0.3, 0.06), dir(0.1, -0.9, 0.4), turn(t)), palm: way(dir(0.05, 0.42, 0.9), dir(-0.97, -0.1, 0.1), turn(t)) }), holdL = (t: number) => ({ fingers: way(dir(0.9, -0.35, 0.1), dir(0.35, 0.9, -0.1), turn(t)), palm: way(dir(-0.1, 0.35, 0.92), dir(-0.2, 0.1, -0.95), turn(t)) });
+  mine.R.face = holdR; mine.L.face = holdL; const grip = (i: number, t: number) => (i ? lerp(0.44, 0.36, turn(t)) : lerp(0.34, 0.2, turn(t))); mine.R.curl = mine.L.curl = grip;
+  me.reach('R', () => { const t = s.t, p = mid(t), k = turn(t), o = way(dir(0, 0, 0), dir(0.085, 0.03, -0.01), k); return mine.R.wrist([p[0] + o[0], p[1] + o[1], p[2] + o[2]], holdR(t).fingers); }, -1, 0.2, 99, 0.2); me.reach('L', () => { const t = s.t, p = mid(t), k = turn(t), o = way(dir(0, 0, -0.026), dir(0.0, -0.03, 0.05), k); return mine.L.wrist([p[0] + o[0], p[1] + o[1], p[2] + o[2]], holdL(t).fingers); }, -1, 0.2, 99, 0.2);
+  me.bend((p, t) => { const k = hug(t), bow = 0.05 * (1 - smooth(0.02, 0.26, t)); p[P.head + 1] -= 0.3; p[P.spine] += bow + 0.1 * k; p[P.spine + 1] -= 0.34 * k; p[P.head] -= bow * 0.9 - 0.12 * k; p[P.head + 1] += 0.26 * k; p[P.hip + 2] -= 0.035 * k; p[P.hip] += 0.01 * k; });
+  const car = repaint(s.thing('kid.car', 0.95), isRed, 0xe9b32c), drive = Math.atan2(dir(1, 0.35, 0)[0], dir(1, 0.35, 0)[2]); car.move(t => { const q = mine.R.palm(0.006), k = turn(t), p = mid(t), o = dir(0.018, 0.012, -0.03); return { p: way(q, [p[0] + o[0], p[1] + o[1], p[2] + o[2]], smooth(HUG - 0.02, HUG + 0.1, t)), yaw: drive + 0.12 * k, tip: 0.06 * sin(t * 9) * (1 - k), roll: 0.1 * k }; });
+
+  // ---------- he: a bigger hand, as sure of itself as hers was ----------
+  const stand = R.put(4.98, 2.1, -Math.PI / 2 + 0.6); him.put(stand).look(() => car.group.position.toArray() as V3).look(me, 0.5).feel({ smile: 0.75, lift: 0.5, joy: 0.2 }).feel({ smile: 0.35, lift: 0.95 }, DONE, 9); eyes(s, him, [0.72]);
+  const H = hands(s, him, { only: 'R' }), ask = (t: number): V3 => { const k = spring(t + 0.04, 2.2, 0.2); return at(lerp(1.0, PALM[0] + 0.2, k), lerp(0.5, PALM[1] - 0.02, k), lerp(0.52, PALM[2] - 0.055, k) + 0.012 * sin(t * 21) * smooth(0.1, 0.2, t) * (1 - smooth(0.4, 0.55, t))); }, open: V3 = dir(-0.95, 0.22, 0.05); him.reach('R', () => H.R.wrist(ask(s.t), open), -1, 0.1, 99, 0.1); H.R.face = () => ({ fingers: open, palm: dir(0.08, 0.36, 0.92) }); H.R.curl = (i, t) => (i ? 0.1 + 0.6 * Math.max(0, sin((t - 0.08) * 21 - i * 0.35)) * smooth(0.06, 0.14, t) * (1 - smooth(0.34, 0.46, t)) : 0.12);
+  him.bend((p, t) => { p[P.spine] += 0.12 + 0.07 * spring(t, 2.4, 0.3); p[P.head + 1] += 0.24; p[P.head] -= 0.06; p[P.head + 2] += 0.12 * smooth(DONE, DONE + 0.2, t); });
+  him.say('줘', '', ASKS - 0.02, { label: false, quiet: true });
+
+  // ---------- the same word in the same place, thrown up from the other side ----------
+  const lens = { eye: at(...ASK.eye), aim: at(...ASK.aim), mm: ASK.mm }, W = new Strokes(s, '줘', { size: 0.29, deep: 0.13 }).readFrom(lens, { x: 0.1, y: 0.56, far: 1.7 }), as = whole(W); W.move((p, t) => { const q = t - ASKS; if (q < 0) return { hide: true }; const k = spring(q, 2.1, 0.42), n = spring(t - HUG - 0.05, 2.4, 0.4); return as(p, { y: (1 - k) * -0.36 - 0.1 * (1 - smooth(0, 0.3, q)) - 0.02 * n, size: Math.min(1, 0.25 + q * 6), roll: (1 - k) * 2.4 - 0.07 * n, x: (1 - k) * 0.12 + 0.03 * n }); });
+  s.sound(ASKS, 'letters.toss', { from: () => H.R.palm(), gain: 0.35, text: '줘' }).sound(HUG + 0.1, 'cloth.hug', { who: 'me', gain: 0.4 });
+  s.camera(() => ({ ...lens, f: 1.8, focus: 1.4, hand: 0.1 }));
+} });

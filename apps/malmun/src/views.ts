@@ -1,0 +1,35 @@
+import type { View } from './core';
+import look from './look/view';
+import streets from './world/streets/view';
+import gazetteer from './places/gazetteer/view';
+import interiors from './places/interiors/view';
+import move from './move/view';
+import bodies from './people/bodies/view';
+import body from './life/body/view';
+import mind from './people/mind/view';
+import society from './people/society/view';
+import ko from './lang/ko/view';
+import fr from './lang/fr/view';
+import talk from './ui/talk/index';
+import work from './life/work/view';
+import family from './life/family/view';
+import errands from './life/errands/view';
+import things from './ui/things/index';
+import hud from './ui/hud/index';
+import kidSelf from './kid/self/view';
+import kidHome from './kid/family/view';
+import kidSchool from './kid/school/view';
+import kidTown from './kid/town/view';
+import kidTouch from './kid/touch/view';
+import kidNeeds from './kid/needs/view';
+import kidPets from './kid/pets/view';
+import kidDays from './kid/days/view';
+import kidVoice from './kid/voice/view';
+import speak from './ui/speak/index';
+import child from './ui/child/index';
+import brain from './brain/view';
+import kidLook from './kid/look/view';
+/** Every view, in setup order. Look comes first because everyone takes materials from it. */
+export const views: View[] = [look, streets, gazetteer, interiors, move, bodies, body, mind, society, ko, fr, talk, work, family, errands, things, hud];
+/** A child has other screens: no purse, no rent, no sheet for talking. Speech is in the air and things are in the hands. */
+export const childViews: View[] = [look, kidVoice, streets, gazetteer, interiors, move, bodies, mind, society, ko, fr, kidHome, kidSchool, kidTown, kidTouch, kidNeeds, kidPets, kidDays, speak, child, kidSelf, brain, kidLook];

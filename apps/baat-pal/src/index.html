@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baat, Pal</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<div id="sheet">
+  <canvas id="base" tabindex="0" role="application" aria-label="1,799 characters. Arrow keys move, 1 2 3 choose Cantonese parts, Q W E choose Korean parts, O opens."></canvas>
+  <canvas id="veil" aria-hidden="true"></canvas><canvas id="fly" aria-hidden="true"></canvas>
+  <div id="hover" aria-hidden="true"></div><div id="cursor" aria-hidden="true"></div>
+</div>
+<header id="head"><h1>Baat, Pal</h1>
+<p>Cantonese and Korean both borrowed or inherited these readings from older Chinese. Join a Cantonese sound to a Korean one and the law is applied to all 1,799 characters.</p></header>
+<section id="bench" aria-label="Bench">
+  <svg id="pair" role="group" aria-label="Character and its parts"></svg>
+  <div id="under"><span id="gloss"></span><button id="open" type="button">Open</button></div>
+  <div id="work">
+    <div id="index"><div class="case" id="starts" role="group" aria-label="Cantonese starts"></div>
+    <div class="row"><div class="case" id="ends" role="group" aria-label="Cantonese endings"></div><output id="count" aria-live="polite"></output></div></div>
+    <div id="lawrow"><h2>Laws</h2><button id="lawall" type="button" aria-expanded="false">Laws</button><div id="laws"></div></div>
+    <div id="tray" hidden role="group" aria-label="Korean parts"></div>
+  </div>
+</section>
+<footer id="foot"><div id="wordrow"><h2>Words</h2><div id="words"></div><button id="unbtn" type="button">Unmatched</button></div>
+<p id="colophon"></p></footer>
+<section id="unmatched" hidden aria-label="Unmatched"><div class="bar"><h2>Unmatched</h2><button id="unclose" type="button">Close</button></div><div id="ungrid"></div></section>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="data.js"></script><script src="engine.js"></script><script src="glyphs.js"></script><script src="app.js"></script>
+</body></html>

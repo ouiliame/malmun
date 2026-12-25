@@ -1,0 +1,7 @@
+node_modules
+dist/
+.cache/
+public/world/
+public/city/
+*.log
+.DS_Store

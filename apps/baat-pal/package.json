@@ -1,0 +1,10 @@
+{
+  "name": "baat-pal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "bun build.mjs",
+    "test": "bun test test/engine.test.js"
+  }
+}

@@ -1,0 +1,1 @@
+{ "extends": "../tsconfig.json", "include": ["env.d.ts", "rig", "shots", "tools", "cut", "main.ts", "../src/**/*.ts"] }

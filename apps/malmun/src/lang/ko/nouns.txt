@@ -1,0 +1,878 @@
+#food 개
+food 음식,먹을 거,먹을 것|food|portion
+rice 쌀|rice, uncooked|kg
+cooked_rice 밥,공깃밥,공기밥|rice|bowl
+soup 국|soup|bowl
+broth 국물,육수|broth|bowl
+stew 찌개|stew|portion
+kimchi 김치|kimchi|portion
+kimchi_stew 김치찌개,김치찌게,김찌|kimchi stew|portion|food.stew
+soybean_stew 된장찌개,된장찌게|soybean paste stew|portion|food.stew
+tofu_stew 순두부찌개,순두부|soft tofu stew|portion|food.stew
+army_stew 부대찌개|sausage and noodle stew|portion|food.stew
+fish_stew 매운탕,생선찌개|spicy fish stew|portion|food.stew
+seaweed_soup 미역국|seaweed soup|bowl|food.soup
+beef_bone_soup 설렁탕,곰탕|beef bone soup|bowl|food.soup
+short_rib_soup 갈비탕|short rib soup|bowl|food.soup
+pork_soup 돼지국밥,국밥|pork and rice soup|bowl|food.soup
+hangover_soup 해장국|hangover soup|bowl|food.soup
+ginseng_chicken 삼계탕|ginseng chicken soup|bowl|food.soup
+spicy_beef_soup 육개장|spicy beef soup|bowl|food.soup
+gimbap 김밥|gimbap|roll
+tuna_gimbap 참치김밥,참치 김밥|tuna gimbap|roll|food.gimbap
+bibimbap 비빔밥|bibimbap|bowl
+fried_rice 볶음밥|fried rice|portion
+kimchi_fried_rice 김치볶음밥,김볶|kimchi fried rice|portion|food.fried_rice
+triangle_gimbap 삼각김밥|triangle gimbap|piece
+porridge 죽|rice porridge|bowl
+noodles 국수,면|noodles|bowl
+anchovy_noodles 잔치국수,멸치국수|noodles in anchovy broth|bowl|food.noodles
+cold_noodles 냉면|cold noodles|bowl|food.noodles
+knife_noodles 칼국수|knife-cut noodles|bowl|food.noodles
+soy_noodles 콩국수|cold soy milk noodles|bowl|food.noodles
+black_bean_noodles 짜장면,자장면|black bean noodles|bowl|food.noodles
+spicy_seafood_noodles 짬뽕|spicy seafood noodles|bowl|food.noodles
+ramyeon 라면|instant noodles|bowl|food.noodles
+cup_ramyeon 컵라면|cup noodles|piece|food.noodles
+glass_noodles 잡채|glass noodles with vegetables|portion
+rice_cake 떡|rice cake|piece
+spicy_rice_cakes 떡볶이,떡볶기,떡뽁이|spicy rice cakes|portion
+rice_cake_soup 떡국|rice cake soup|bowl|food.soup
+fish_cake 어묵,오뎅|fish cake|piece
+blood_sausage 순대|Korean blood sausage|portion
+fritters 튀김|fritters|portion
+dumplings 만두|dumplings|portion
+pancake 전,부침개,파전,해물파전|savoury pancake|piece
+pork_belly 삼겹살|grilled pork belly|portion|food.pork
+bulgogi 불고기|bulgogi|portion|food.beef
+ribs 갈비|ribs|portion
+boiled_pork 보쌈,수육|boiled pork|portion|food.pork
+pork_cutlet 돈가스,돈까스,돈카츠|pork cutlet|portion|food.pork
+fried_chicken 치킨,후라이드|fried chicken|animal|food.chicken
+sweet_sour_pork 탕수육|sweet and sour pork|portion|food.pork
+raw_fish 회,생선회|sliced raw fish|plate|food.fish
+sushi 초밥|sushi|piece
+grilled_fish 생선구이,고등어구이|grilled fish|portion|food.fish
+side_dish 반찬|side dishes|plate
+meat 고기|meat|portion
+beef 소고기,쇠고기|beef|portion|food.meat
+pork 돼지고기|pork|portion|food.meat
+chicken 닭고기,닭|chicken|animal|food.meat
+ham 햄|ham|slice|food.meat
+sausage 소시지|sausage|piece|food.meat
+fish 생선,물고기|fish|animal
+mackerel 고등어|mackerel|animal|food.fish
+anchovy 멸치|dried anchovies|pack|food.fish
+squid 오징어|squid|animal|food.seafood
+octopus 문어,낙지|octopus|animal|food.seafood
+shrimp 새우|shrimp|animal|food.seafood
+crab 꽃게,게|crab|animal|food.seafood
+clam 조개,바지락|clams|kg|food.seafood
+oyster 굴|oysters|kg|food.seafood
+seafood 해산물,해물|seafood|portion
+tuna 참치|tuna|can|food.fish
+seaweed 김|dried seaweed|pack
+tofu 두부|tofu|block
+egg 계란,달걀|egg|piece
+bean_sprouts 콩나물|bean sprouts|bag|food.vegetable
+vegetable 야채,채소|vegetables|piece
+cabbage 배추|napa cabbage|head|food.vegetable
+radish 무|radish|piece|food.vegetable
+lettuce 상추|lettuce|bag|food.vegetable
+onion 양파|onion|piece|food.vegetable
+green_onion 파,대파|green onion|bunch|food.vegetable
+garlic 마늘|garlic|head|food.vegetable
+potato 감자|potato|piece|food.vegetable
+sweet_potato 고구마|sweet potato|piece|food.vegetable
+carrot 당근|carrot|piece|food.vegetable
+cucumber 오이|cucumber|piece|food.vegetable
+pumpkin 호박|squash|piece|food.vegetable
+pepper 고추|chilli pepper|piece|food.vegetable
+mushroom 버섯|mushrooms|pack|food.vegetable
+tomato 토마토|tomato|piece|food.vegetable
+spinach 시금치|spinach|bunch|food.vegetable
+corn 옥수수|corn|piece|food.vegetable
+fruit 과일|fruit|piece
+apple 사과|apple|piece|food.fruit
+pear 배|pear|piece|food.fruit
+tangerine 귤|tangerine|piece|food.fruit
+banana 바나나|banana|bunch|food.fruit
+strawberry 딸기|strawberries|pack|food.fruit
+grape 포도|grapes|bunch|food.fruit
+watermelon 수박|watermelon|head|food.fruit
+peach 복숭아|peach|piece|food.fruit
+persimmon 감,단감|persimmon|piece|food.fruit
+orange 오렌지|orange|piece|food.fruit
+lemon 레몬|lemon|piece|food.fruit
+bread 빵|bread|piece
+white_bread 식빵|loaf of bread|bag|food.bread
+baguette 바게트|baguette|piece|food.bread
+croissant 크루아상,크로와상|croissant|piece|food.bread
+red_bean_bun 단팥빵,팥빵|red bean bun|piece|food.bread
+cream_bun 크림빵|cream bun|piece|food.bread
+fish_bun 붕어빵|fish-shaped bun with red bean|piece|food.bread
+steamed_bun 호빵,찐빵|steamed bun|piece|food.bread
+sweet_pancake 호떡|sweet filled pancake|piece
+toast 토스트|toast|piece
+sandwich 샌드위치|sandwich|piece
+hamburger 햄버거,버거|hamburger|piece
+pizza 피자|pizza|board
+pasta 파스타,스파게티|pasta|portion
+salad 샐러드|salad|portion
+french_fries 감자튀김|chips, French fries|portion
+cake 케이크,케익|cake|slice
+snack 과자|snack|bag
+cookie 쿠키|cookie|piece
+chocolate 초콜릿,초콜렛|chocolate|piece
+candy 사탕|sweets|piece
+ice_cream 아이스크림|ice cream|piece
+shaved_ice 빙수,팥빙수|shaved ice|bowl
+sugar 설탕|sugar|bag
+salt 소금|salt|bag
+black_pepper 후추|black pepper|bottle
+oil 기름,식용유|oil|bottle
+sesame_oil 참기름|sesame oil|bottle
+soy_sauce 간장|soy sauce|bottle
+soybean_paste 된장|soybean paste|piece
+chilli_paste 고추장|chilli paste|piece
+chilli_powder 고춧가루|chilli powder|bag
+vinegar 식초|vinegar|bottle
+sauce 소스|sauce|piece
+butter 버터|butter|piece
+cheese 치즈|cheese|slice
+jam 잼|jam|bottle
+honey 꿀|honey|bottle
+flour 밀가루|flour|bag
+breakfast 아침밥,아침 식사|breakfast|portion
+lunch 점심밥,점심 식사|lunch|portion
+dinner 저녁밥,저녁 식사|dinner|portion
+meal 식사,밥상|meal|portion
+lunchbox 도시락|packed lunch|piece
+set_menu 정식,세트,백반|set meal|portion
+extra 곱빼기|large portion|bowl
+topping 토핑|topping|piece
+ice 얼음|ice|piece
+peanut 땅콩|peanuts|bag
+nuts 견과류|nuts|bag
+sesame 깨|sesame|bag
+#drink 잔
+water 물,생수|water|cup
+coffee 커피|coffee|cup
+americano 아메리카노,아아|americano|cup|drink.coffee
+latte 라떼,라테,카페라떼|latte|cup|drink.coffee
+espresso 에스프레소|espresso|cup|drink.coffee
+decaf 디카페인|decaf|cup|drink.coffee
+instant_coffee 믹스커피,커피믹스|instant coffee|cup|drink.coffee
+tea 차|tea|cup
+green_tea 녹차|green tea|cup|drink.tea
+barley_tea 보리차|barley tea|cup|drink.tea
+citron_tea 유자차|citron tea|cup|drink.tea
+ginger_tea 생강차|ginger tea|cup|drink.tea
+black_tea 홍차|black tea|cup|drink.tea
+jujube_tea 대추차|jujube tea|cup|drink.tea
+rice_punch 식혜|sweet rice drink|cup
+hot_chocolate 핫초코,코코아|hot chocolate|cup
+milk 우유|milk|piece
+banana_milk 바나나우유,바나나 우유|banana milk|piece|drink.milk
+soy_milk 두유|soy milk|piece
+juice 주스,쥬스|juice|cup
+orange_juice 오렌지주스,오렌지 주스|orange juice|cup|drink.juice
+cola 콜라|cola|bottle|drink.soda
+cider 사이다|lemon-lime soda|bottle|drink.soda
+soda 탄산음료,탄산|soda|bottle
+sparkling_water 탄산수|sparkling water|bottle|drink.water
+soft_drink 음료수,음료|soft drink|bottle
+alcohol 술|alcohol|bottle
+beer 맥주|beer|bottle|drink.alcohol
+draft_beer 생맥주,생맥|draught beer|cup|drink.beer
+soju 소주|soju|bottle|drink.alcohol
+rice_wine 막걸리|makgeolli, rice wine|bottle|drink.alcohol
+wine 와인|wine|cup|drink.alcohol
+whisky 위스키|whisky|cup|drink.alcohol
+hot_water 따뜻한 물,뜨거운 물|hot water|cup|drink.water
+cold_water 찬물,찬 물,시원한 물|cold water|cup|drink.water
+#item 개
+thing 거,것,걸,건,물건,상품|thing
+money 돈|money
+cash 현금|cash
+card 카드,신용카드|card|sheet
+coin 동전|coin
+change 잔돈,거스름돈|change
+wallet 지갑|wallet
+bag 가방|bag
+backpack 배낭,책가방|backpack
+suitcase 여행 가방,여행가방,캐리어,짐가방|suitcase
+luggage 짐|luggage
+plastic_bag 봉투,비닐봉지,봉지|carrier bag|sheet
+receipt 영수증|receipt|sheet
+menu 메뉴,메뉴판|menu
+phone 핸드폰,휴대폰,전화기,폰|mobile phone
+charger 충전기|charger
+battery 건전지,배터리|battery
+computer 컴퓨터|computer|vehicle
+laptop 노트북|laptop|vehicle
+tv 텔레비전,티비,티브이|television|vehicle
+radio 라디오|radio|vehicle
+camera 카메라|camera|vehicle
+photo 사진|photo|sheet
+key 열쇠,키|key
+umbrella 우산|umbrella
+glasses 안경|glasses
+watch 시계|watch, clock
+ring 반지|ring
+necklace 목걸이|necklace
+book 책|book|book
+notebook 공책,노트|notebook|book
+dictionary 사전|dictionary|book
+newspaper 신문|newspaper|sheet
+magazine 잡지|magazine|book
+pen 펜,볼펜|pen
+pencil 연필|pencil
+eraser 지우개|eraser
+paper 종이|paper|sheet
+letter 편지|letter
+business_card 명함|business card|sheet
+envelope 편지봉투|envelope|sheet
+stamp 우표|stamp|sheet
+parcel 소포,택배|parcel
+box 상자,박스|box
+gift 선물|gift
+flower 꽃|flowers|flower
+rose 장미|rose|flower|item.flower
+bouquet 꽃다발|bouquet
+plant 화분|potted plant
+toy 장난감|toy
+doll 인형|doll
+ball 공|ball
+balloon 풍선|balloon
+kite 연|kite
+game 게임|game
+guitar 기타|guitar
+clothes 옷|clothes|garment
+shirt 셔츠,티셔츠,티|shirt|garment|item.clothes
+trousers 바지,청바지|trousers|garment|item.clothes
+skirt 치마|skirt|garment|item.clothes
+dress 원피스|dress|garment|item.clothes
+jacket 재킷,자켓,잠바,점퍼|jacket|garment|item.clothes
+coat 코트,외투|coat|garment|item.clothes
+padded_coat 패딩|padded coat|garment|item.clothes
+sweater 스웨터,니트|sweater|garment|item.clothes
+suit 정장,양복|suit|garment|item.clothes
+hanbok 한복|hanbok|garment|item.clothes
+underwear 속옷|underwear|garment|item.clothes
+socks 양말|socks|pair|item.clothes
+shoes 신발,구두|shoes|pair|item.clothes
+trainers 운동화|trainers|pair|item.shoes
+slippers 슬리퍼|slippers|pair|item.shoes
+boots 장화,부츠|boots|pair|item.shoes
+hat 모자|hat|piece|item.clothes
+gloves 장갑|gloves|pair|item.clothes
+scarf 목도리,스카프|scarf|piece|item.clothes
+size 사이즈,치수|size
+mask 마스크|mask|sheet
+soap 비누|soap
+shampoo 샴푸|shampoo|bottle
+toothbrush 칫솔|toothbrush
+toothpaste 치약|toothpaste
+towel 수건|towel|sheet
+tissue 휴지,화장지|tissue|reel
+wet_wipe 물티슈|wet wipe|pack
+detergent 세제|detergent|bottle
+razor 면도기|razor
+cosmetics 화장품|cosmetics
+medicine 약|medicine|pill
+cold_medicine 감기약|cold medicine|piece|item.medicine
+painkiller 진통제,두통약|painkiller|pill|item.medicine
+digestive 소화제|digestive medicine|pill|item.medicine
+fever_reducer 해열제|fever medicine|pill|item.medicine
+ointment 연고|ointment|piece|item.medicine
+plaster 밴드,반창고|plaster|sheet
+prescription 처방전|prescription|sheet
+motion_sickness_pill 멀미약|travel sickness pills|piece|item.medicine
+table 테이블,식탁,탁자,상|table
+chair 의자|chair
+desk 책상|desk
+bed 침대|bed
+mattress 요,매트리스|sleeping mat|bedding
+blanket 이불,담요|blanket|bedding
+pillow 베개|pillow
+sofa 소파|sofa
+wardrobe 옷장|wardrobe
+mirror 거울|mirror
+lamp 전등,스탠드,불|light
+light_bulb 전구|light bulb
+fan 선풍기|fan|vehicle
+air_conditioner 에어컨|air conditioner|vehicle
+heater 보일러,난로,히터|boiler|vehicle
+fridge 냉장고|fridge|vehicle
+washing_machine 세탁기|washing machine|vehicle
+stove 가스레인지,가스불|stove|vehicle
+rice_cooker 밥솥,전기밥솥|rice cooker
+microwave 전자레인지|microwave|vehicle
+kettle 주전자,포트|kettle
+pot 냄비|pot
+frying_pan 프라이팬,후라이팬|frying pan
+knife 칼|knife
+scissors 가위|scissors
+cutting_board 도마|cutting board
+bowl 그릇,공기|bowl
+plate 접시|plate
+cup 컵|cup
+glass 유리잔,술잔|glass
+spoon 숟가락|spoon
+chopsticks 젓가락|chopsticks|pair
+fork 포크|fork
+side_plate 앞접시|small plate
+straw 빨대|straw
+apron 앞치마|apron
+hammer 망치|hammer
+nail 못,쇠못|nail
+screwdriver 드라이버|screwdriver
+tape 테이프|tape
+rope 끈,줄|string
+bucket 양동이|bucket
+broom 빗자루|broom
+trash 쓰레기|rubbish
+trash_bin 쓰레기통|rubbish bin
+trash_bag 쓰레기봉투|rubbish bag|sheet
+lighter 라이터|lighter
+cigarette 담배|cigarettes|pack
+ticket 표,티켓,승차권|ticket|sheet
+transit_card 교통카드|transit card|sheet
+passport 여권|passport
+id_card 신분증|identity card
+visa 비자|visa
+document 서류|papers
+form 신청서,양식|form|sheet
+contract 계약서|contract|sheet
+bank_book 통장|bank book
+sign 간판,표지판|sign
+door 문|door
+window 창문,창|window
+wall 벽|wall
+floor 바닥|floor
+roof 지붕|roof
+password 비밀번호,비번|password, door code
+wifi 와이파이|wifi
+internet 인터넷|internet
+car 차,자동차|car|vehicle
+bus 버스|bus|vehicle
+taxi 택시|taxi|vehicle
+bicycle 자전거|bicycle|vehicle
+scooter 스쿠터,오토바이,킥보드|scooter|vehicle
+subway 지하철,전철|subway|vehicle
+train 기차,열차|train
+ship 배|ship
+airplane 비행기|aeroplane
+helmet 헬멧|helmet
+net 그물|fishing net
+fishing_rod 낚싯대|fishing rod
+petrol 휘발유|petrol
+kimchi_jar 김치통|kimchi box
+lunch_money 용돈|pocket money
+diaper 기저귀|nappy|sheet
+milk_bottle 젖병|baby bottle
+pushchair 유모차|pushchair|vehicle
+#place 곳
+home 집|home|vehicle
+stairwell 계단|stairs
+station 역,기차역|station
+metro 지하철역|subway station
+market 시장|market
+fish_market 어시장,수산시장|fish market|piece|place.market
+grocer 슈퍼,마트,슈퍼마켓|grocer
+convenience 편의점|convenience store
+bakery 빵집,제과점|bakery
+cafe 카페,커피숍,찻집|café
+restaurant 식당,음식점,맛집|restaurant
+bar 술집,호프,호프집,포장마차|bar
+school 학교,초등학교|school
+middle_school 중학교|middle school|piece|place.school
+high_school 고등학교|high school|piece|place.school
+university 대학교,대학|university|piece|place.school
+nursery 어린이집,유치원|nursery
+hospital 병원,의료원|hospital
+emergency_room 응급실|emergency room
+clinic 의원,치과,내과|clinic
+pharmacy 약국|pharmacy
+cityhall 시청,구청|city hall
+community_centre 주민센터,동사무소|community centre
+police 경찰서,파출소|police station
+fire_station 소방서|fire station
+post 우체국|post office
+bank 은행|bank
+atm 현금인출기,에이티엠|cash machine
+agency 부동산,복덕방|housing agency
+office 사무실,회사|office
+workshop 공업사,카센터,작업실|workshop
+clothes 옷가게|clothes shop
+shoe_shop 신발가게|shoe shop
+hardware 철물점|hardware shop
+books 서점,책방|bookshop
+florist 꽃집|florist
+fruit_shop 과일가게|fruit shop
+butcher 정육점|butcher
+hairdresser 미용실,이발소|hairdresser
+laundry 세탁소,빨래방|laundry
+bath 목욕탕,찜질방,사우나|bathhouse
+gym 헬스장,체육관|gym
+library 도서관|library
+museum 박물관|museum
+cinema 영화관,극장|cinema
+karaoke 노래방|karaoke
+internet_cafe 피시방|computer game room
+academy 학원|private academy
+temple 절|temple|piece|place.worship
+church 교회,성당|church|piece|place.worship
+worship 예배당|place of worship
+hotel 호텔|hotel
+motel 모텔,여관,민박,게스트하우스|guest house
+factory 공장|factory
+port 항구,부두|harbour
+park 공원|park
+square 광장|square
+playground 놀이터|playground
+garden 정원,텃밭|garden
+wild 갈대밭,숲|the wild
+parking 주차장|car park
+street 길,거리|street
+alley 골목,골목길|alley
+shop 가게,매장|shop
+stop 정류장,버스정류장|stop
+taxi_stand 택시 승강장|taxi rank
+platform 승강장,플랫폼|platform
+ticket_office 매표소|ticket office
+exit 출구|exit
+entrance 입구|entrance
+crossing 횡단보도|crossing
+crossroads 사거리,교차로|crossroads
+traffic_light 신호등|traffic light
+bridge 다리|bridge
+mountain 산|mountain
+hill 언덕,고개|hill
+sea 바다|sea
+beach 바닷가,해변|beach
+river 강,개천|river
+lighthouse 등대|lighthouse
+village 동네,마을|neighbourhood
+city 도시|city
+country 나라|country
+toilet 화장실|toilet
+kitchen 부엌,주방|kitchen
+bathroom 욕실|bathroom
+living_room 거실|living room
+room 방,원룸|room|room
+rooftop_room 옥탑방|rooftop room|room|place.room
+basement_room 반지하|semi-basement room|room|place.room
+boarding_house 하숙집,고시원|boarding house
+apartment 아파트|flat
+house 주택,단독주택|house
+yard 마당|yard
+rooftop 옥상|rooftop
+lift 엘리베이터,승강기|lift
+corridor 복도|corridor
+upstairs 위층,윗집|upstairs
+downstairs 아래층,아랫집|downstairs
+next_door 옆집|next door
+counter 카운터,계산대|counter
+seat 자리,좌석,빈자리,빈 자리|seat
+abroad 외국,해외|abroad
+countryside 시골|countryside
+hometown 고향|home town
+front 앞|front
+back 뒤|back
+side 옆|side
+inside 안,속|inside
+outside 밖,바깥|outside
+top 위|top
+below 밑,아래|below
+between 사이|between
+near 근처,주변,가까이,가까운 데|near
+across 건너편,맞은편|across
+left 왼쪽|left
+right 오른쪽|right
+straight 직진|straight on
+middle 가운데|middle
+spot 곳|place
+here 여기,이곳,이쪽|here
+there 거기,그곳,그쪽|there
+yonder 저기,저곳,저쪽|over there
+seoul 서울|Seoul
+busan 부산|Busan
+jeju 제주도,제주|Jeju
+korea 한국,우리나라|Korea
+usa 미국|the United States
+uk 영국|the United Kingdom
+france 프랑스|France
+paris 파리|Paris
+lyon 리옹|Lyon
+japan 일본|Japan
+china 중국|China
+canada 캐나다|Canada
+australia 호주|Australia
+germany 독일|Germany
+india 인도|India
+vietnam 베트남|Vietnam
+philippines 필리핀|the Philippines
+spain 스페인|Spain
+italy 이탈리아|Italy
+brazil 브라질|Brazil
+mexico 멕시코|Mexico
+europe 유럽|Europe
+#person 명
+person 사람,분|person
+man 남자,아저씨|man
+woman 여자,아줌마,아주머니|woman
+child 아이,애,어린이,꼬마|child
+baby 아기,애기|baby
+adult 어른,성인|adult
+old_man 할아버지|old man
+old_woman 할머니|old woman
+student 학생|student
+vegetarian 채식주의자,비건|vegetarian
+friend 친구|friend
+best_friend 단짝,절친|best friend|person|person.friend
+boyfriend 남자친구,남친|boyfriend
+girlfriend 여자친구,여친|girlfriend
+partner 애인|partner
+neighbour 이웃,이웃집,옆집 사람|neighbour
+guest 손님|customer, guest
+regular 단골,단골손님|regular customer
+owner 주인,집주인|owner, landlord
+foreigner 외국인|foreigner
+tourist 관광객|tourist
+newcomer 새로 온 사람|newcomer
+colleague 동료,직장 동료|colleague
+senior 선배,선배님|someone senior
+junior 후배|someone junior
+classmate 반 친구,동창|classmate
+name 이름,성함|name
+age 나이,연세|age
+birthday 생일,생신|birthday
+nationality 국적|nationality
+phone_number 전화번호,번호,연락처|phone number
+address 주소|address
+job 직업|occupation
+hobby 취미|hobby
+thief 도둑|thief
+ghost 귀신|ghost
+everyone 모두,다들|everyone
+nobody 아무도|nobody
+american 미국인|American
+#family 명
+family 가족,식구|family
+parents 부모님,부모|parents
+mother 어머니,엄마,어머님|mother
+father 아버지,아빠,아버님|father
+grandmother 외할머니,친할머니|grandmother
+grandfather 외할아버지,친할아버지|grandfather
+older_brother 형,오빠,형님|older brother
+older_sister 누나,언니|older sister
+younger_sibling 동생|younger brother or sister
+younger_brother 남동생|younger brother
+younger_sister 여동생|younger sister
+sibling 형제|brothers and sisters
+son 아들|son
+daughter 딸|daughter
+husband 남편|husband
+wife 아내,부인,와이프|wife
+married_couple 부부|married couple
+uncle 삼촌,이모부|uncle
+aunt 이모,고모|aunt
+cousin 사촌|cousin
+nephew 조카|nephew or niece
+grandchild 손자,손녀|grandchild
+#job 명
+job 일,일자리|work, job
+part_time 아르바이트,알바|part-time job
+employee 직원,종업원,점원|employee
+boss 사장,사장님|boss
+manager 매니저,점장|manager
+company_worker 회사원,직장인|office worker
+teacher 선생님,교사,선생|teacher
+doctor 의사,의사 선생님|doctor
+nurse 간호사|nurse
+pharmacist 약사|pharmacist
+police_officer 경찰,경찰관|police officer
+firefighter 소방관|firefighter
+baker 제빵사|baker
+cook 요리사,주방장|cook
+waiter 웨이터,홀 직원|waiter
+barista 바리스타|barista
+cashier 계산원|cashier
+shopkeeper 가게 주인|shopkeeper
+fisher 어부|fisher
+fishmonger 생선 장수|fishmonger
+farmer 농부|farmer
+driver 기사,운전사,기사님|driver
+delivery 배달원,배달 기사,택배 기사|delivery rider
+cleaner 청소부,미화원|cleaner
+guard 경비원,경비 아저씨|guard
+hairdresser 미용사|hairdresser
+agent 중개사,공인중개사|housing agent
+clerk 공무원|public servant
+banker 은행원|bank clerk
+mechanic 정비사|mechanic
+carpenter 목수|carpenter
+plumber 배관공|plumber
+electrician 전기 기사|electrician
+engineer 기술자,엔지니어|engineer
+programmer 개발자,프로그래머|programmer
+designer 디자이너|designer
+writer 작가|writer
+artist 화가,예술가|artist
+musician 음악가|musician
+singer 가수|singer
+actor 배우|actor
+journalist 기자|journalist
+lawyer 변호사|lawyer
+nanny 베이비시터,보모|nanny
+housekeeper 주부|homemaker
+monk 스님|monk
+priest 목사님,신부님|priest
+soldier 군인|soldier
+retired 백수|person without a job
+foreman 반장,반장님|foreman
+wage 월급,시급,급여,임금|pay
+interview 면접|interview
+resume 이력서|CV|sheet
+experience 경험,경력|experience
+shift 근무,근무 시간|shift
+day_off 휴일,쉬는 날|day off
+#body 개
+body 몸|body
+head 머리|head
+hair 머리카락|hair
+face 얼굴|face
+eye 눈|eye
+nose 코|nose
+mouth 입|mouth
+tooth 이빨,치아,이|tooth
+ear 귀|ear
+neck 목|neck, throat
+shoulder 어깨|shoulder
+arm 팔|arm
+hand 손|hand
+finger 손가락|finger
+back 허리,등|back
+chest 가슴|chest
+stomach 배,속|stomach
+leg 다리|leg
+knee 무릎|knee
+foot 발|foot
+ankle 발목|ankle
+skin 피부|skin
+blood 피|blood
+cold 감기,감기 기운|a cold
+flu 독감|flu
+fever 열|fever
+cough 기침|cough
+runny_nose 콧물|runny nose
+headache 두통|headache
+upset_stomach 배탈,설사|upset stomach
+allergy 알레르기|allergy
+wound 상처|wound
+fracture 골절|fracture
+injection 주사|injection
+health 건강|health
+checkup 진료,진찰|seeing a doctor
+voice 목소리|voice
+smile 미소,웃음|smile
+symptom 증상|symptom
+indigestion 소화,소화불량|digestion
+#topic 가지
+weather 날씨|weather
+price 가격,값|price
+deposit 보증금|deposit
+rent 월세,방세,집세|monthly rent
+lease 전세|lump-sum lease
+maintenance_fee 관리비|maintenance fee
+bill 계산서|bill
+discount 할인|discount
+sale 세일|sale
+tax 세금|tax
+fine 벌금,과태료|fine
+fare 요금,차비|fare
+language 언어|language
+korean 한국어,한국말|Korean
+english 영어|English
+french 프랑스어,불어|French
+word 단어,말|word
+meaning 뜻,의미|meaning
+question 질문|question
+answer 대답,답|answer
+story 이야기,얘기|story
+secret 비밀|secret
+joke 농담|joke
+truth 진짜,사실|truth
+lie 거짓말|lie
+reason 이유|reason
+problem 문제|problem
+mistake 실수,잘못|mistake
+help 도움|help
+advice 조언|advice
+promise 약속|promise, plan
+plan 계획|plan
+dream 꿈|dream
+love 사랑|love
+marriage 결혼|marriage
+first_love 첫사랑|first love
+feelings 기분,마음|feelings
+memory 추억,기억|memory
+music 음악,노래|music
+song 곡|song
+lullaby 자장가|lullaby
+film 영화|film
+drama 드라마|TV drama
+news 뉴스,소식|news
+sport 운동,스포츠|exercise, sport
+football 축구|football
+baseball 야구|baseball
+basketball 농구|basketball
+swimming 수영|swimming
+taekwondo 태권도|taekwondo
+hiking 등산|hiking
+fishing 낚시|fishing
+dance 춤|dance
+picture 그림|picture
+travel 여행|travel
+culture 문화|culture
+history 역사|history
+politics 정치|politics
+religion 종교|religion
+math 수학|maths
+science 과학|science
+homework 숙제|homework
+exam 시험|exam
+class 수업|class
+grade 학년|school year
+vacation 방학,휴가|holiday
+laundry 빨래,세탁물|laundry
+dishes 설거지|the dishes
+housework 집안일|housework
+cooking 요리|cooking
+taste 맛|taste
+smell 냄새|smell
+sound 소리|sound
+noise 소음|noise
+colour 색,색깔|colour
+kind 종류|kind
+way 방법|way
+direction 방향|direction
+noon_nap 낮잠|nap
+rumour 소문|rumour
+accident 사고|accident
+fire 화재|fire
+power_cut 정전|power cut
+water_leak 누수|leak
+wifi_password 와이파이 비밀번호|wifi password
+warranty 보증|guarantee
+guarantor 보증인|guarantor
+reservation 예약|booking
+account 계좌|bank account
+loan 대출|loan
+insurance 보험|insurance
+electricity 전기|electricity
+gas 가스|gas
+photo_shoot 증명사진|ID photo
+haircut 커트,컷|haircut
+perm 파마|perm
+massage 마사지|massage
+menu_of_day 오늘의 메뉴|today's menu
+recommendation 추천|recommendation
+need 필요|need
+included 포함|included
+breakdown 고장|breakdown
+weekday 요일|day of the week
+opening_hours 영업시간|opening hours
+number 숫자|number
+side 쪽|side
+speech 반말|casual speech
+polite_speech 존댓말,높임말|polite speech
+nothing 아무것도|nothing
+anything 아무거나|anything
+luck 운|luck
+fault 탓|fault
+#feeling 가지
+hunger 배고픔|hunger
+stress 스트레스|stress
+worry 걱정|worry
+crush 짝사랑|crush
+#event 번
+birthday 생일,생신|birthday
+wedding 결혼식|wedding
+funeral 장례식|funeral
+party 파티,잔치|party
+picnic 소풍|picnic
+festival 축제|festival
+concert 콘서트,공연|concert
+exhibition 전시회|exhibition
+date 데이트|date
+meeting 모임,회의|meeting
+first_birthday 돌잔치|first birthday party
+housewarming 집들이|housewarming
+newyear 새해,신정|New Year
+seollal 설날,설,구정|Lunar New Year
+chuseok 추석,한가위|Chuseok
+children 어린이날|Children's Day
+parents 어버이날|Parents' Day
+samiljeol 삼일절|Independence Movement Day
+liberation 광복절|Liberation Day
+hangeul 한글날|Hangul Day
+christmas 크리스마스,성탄절|Christmas
+graduation 졸업식|graduation
+kimchi_making 김장|kimchi-making
+company_dinner 회식|staff dinner
+#weather 번
+rain 비|rain
+snow 눈|snow
+wind 바람|wind
+cloud 구름|cloud
+sun 해,햇빛|sun
+moon 달|moon
+star 별|star
+fog 안개|fog
+typhoon 태풍|typhoon
+monsoon 장마|rainy season
+fine_dust 미세먼지|fine dust
+sky 하늘|sky
+air 공기|air
+#act 번
+order 주문|order
+payment 계산,결제|payment
+delivery_ 배달|delivery
+packing 포장,테이크아웃|takeaway
+exchange 교환|exchange
+refund 환불|refund
+study 공부|study
+work 일|work
+walk 산책|walk
+cleaning 청소|cleaning
+shopping 쇼핑,장보기|shopping
+phone_call 전화|phone call
+talk 대화,얘기|talk
+rest 휴식|rest
+sleep 잠|sleep
+apology 사과|apology
+invitation 초대|invitation
+greeting 인사|greeting
+move 이사|moving house
+repair 수리|repair
+report 신고|report
+practice 연습|practice
+gathering 모임|get-together
+drive 운전|driving
+swim 수영|swim
+#quality 개
+red 빨간색,빨강|red
+blue 파란색,파랑|blue
+yellow 노란색,노랑|yellow
+white 흰색,하얀색|white
+black 검은색,검정색,까만색|black
+green 초록색,녹색|green
+pink 분홍색,핑크색|pink
+brown 갈색|brown
+grey 회색|grey
+purple 보라색|purple
+large 라지,큰 거|large
+regular 보통,레귤러|regular

@@ -1,0 +1,25 @@
+import * as THREE from 'three/webgpu';
+import { Rng, type ViewContext } from '../../core';
+import { makeDress, type Prop } from '../../world/streets/dress';
+import { yearPart } from '../../world/streets/year';
+
+/** Spring in the streets a child walks. In March the street trees are bare sticks; here the apricots are out, and their petals lie on the paving. */
+const NEAR = 34, REACH = 150, KINDS = new Set(['ginkgo', 'persimmon', 'cherry', 'plane']);
+export const flowering = (m: number): boolean => m >= 2.85 && m < 4.35;
+/** The street already flowers one cherry in six by itself. */
+const taken = (p: Prop) => p.kind === 'cherry' && Math.abs(Math.round(p.x * 3 + p.z)) % 6 === 0;
+/** A crown of soft round puffs. Every puff is lit as part of the whole crown, so it reads as one cloud of flower and not as a heap of stones. */
+function crown(seed: number): THREE.BufferGeometry {
+  const r = Rng.of(`crown/${seed}`), p: number[] = [], n: number[] = [], c: number[] = [], ix: number[] = [], ball = new THREE.IcosahedronGeometry(1, 1), B = ball.getAttribute('position'), C = new THREE.Color(), D = new THREE.Color(), V = new THREE.Vector3(), W = new THREE.Vector3(), mid = new THREE.Vector3(0, 3.4, 0), tones = [0xfbe3e1, 0xf8d2d3, 0xfdf0ea, 0xf5bfc6];
+  const puff = (x: number, y: number, z: number, s: number, tone: number) => { C.setHex(tone); const at = p.length / 3, spin = r.range(0, 6.28), cs = Math.cos(spin), sn = Math.sin(spin); for (let i = 0; i < B.count; i++) { V.fromBufferAttribute(B, i); const k = 1 + 0.13 * Math.sin(V.x * 5 + seed + x * 3) * Math.cos(V.z * 6 + y); const vx = (V.x * cs + V.z * sn) * s * k, vy = V.y * s * 0.8 * k, vz = (V.z * cs - V.x * sn) * s * k; p.push(x + vx, y + vy, z + vz); W.set(x + vx, y + vy, z + vz).sub(mid).normalize(); W.multiplyScalar(0.75).add(V.multiplyScalar(0.55)); W.y += 0.45; W.normalize(); n.push(W.x, W.y, W.z); const low = Math.max(0, Math.min(1, (y + vy - 2.2) / 1.9)); D.setHex(0xe79fae).lerp(C, 0.35 + low * 0.65); c.push(D.r, D.g, D.b); ix.push(at + i); } };
+  for (let i = 0; i < 36; i++) { const t = i / 36, a = i * 2.39996, out = Math.sqrt(1 - t * 0.9) * 1.8 * r.range(0.45, 1.06), y = 2.4 + t * 3.25 + out * 0.12 + r.range(-0.18, 0.18); puff(Math.sin(a) * out, y, Math.cos(a) * out, r.range(0.33, 0.58) * (1.1 - t * 0.3), r.pick(tones)); }
+  for (let i = 0; i < 80; i++) { const a = r.range(0, 6.28), d = Math.sqrt(r.next()) * 2.6, x = Math.sin(a) * d, z = Math.cos(a) * d, q = r.range(0.02, 0.042), b = r.range(0, 3), k = p.length / 3, u = Math.cos(b) * q, w = Math.sin(b) * q; C.setHex(r.pick(tones)); for (const [e, f] of [[-u, w], [w, u], [u, -w], [-w, -u]]) { p.push(x + e, 0.035, z + f); n.push(0, 1, 0); c.push(C.r, C.g, C.b); } ix.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(ix); return g;
+}
+export function garden(v: ViewContext): void {
+  const { sim, scene } = v, H = sim.service('house'), centre = (id: string) => { const b = sim.plan.buildings.get(sim.place(id as `pl:${string}`).building!)!; return { x: b.x, z: b.z }; }, homes = [centre(H.home), centre(H.kindergarten)], path = sim.service('streets').route(sim.plan, { ...homes[0], y: 0 }, H.kindergarten, 'foot')?.points ?? homes.map(h => ({ ...h, y: 0 }));
+  // Every tree near the house, the way and the kindergarten, except here and there one that is late.
+  const trees = makeDress(sim.plan).props.filter((p, i) => KINDS.has(p.kind) && !taken(p) && i % 7 !== 0 && [...path, ...homes].some(q => Math.hypot(q.x - p.x, q.z - p.z) < 60)) as Prop[], material = v.service('look').material('cloth', { vertex: true }) as THREE.Material, kinds = [0, 1, 2].map(i => { const m = new THREE.InstancedMesh(crown(i), material, 1024) /* Over a thousand slots three keeps them in a vertex buffer; under it, the size of the first frame would be the last. */; m.name = 'blossom'; m.castShadow = true; m.receiveShadow = true; m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; });
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3(); let at = { x: 1e9, z: 0 }, on = false;
+  v.frame(f => { const open = flowering(yearPart(sim.now)); if (open === on && Math.hypot(f.focus.x - at.x, f.focus.z - at.z) < 6) return; on = open; at = { x: f.focus.x, z: f.focus.z }; const n = [0, 0, 0]; if (open) { const l = trees.map((p, i) => ({ p, i, d: Math.hypot(p.x - at.x, p.z - at.z) })).filter(q => q.d < REACH).sort((a, b) => a.d - b.d).slice(0, NEAR); for (const { p, i } of l) { const k = i % 3; M.compose(P.set(p.x, p.y, p.z), Q.setFromAxisAngle(UP, i * 1.7), S.setScalar(p.s * (0.94 + (i % 5) * 0.04))); kinds[k].setMatrixAt(n[k]++, M); } } kinds.forEach((m, i) => { m.count = n[i]; m.visible = n[i] > 0; m.instanceMatrix.needsUpdate = true; }); }, 60);
+}

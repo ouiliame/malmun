@@ -1,0 +1,429 @@
+#v
+먹다,드시다,잡수시다|act.eat|eat
+마시다,한잔하다|act.drink|drink
+자다,주무시다,잠자다|act.sleep|sleep|x
+일어나다|act.get_up|get up|x
+깨다|act.wake|wake up|x
+씻다|act.wash|wash
+샤워하다|act.shower|have a shower|x
+목욕하다|act.bathe|have a bath|x
+입다|act.wear|wear
+신다|act.wear|wear
+벗다|act.take_off|take off
+가다|act.go|go|e
+오다|act.come|come|e
+나가다|act.go_out|go out|x
+나오다|act.come_out|come out|x
+들어가다|act.enter|go in|e
+들어오다|act.come_in|come in|e
+올라가다|act.go_up|go up|e
+내려가다|act.go_down|go down|e
+돌아가다|act.return|go back|e
+돌아오다|act.come_back|come back|e
+다니다|act.attend|go regularly to|e
+도착하다|act.arrive|arrive|e
+출발하다,떠나다|act.leave|leave|x
+건너가다,건너다|act.cross|cross
+지나가다,지나다|act.pass|pass
+걷다|act.walk|walk|x
+산책하다|act.walk|take a walk|x
+뛰다,달리다|act.run|run|x
+타다|act.ride|take
+내리다|act.get_off|get off|x
+갈아타다,환승하다|act.change_line|change trains|x
+운전하다|act.drive|drive
+서다|act.stop|stop|x
+세우다|act.stop|stop
+멈추다|act.stop|stop
+앉다|act.sit|sit|e
+일어서다|act.stand|stand up|x
+눕다|act.lie_down|lie down|e
+기다리다|act.wait|wait for
+쉬다|act.rest|rest|x
+살다|act.live|live|x
+있다,계시다|act.exist|be|x
+없다|act.not_exist|not be|x
+보다|act.see|see
+듣다|act.hear|listen to
+말하다,말씀하다,말씀하시다|act.say|say
+이야기하다,얘기하다,대화하다|act.talk|talk|x
+묻다,물어보다,질문하다|act.ask|ask
+대답하다|act.answer|answer|h
+부르다|act.call|call
+읽다|act.read|read
+쓰다,적다|act.write|write
+사용하다,이용하다|act.use|use
+배우다|act.learn|learn
+공부하다|act.study|study
+가르치다|act.teach|teach
+알려주다,알려 주다,가르쳐주다|act.inform|tell
+알다|act.know|know
+모르다|act.not_know|not know
+이해하다|act.understand|understand
+알아듣다|act.understand|understand
+생각하다|act.think|think
+믿다|act.believe|believe
+기억하다|act.remember|remember
+기억나다,기억이 나다|act.remember|remember|i
+잊다,잊어버리다,까먹다|act.forget|forget
+일하다,근무하다|act.work|work|x
+출근하다|act.go_to_work|go to work|x
+퇴근하다|act.finish_work|finish work|x
+그만두다|act.quit|quit
+구하다|act.look_for|look for
+찾다|act.look_for|look for
+찾아가다|act.visit|visit
+방문하다|act.visit|visit
+발견하다|act.find|find
+사다,구매하다,구입하다,사다 주다,사다주다,사다 드리다,사다드리다|act.buy|buy
+팔다|act.sell|sell
+주문하다,시키다|act.order|order
+고르다,선택하다|act.choose|choose
+내다,계산하다,지불하다,결제하다|act.pay|pay
+깎다|act.lower_price|lower the price of
+빌리다|act.borrow|borrow
+빌려주다|act.lend|lend
+갚다|act.repay|pay back
+돌려주다|act.give_back|give back
+바꾸다|act.change|change
+교환하다|act.exchange|exchange
+환불하다,반품하다|act.refund|refund
+취소하다|act.cancel|cancel
+예약하다|act.reserve|book
+포장하다|act.pack|pack up
+싸다|act.pack|pack
+배달하다|act.deliver|deliver
+데우다|act.heat|heat up
+주다,드리다|act.give|give|h
+받다|act.receive|receive
+가지다,갖다|act.have|have
+가져가다,가져오다,갖다주다,갖다 드리다,가져다 주다,가져다 드리다|act.bring|bring
+들다|act.hold|hold
+놓다,두다|act.put|put
+넣다|act.put_in|put in
+빼다|act.leave_out|leave out
+꺼내다|act.take_out|take out
+버리다|act.throw_away|throw away
+줍다|act.pick_up|pick up
+잡다|act.catch|catch
+잃어버리다,잃다|act.lose|lose
+훔치다,훔쳐가다|act.steal|steal
+도둑맞다|act.be_robbed|be robbed|x
+열다|act.open|open
+닫다|act.close|close
+잠그다|act.lock|lock
+열리다|act.be_open|open|x
+켜다|act.turn_on|turn on
+끄다|act.turn_off|turn off
+만들다|act.make|make
+고치다,수리하다|act.repair|repair
+요리하다|act.cook|cook
+끓이다|act.boil|boil
+굽다|act.grill|grill
+볶다|act.fry|stir-fry
+썰다|act.slice|slice
+청소하다,치우다|act.clean|clean
+빨래하다,세탁하다|act.do_laundry|do the laundry|x
+설거지하다|act.wash_dishes|wash the dishes|x
+쇼핑하다,장보다,장 보다|act.shop|go shopping|x
+놀다|act.play|play|x
+게임하다|act.play_game|play games|x
+운동하다|act.exercise|exercise|x
+수영하다|act.swim|swim|x
+등산하다|act.hike|go hiking|x
+낚시하다|act.fish|go fishing|x
+여행하다|act.travel|travel|x
+춤추다,춤을 추다|act.dance|dance|x
+노래하다,노래 부르다|act.sing|sing|x
+그리다|act.draw|draw
+찍다|act.photograph|take a picture of
+연습하다|act.practise|practise
+준비하다|act.prepare|prepare
+시작하다|act.begin|begin
+끝나다|act.end|end|x
+끝내다|act.finish|finish
+계속하다|act.continue|continue
+만나다,뵙다,뵈다|act.meet|meet
+헤어지다|act.break_up|break up|x
+사귀다|act.start_dating|go out together|x
+데이트하다|act.date|go on a date|x
+결혼하다|act.get_married|get married|x
+약혼하다|act.get_engaged|get engaged|x
+이혼하다|act.divorce|get divorced|x
+사랑하다|act.love|love
+좋아하다|act.like|like
+싫어하다|act.dislike|dislike
+보고 싶다,보고싶다,그립다,그리워하다|feeling.miss|miss
+놀리다|act.tease|tease
+초대하다|act.invite|invite
+소개하다|act.introduce|introduce
+인사하다|act.greet|greet|h
+돕다,도와주다|act.help|help
+돌보다,봐주다|act.look_after|look after
+키우다|act.raise|raise
+태어나다|act.be_born|be born|x
+낳다|act.have_baby|have a baby|x
+임신하다|act.be_pregnant|be pregnant|x
+죽다,돌아가시다|act.die|die|x
+이사하다,이사가다,이사 가다|act.move_house|move house|x
+이사오다,이사 오다|act.move_in|move in|x
+전화하다,연락하다|act.phone|phone|h
+보내다|act.send|send
+부치다|act.post|post
+울다|act.cry|cry|x
+웃다|act.laugh|laugh|x
+화내다,화나다|feeling.angry|be angry|x
+싸우다|act.quarrel|quarrel|x
+때리다|act.hit|hit
+밀다|act.push|push
+당기다|act.pull|pull
+소리치다,소리지르다|act.shout|shout|x
+떠들다|act.make_noise|make noise|x
+거짓말하다|act.lie|lie|x
+속이다|act.cheat|cheat
+욕하다|act.insult|swear at
+사과하다|act.apologize|apologize|h
+용서하다|act.forgive|forgive
+걱정하다|feeling.worried|worry|x
+위로하다|act.comfort|comfort
+칭찬하다|act.compliment|praise
+축하하다|act.congratulate|congratulate
+약속하다|act.promise|promise
+지키다|act.keep|keep
+노력하다|act.try|try hard|x
+포기하다|act.give_up|give up
+다치다|act.be_hurt|be hurt
+삐다,접질리다|act.sprain|sprain
+체하다|act.get_indigestion|have indigestion|x
+양치하다,이를 닦다,이 닦다|act.brush_teeth|brush my teeth|x
+만지다,건드리다|act.touch|touch
+비키다|act.step_aside|move out of the way|x
+맡다|act.take_on|do
+정하다,결정하다|act.decide|decide
+취직하다|act.start_job|start a job|x
+입원하다|act.be_hospitalized|go into hospital|x
+묻히다|act.stain|stain
+담그다|act.soak|soak
+물다|act.bite|bite
+챙기다|act.take_with|remember to take
+들르다|act.drop_by|drop by|e
+넘어지다|act.fall|fall over|x
+쓰러지다|act.faint|collapse|x
+부러지다|act.break_bone|break|x
+토하다|act.vomit|throw up|x
+기침하다|act.cough|cough|x
+어지럽다|feeling.dizzy|dizzy|a
+낫다|act.recover|get better|x
+진찰하다|act.examine|examine
+고장나다,고장 나다,망가지다|act.break_down|be broken|x
+깨지다|act.shatter|break|x
+막히다|act.be_blocked|be blocked|x
+새다|act.leak|leak|x
+걸리다|act.take_time|take|x
+늦다|act.be_late|be late|x
+서두르다|act.hurry|hurry|x
+조심하다|act.be_careful|be careful|x
+피우다|act.smoke|smoke
+취하다|act.get_drunk|get drunk|x
+신고하다|act.report|report
+확인하다|act.check|check
+신청하다,등록하다|act.apply|apply for
+지원하다|act.apply|apply|e
+계약하다|act.sign_lease|sign a contract for
+충전하다|act.top_up|charge, top up
+작성하다|act.fill_in|fill in
+자르다|act.cut|cut
+염색하다|act.dye|dye
+어울리다|act.suit|suit|h
+생기다,나다,일어나다|act.happen|happen|x
+보여주다|act.show|show
+필요없다|act.not_need|not need|i
+잘하다|act.do_well|be good at
+추천하다|act.recommend|recommend
+추가하다|act.add|add
+구경하다,둘러보다|act.look_around|look around|x
+줄이다|act.turn_down|turn down
+높이다|act.turn_up|turn up
+고프다|feeling.hungry|hungry|a
+마르다|feeling.thirsty|thirsty|a
+없어지다,사라지다|act.disappear|disappear|x
+이기다|act.win|win
+졸업하다|act.finish_school|finish school|x
+포함하다,포함되다|act.include|include
+되다|act.become|become|i
+변하다|act.change_self|change|x
+필요하다|act.need|need|i
+부탁하다,부탁드리다|act.request|ask for
+원하다,바라다|act.want|want
+하다|act.do|do
+해보다|act.try_out|try
+맞다|act.be_right|be right|x
+틀리다|act.be_wrong|be wrong|x
+떨어지다|act.run_out|run out|x
+남다|act.be_left|be left|x
+불다|act.blow|blow|x
+그치다|act.let_up|stop|x
+속상하다|feeling.upset|upset|a
+길을 잃다,길 잃다|act.get_lost|get lost|x
+놓치다|act.miss|miss
+도망가다,도망치다|act.run_away|run away|x
+숨다|act.hide|hide|x
+쫓아가다|act.chase|chase
+안다|act.hug|hug
+업다|act.carry_child|carry on one's back
+데려가다,데리고 가다,데려다주다,데려다 주다,데려다 드리다|act.take_along|take along
+데려오다,데리러 가다,데리러 오다|act.fetch|fetch
+먹이다|act.feed|feed
+재우다|act.put_to_bed|put to bed
+갈다,갈아주다|act.change|change
+힘내다|act.cheer_up|cheer up|x
+고생하다,수고하다|act.toil|work hard|x
+참다|act.bear|put up with
+말리다|act.dry|dry
+들리다|act.be_heard|be heard|x
+보이다|act.be_seen|be seen|x
+묵다,머무르다|act.stay|stay|x
+지내다|act.get_along|be doing|x
+상관없다|act.not_mind|not matter|x
+관심있다|act.be_interested|be interested|x
+말 놓다,말놓다|act.speak_casually|speak casually|x
+반말하다|act.speak_casually|speak casually|x
+존댓말하다|act.speak_politely|speak politely|x
+축구하다|act.play_football|play football|x
+싶다|aux.want|want|x
+않다,아니하다|aux.not|not|x
+못하다|aux.cannot|cannot|x
+말다|aux.dont|don't|x
+지다|aux.become|become|x
+#a
+좋다|quality.good|good
+나쁘다|quality.bad|bad
+괜찮다|quality.okay|all right
+싫다|act.dislike|disliked
+맛있다|quality.tasty|delicious
+맛없다|quality.not_tasty|not tasty
+싱겁다|quality.bland|bland
+맵다|quality.spicy|spicy
+짜다|quality.salty|salty
+달다,달콤하다|quality.sweet|sweet
+시다|quality.sour|sour
+쓰다|quality.bitter|bitter
+느끼하다|quality.greasy|greasy
+시원하다|quality.refreshing|cool, refreshing
+뜨겁다|quality.hot|hot
+따뜻하다,따듯하다|quality.warm|warm
+미지근하다|quality.lukewarm|lukewarm
+차갑다|quality.cold|cold
+식다|quality.cold|cold
+춥다|feeling.cold|cold
+덥다|feeling.hot|hot
+신선하다,싱싱하다|quality.fresh|fresh
+상하다|quality.spoiled|spoiled
+비싸다|quality.expensive|expensive
+싸다,저렴하다|quality.cheap|cheap
+크다|quality.big|big
+작다|quality.small|small
+많다|quality.many|many
+적다|quality.few|few
+길다|quality.long|long
+짧다|quality.short|short
+높다|quality.high|high
+낮다|quality.low|low
+넓다|quality.spacious|spacious
+좁다|quality.narrow|cramped
+두껍다|quality.thick|thick
+얇다|quality.thin|thin
+무겁다|quality.heavy|heavy
+가볍다|quality.light|light
+빠르다|quality.fast|fast
+느리다|quality.slow|slow
+새롭다|quality.new|new
+오래되다|quality.old|old
+젊다|quality.young|young
+어리다|quality.young|young
+늙다|quality.aged|old
+깨끗하다|quality.clean|clean
+더럽다|quality.dirty|dirty
+조용하다|quality.quiet|quiet
+시끄럽다|quality.noisy|noisy
+밝다|quality.bright|bright
+어둡다|quality.dark|dark
+가깝다|quality.near|near
+멀다|quality.far|far
+쉽다|quality.easy|easy
+어렵다|quality.difficult|difficult
+편하다,편리하다|quality.comfortable|comfortable
+불편하다|quality.uncomfortable|uncomfortable
+위험하다|quality.dangerous|dangerous
+안전하다|quality.safe|safe
+예쁘다|quality.pretty|pretty
+아름답다|quality.beautiful|beautiful
+귀엽다|quality.cute|cute
+멋있다,멋지다|quality.stylish|good-looking
+잘생기다|quality.handsome|handsome
+못생기다|quality.ugly|ugly
+착하다|quality.good_hearted|good-hearted
+친절하다|quality.kind|kind
+똑똑하다|quality.smart|clever
+부지런하다,성실하다|quality.hardworking|hard-working
+게으르다|quality.lazy|lazy
+재미있다,재밌다|quality.fun|fun
+재미없다,지루하다|quality.boring|boring
+이상하다|quality.strange|strange
+특별하다|quality.special|special
+중요하다|quality.important|important
+유명하다|quality.famous|famous
+건강하다|quality.healthy|healthy
+날씬하다|quality.slim|slim
+뚱뚱하다|quality.fat|fat
+무례하다|quality.rude|rude
+정직하다,솔직하다|quality.honest|honest
+똑같다,같다|quality.same|the same
+다르다|quality.different|different
+비슷하다|quality.similar|similar
+가능하다|quality.possible|possible
+맑다|weather.clear|clear
+흐리다|weather.cloudy|cloudy
+쌀쌀하다|weather.chilly|chilly
+빨갛다|quality.red|red
+파랗다|quality.blue|blue
+노랗다|quality.yellow|yellow
+하얗다|quality.white|white
+까맣다|quality.black|black
+급하다|quality.urgent|urgent
+비다|quality.empty|empty
+배고프다,배 고프다|feeling.hungry|hungry
+배부르다,배 부르다|feeling.full|full
+목마르다,목 마르다|feeling.thirsty|thirsty
+피곤하다|feeling.tired|tired
+힘들다|feeling.exhausted|having a hard time
+졸리다|feeling.sleepy|sleepy
+아프다,편찮으시다|feeling.sick|unwell
+기쁘다|feeling.glad|glad
+행복하다|feeling.happy|happy
+즐겁다|feeling.happy|happy
+슬프다|feeling.sad|sad
+외롭다|feeling.lonely|lonely
+심심하다|feeling.bored|bored
+무섭다|feeling.afraid|scared
+부끄럽다,창피하다|feeling.ashamed|embarrassed
+답답하다|feeling.frustrated|frustrated
+억울하다|feeling.wronged|wronged
+서운하다,섭섭하다|feeling.hurt|hurt
+놀라다|feeling.surprised|surprised
+바쁘다|feeling.busy|busy
+한가하다|feeling.free|free
+고맙다,감사하다|act.thank|thankful
+미안하다,죄송하다|act.apologize|sorry
+반갑다|feeling.pleased|pleased to see you
+부럽다|feeling.envious|envious
+설레다|feeling.excited|excited
+감동하다,감동받다|feeling.moved|moved
+그렇다|quality.so|so
+이렇다|quality.like_this|like this
+어떻다|quality.how|how
+아니다|act.be_not|not
+짜증나다,짜증 나다|feeling.annoyed|annoyed
+충분하다|quality.enough|enough
+부족하다,모자라다|quality.lacking|not enough
+무사하다|quality.safe|safe

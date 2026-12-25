@@ -1,0 +1,67 @@
+{
+ "page": 8,
+ "cells": [
+  {
+   "ground": "pale",
+   "land": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "port": [
+    0,
+    0,
+    1,
+    0.5
+   ],
+   "animals": [
+    {
+     "who": "bitch",
+     "kind": "dog",
+     "color": "black",
+     "height": 36,
+     "facing": "left"
+    }
+   ],
+   "people": [],
+   "text": [
+    {
+     "say": "黑犬不白。",
+     "of": "bitch"
+    }
+   ]
+  },
+  {
+   "ground": "dark",
+   "land": [
+    0,
+    0,
+    0.5,
+    1
+   ],
+   "port": [
+    0,
+    0.5,
+    1,
+    0.5
+   ],
+   "animals": [
+    {
+     "who": "mare",
+     "kind": "horse",
+     "color": "white",
+     "height": 100,
+     "facing": "left"
+    }
+   ],
+   "people": [],
+   "text": [
+    {
+     "say": "白馬不黑。",
+     "of": "mare"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+/* A screen of the childhood that is put away stays away, whatever its own layout says. */
+.kid[hidden] { display: none !important; }

@@ -1,0 +1,2 @@
+#!/bin/sh
+cd "$(dirname "$0")" && exec "${MALMUN_PY:-$HOME/.cache/malmun-sound-venv/bin/python}" fit.py "$@"

@@ -1,0 +1,234 @@
+#adv
+빨리,얼른,어서|quality.fast|quickly
+천천히|quality.slow|slowly
+많이|quality.many|a lot
+조금,좀,약간|degree.little|a little
+너무|degree.too|too
+아주,매우,정말,진짜,무척,굉장히|degree.very|very
+제일,가장|degree.most|most
+더|degree.more|more
+덜|degree.less|less
+다시,또,한번더,한 번 더,다시 한번,다시한번|time.again|again
+같이,함께|with|together
+혼자,혼자서|alone|alone
+잘|well|well
+못|cannot|can't
+안|not|not
+아직|time.still|still
+벌써,이미|time.already|already
+항상,늘,맨날|time.always|always
+자주|time.often|often
+가끔|time.sometimes|sometimes
+보통|time.usually|usually
+별로|degree.not_really|not really
+전혀|degree.not_at_all|not at all
+거의|degree.almost|almost
+꼭,반드시|degree.surely|without fail
+아마,아마도|degree.maybe|maybe
+혹시|perhaps|by any chance
+제발|please|please
+그냥|just|just
+먼저|time.first|first
+처음,처음으로|time.first_time|for the first time
+새로|newly|newly
+직접|oneself|oneself
+서로|each_other|each other
+대충|roughly|roughly
+완전|degree.very|completely
+나중에,이따가,이따|time.later|later
+잠깐,잠시,잠깐만,잠시만|time.moment|for a moment
+갑자기|time.suddenly|suddenly
+오래|time.long|for a long time
+일찍|time.early|early
+모두 다,다,전부|number.all|all
+따로,각자|separately|separately
+조용히|quality.quiet|quietly
+조심히|quality.careful|carefully
+똑바로,쭉|place.straight|straight
+열심히|quality.hardworking|hard
+원래|time.originally|originally
+역시|as_expected|as expected
+주로|time.usually|mostly
+특히|degree.especially|especially
+그만|enough|enough
+한번|once|once
+이제|time.now|now
+금방,곧|time.soon|soon
+바로|time.at_once|right away
+정확히|exactly|exactly
+살살|quality.gentle|gently
+다시는|time.never_again|never again
+좀 더|degree.more|a little more
+만약,만약에|if|if
+영어로|in_english|in English
+한국말로,한국어로|in_korean|in Korean
+#conj
+그리고|and|and
+그런데,근데|but|but, by the way
+하지만,그렇지만|but|but
+그래서,그러니까|so|so
+그러면,그럼|then|then
+왜냐하면|because|because
+또는,아니면,혹은|or|or
+#det
+이|here|this
+그|there|that
+저|yonder|that over there
+이런|here|this kind of
+그런,저런|there|that kind of
+무슨|what|what
+어떤,어느|which|which
+몇|how_many|how many
+다른|other|another
+새|quality.new|new
+우리|us|our
+제,내|me|my
+네,니|you|your
+모든|all|every
+첫|first|first
+여러|many|several
+#dep
+수|dep.can|way
+줄|dep.knowhow|how to
+적|dep.once|occasion
+때문|dep.because|because of
+지|dep.since|since
+중|dep.during|in the middle of
+전|dep.before|before
+후,뒤|dep.after|after
+동안|dep.for|during
+#pro
+저,제가,전|me|I
+나,내가,난|me|I
+우리,저희|us|we
+너,네가,니가,넌|you|you
+당신,그쪽 분,자기,여보|you|you
+그분,그 사람,걔,쟤|them|that person
+이거,이것,요거,이건,이게|this|this
+그거,그것,그건,그게|that|that
+저거,저것,저건,저게|yonder|that over there
+뭐,무엇,뭘,뭔,머|q.what|what
+누구,누가|q.who|who
+언제|q.when|when
+어디|q.where|where
+왜|q.why|why
+어떻게|q.how|how
+얼마|q.price|how much
+얼마나|q.how_many|how long, how much
+#time
+지금|time.now|now
+오늘|time.today|today
+내일|time.tomorrow|tomorrow
+모레|time.day_after_tomorrow|the day after tomorrow
+어제|time.yesterday|yesterday
+그저께,그제|time.day_before_yesterday|the day before yesterday
+아침|time.morning|morning
+점심|time.noon|lunchtime
+낮|time.daytime|daytime
+저녁|time.evening|evening
+밤|time.night|night
+새벽|time.dawn|the small hours
+오전|time.am|morning
+오후|time.pm|afternoon
+오늘 밤,오늘밤|time.tonight|tonight
+오늘 저녁|time.this_evening|this evening
+이번 주,이번주|time.this_week|this week
+다음 주,다음주|time.next_week|next week
+지난주,지난 주,저번 주|time.last_week|last week
+이번 달,이번달|time.this_month|this month
+다음 달,다음달|time.next_month|next month
+지난달,지난 달|time.last_month|last month
+올해,금년|time.this_year|this year
+내년|time.next_year|next year
+작년|time.last_year|last year
+주말|time.weekend|weekend
+평일|time.weekday|weekday
+매일,날마다|time.every_day|every day
+매주|time.every_week|every week
+매달|time.every_month|every month
+다음,다음에|time.next|next time
+요즘,요새|time.these_days|these days
+아까,방금|time.just_now|just now
+옛날,예전|time.long_ago|long ago
+봄|time.spring|spring
+여름|time.summer|summer
+가을|time.autumn|autumn
+겨울|time.winter|winter
+월요일|time.monday|Monday
+화요일|time.tuesday|Tuesday
+수요일|time.wednesday|Wednesday
+목요일|time.thursday|Thursday
+금요일|time.friday|Friday
+토요일|time.saturday|Saturday
+일요일|time.sunday|Sunday
+시간|time.time|time
+하루|time.day|day
+이틀|time.two_days|two days
+사흘|time.three_days|three days
+나흘|time.four_days|four days
+일주일|time.one_week|a week
+때|time.when|time
+정오|time.noon|noon
+자정|time.midnight|midnight
+#counter
+개|number.piece|n
+인분|number.portion|s
+그릇|number.bowl|n
+잔|number.cup|n
+롤|number.reel|n
+채|number.bedding|n
+병|number.bottle|n
+캔|number.can|n
+줄|number.roll|n
+접시|number.plate|n
+조각|number.slice|n
+판|number.board|n
+모|number.block|n
+마리|number.animal|n
+통|number.head|n
+포기|number.head|n
+명|number.person|n
+분|number.person|n
+사람|number.person|n
+권|number.book|n
+장|number.sheet|n
+매|number.sheet|s
+벌|number.garment|n
+켤레|number.pair|n
+송이|number.flower|n
+다발|number.bunch|n
+단|number.bunch|n
+봉지|number.bag|n
+팩|number.pack|n
+갑|number.pack|n
+박스|number.box|n
+상자|number.box|n
+알|number.pill|n
+대|number.vehicle|n
+칸|number.room|n
+가지|number.kind|n
+번|number.time|n
+살|number.years_old|n
+세|number.years_old|s
+시|number.oclock|n
+시간|number.hour|n
+분|number.minute|s
+초|number.second|s
+일|number.day|s
+박|number.night|s
+주|number.week|s
+주일|number.week|s
+달|number.month|n
+개월|number.month|s
+년|number.year|s
+월|number.month_of_year|s
+층|number.floor|s
+호|number.unit|s
+호선|number.line|s
+원|number.won|s
+킬로,킬로그램,키로|number.kg|s
+그램|number.gram|s
+미터|number.metre|s
+리터|number.litre|s
+학년|number.school_year|s
+근|number.geun|n

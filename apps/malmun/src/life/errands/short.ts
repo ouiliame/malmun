@@ -1,0 +1,12 @@
+import { DAY, PLAYER, type ConceptId, type LocalText, type Sim } from '../../core';
+import { josa } from '../../lang/ko/hangul';
+
+/** What the player is running short of, a line each, most pressing first: the rent, something to eat, the one thing a dish still lacks, medicine. */
+export function short(sim: Sim): LocalText[] {
+  const ko = sim.plan.lang === 'ko', me = sim.player, out: LocalText[] = [], T = (k: string, f: string, en: string) => void out.push({ text: ko ? k : f, en }), home = me.household ? sim.households.get(me.household)?.home ?? null : null, money = (n: number) => sim.lang.money(n), low = (s: string) => s.replace(/^(an?|the) /, '');
+  const l = sim.service('homes').lease(), purse = me.money + (me.household ? sim.households.get(me.household)?.money ?? 0 : 0); if (l && l.due - sim.now < 3 * DAY && purse < l.rent + l.owed) { const n = l.rent + l.owed - purse; T(`월세가 ${money(n)} 모자란다.`, `Il manque ${money(n)} pour le loyer.`, `You’re ${money(n)} short for the rent.`); }
+  const food = [...sim.items.values()].some(i => ((i.at.in === 'person' && i.at.id === PLAYER) || (home && i.at.in === 'place' && i.at.id === home)) && (sim.itemTypes.get(i.type)?.gives?.fed ?? 0) > 0.05); if (home && !food) T('집에 먹을 게 없다.', 'Il n’y a rien à manger à la maison.', 'There’s nothing to eat at home.');
+  if (home) { const r = sim.service('health').recipes(PLAYER, home).filter(x => x.missing.length === 1 && x.items.length > 0).sort((a, b) => b.items.length - a.items.length)[0]; if (r) { const c = r.missing[0], w = sim.lang.words(c)[0], dish = [...sim.itemTypes.values()].find(t => t.concept === r.recipe.makes || t.id === r.recipe.makes); if (w && dish) T(`${w.lemma}만 있으면 ${josa(dish.name.text, '을')} 할 수 있다.`, `Il ne manque que ça pour faire ${dish.name.text} : ${w.lemma}.`, `Only ${low(w.en.split(/[;,(]/)[0].trim())} is missing for ${low(dish.name.en.split(/[;,(]/)[0].trim())}.`); } }
+  const ill = sim.service('body').ill(PLAYER), cure: Partial<Record<string, ConceptId>> = { 'body.cold': 'item.cold_medicine', 'body.flu': 'item.cold_medicine', 'body.body_aches': 'item.painkiller', 'body.upset_stomach': 'item.digestive' }, c = ill && cure[ill]; if (c && !sim.carried(PLAYER).some(i => sim.itemTypes.get(i.type)?.concept === c)) { const w = sim.lang.words(c)[0]; if (w) T(`${josa(w.lemma, '이')} 필요하다.`, `Il faudrait quelque chose : ${w.lemma}.`, `You need ${w.en.split(/[;,(]/)[0].trim()}.`); }
+  return out.slice(0, 3);
+}

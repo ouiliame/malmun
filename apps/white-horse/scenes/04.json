@@ -1,0 +1,67 @@
+{
+ "page": 4,
+ "cells": [
+  {
+   "ground": "pale",
+   "land": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "port": [
+    0,
+    0,
+    1,
+    0.5
+   ],
+   "animals": [
+    {
+     "who": "foal",
+     "kind": "horse",
+     "color": "black",
+     "height": 50,
+     "facing": "left"
+    }
+   ],
+   "people": [],
+   "text": [
+    {
+     "say": "馬",
+     "of": "foal"
+    }
+   ]
+  },
+  {
+   "ground": "dark",
+   "land": [
+    0,
+    0,
+    0.5,
+    1
+   ],
+   "port": [
+    0,
+    0.5,
+    1,
+    0.5
+   ],
+   "animals": [
+    {
+     "who": "hound",
+     "kind": "dog",
+     "color": "white",
+     "height": 74,
+     "facing": "right"
+    }
+   ],
+   "people": [],
+   "text": [
+    {
+     "say": "犬",
+     "of": "hound"
+    }
+   ]
+  }
+ ]
+}

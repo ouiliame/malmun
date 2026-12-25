@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Omanke</title>
+<meta name="description" content="An island whose people speak a language of its own. Learn it by watching them.">
+<meta name="theme-color" content="#f3e8cf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3e8cf'/%3E%3Cpath d='M4 20q4-5 8 0t8 0 8 0M4 26q4-5 8 0t8 0 8 0' fill='none' stroke='%232b4a86' stroke-width='2.6'/%3E%3Ccircle cx='21' cy='10' r='4.5' fill='%23d8492f'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg id="poster" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1600" height="1000" fill="#f3e4c6"/><path d="M0 0h1600v150q-300 40-700 14T0 178z" fill="#4f8fbd"/><path d="M0 178q500 30 900-14t700-14v70q-420 46-820 20T0 262z" fill="#a9c6c6"/>
+<circle cx="1190" cy="330" r="74" fill="#d8492f"/><path d="M150 330h360M260 356h420M980 420h470M1080 446h260" stroke="#fbf4e2" stroke-width="15" stroke-linecap="round"/>
+<path d="M330 640C450 560 560 420 660 380c70-28 110 30 170 78 90 72 190 104 330 182z" fill="#2f5f55" stroke="#182449" stroke-width="7" stroke-linejoin="round"/><path d="M660 380c70-28 110 30 170 78 90 72 190 104 330 182H930c-90-70-190-170-270-260z" fill="#7c9a52"/><path d="M700 440l60 70M730 440l90 96M590 470l-70 90M620 480l-60 96M650 500l-40 90" stroke="#182449" stroke-width="5" stroke-linecap="round"/>
+<path d="M250 660q250-52 560-34t520 40v40H250z" fill="#ecd8a8" stroke="#182449" stroke-width="6"/>
+<rect y="676" width="1600" height="324" fill="#1f5f95"/><path d="M0 700q400-34 800-10t800-6v60q-420 22-820 4T0 760z" fill="#8cc3bb"/>
+<path d="M40 716q200-14 380 0M560 706q240 8 420-4M1090 712q200-14 430 2M-20 742q260-10 400 4M640 748q160-10 330 2M1180 744q160 8 340-4" fill="none" stroke="#fbf4e2" stroke-width="7" stroke-linecap="round"/>
+<path d="M120 806h210M420 822h330M900 800h180M1180 826h300M20 872h270M480 880h180M760 868h340M1260 884h260M180 940h360M680 944h240M1040 932h380" stroke="#7fb0c4" stroke-width="9" stroke-linecap="round"/>
+<path d="M1010 640c60 34 210 34 268-10l-26 62q-104 30-214 0z" fill="#b07b4c" stroke="#182449" stroke-width="7" stroke-linejoin="round"/><path d="M1010 640c60 34 210 34 268-10l-6 16c-70 34-190 34-254 10z" fill="#d8492f"/></svg>
+<p id="note" role="alert" hidden></p>
+<canvas id="view" tabindex="0" aria-label="The island. Move with W A S D or the arrow keys, press E to pick up, Enter to speak, N for the notebook."></canvas>
+<div id="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M52 6C24 4 5 26 7 52c2 27 24 43 48 41 25-2 40-23 38-46C91 24 74 9 46 8"/></svg></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="bubbles" aria-live="polite"></div>
+<h1 id="name" aria-label="Omanke"><span aria-hidden="true">O</span><span aria-hidden="true">M</span><span aria-hidden="true">A</span><span aria-hidden="true">N</span><span aria-hidden="true">K</span><span aria-hidden="true">E</span></h1>
+<button id="sound" class="round" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<div id="dock">
+  <div id="words" hidden></div>
+  <div id="bar">
+    <button id="open" class="key" aria-label="Notebook"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9.5 4v16M12.5 9h3M12.5 12.5h3"/></svg><kbd>N</kbd></button>
+    <form id="say"><input id="line" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" aria-label="Say something in their language" placeholder="Say something"><button type="button" id="rub" aria-label="Erase last word" hidden><svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button><button type="button" id="keys" aria-label="Keyboard" hidden><svg viewBox="0 0 24 24"><path d="M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 14.7h8"/></svg></button><button id="send" aria-label="Speak"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button></form>
+    <button id="use" class="key" hidden><span></span><kbd>E</kbd></button>
+  </div>
+</div>
+<aside id="book" hidden role="dialog" aria-label="Notebook">
+  <header><nav role="tablist"><button role="tab" id="tw" aria-selected="true">Words</button><button role="tab" id="tl" aria-selected="false">Sentences</button></nav><button id="close" class="round" aria-label="Close notebook"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div id="page"></div>
+</aside>
+<section id="end" hidden></section>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+cafe|아니요, 네 잔 말고 두 잔 주세요 => no | order item.thing×2 => No. Two cups of one, please.
+cafe|네 잔 말고 두 잔이요 => order item.thing×2 => Two cups of one, please.
+cafe|두 개는 빼 주세요 => request act.make who=you what=that item.thing how=-item.thing => Please make it without thing.
+cafe|아, 죄송해요. 커피로 바꿔 주세요 => apologize | return_goods drink.coffee×1 why act.exchange => I’m sorry. I’d like to exchange coffee.
+cafe|유자차 말고 커피 주세요 => order drink.coffee×1 instead of drink.citron_tea => One coffee instead of citron tea, please.
+restaurant|아니요, 돼지국밥은 한 그릇만 주세요 => no | order food.pork_soup×1 => No. One bowl of pork and rice soup, please.
+restaurant|떡볶이는 취소할게요 => cancel food.spicy_rice_cakes×all => Please cancel the spicy rice cakes.
+restaurant|떡볶이는 빼 주세요 => request act.make who=you what=that item.thing how=-food.spicy_rice_cakes => Please make it without spicy rice cakes.
+restaurant|떡볶이 취소해 주세요 => cancel food.spicy_rice_cakes×all => Please cancel the spicy rice cakes.
+cafe|아메리카노 두 잔 주시고요, 케이크도 하나 주세요 => order drink.americano×2, food.cake×1 => Two cups of americano and one cake, please.
+restaurant|돼지국밥 두 그릇 주시고 소주 한 병 주세요 => order food.pork_soup×2, drink.soju×1 => Two bowls of pork and rice soup and one bottle of soju, please.
+restaurant|돼지국밥 두 개하고 공깃밥 하나 => order food.pork_soup×2, food.cooked_rice×1 => Two pork and rice soup and one rice, please.
+market|계란 한 판 주세요 => order food.egg×30 => 30 eggs, please.
+market|사과 다섯 개 주시고요 배도 두 개 주세요 => order food.apple×5, food.pear×2 => Five apples and two pears, please.
+restaurant|고기 없는 거 있어요? => ask act.have who=you what=item.thing how=-food.meat => Do you have something without meat?
+restaurant|고기 안 들어간 거 있어요? => ask act.have who=you what=item.thing how=-food.meat => Do you have something without meat?
+restaurant|맵지 않은 거 있어요? => ask act.have who=you what=item.thing how=-quality.spicy => Do you have something that isn’t spicy?
+|저는 학생이 아니에요 => tell !act.be who=me what=person.student => I’m not a student.
+|저는 한국 사람이 아니에요 => tell !act.be who=me what=person.person of place.korea => I’m not Korean.
+|학생 아니에요 => tell !act.be who=me what=person.student => I’m not a student.
+restaurant|안 매운 거 있어요? => ask act.have who=you what=item.thing how=-quality.spicy => Do you have something that isn’t spicy?
+restaurant|고기 빼고 주세요 => order that item.thing×1 -food.meat => That without meat, please.
+restaurant|고기는 안 먹어요 => tell !act.eat who=me what=food.meat => I don’t eat meat.
+market|세 마리에 만 원에 주시면 안 돼요? => haggle ₩10000 => How about ₩10,000?
+market|만 원에 해 주시면 안 될까요? => haggle ₩10000 => How about ₩10,000?
+market|만 원에 주실 수 있어요? => haggle ₩10000 => How about ₩10,000?
+market|깎아 주셔서 감사합니다 => thank for act.lower_price who=you => Thank you for lowering the price.
+market|도와주셔서 감사합니다 => thank for act.help who=you => Thank you for helping.
+market|조금만 깎아 주시면 안 돼요? => haggle less => Could you lower the price a little?
+market|좀 싸게 안 돼요? => haggle less => Could you lower the price a little?
+|시장이 어느 쪽이에요? => ask where? act.exist who=place.market => Where is the market?
+|지하철역이 어디 있는지 아세요? => ask where? act.exist who=place.metro => Where is the subway station?
+|시장에 가려면 어떻게 가야 돼요? => ask how? act.go who=you to=place.market => How do I get to the market?
+|시장에 가려면 어떻게 해야 해요? => ask how? act.go who=you to=place.market => How do I get to the market?
+|여기서 시장까지 걸어서 얼마나 걸려요? => ask how_many? act.take_time to=place.market with=act.walk => How long does it take to get to the market on foot?
+|화장실 어디 있는지 알려 주세요 => ask where? act.exist who=place.toilet => Where is the toilet?
+|시장 가는 길 좀 알려 주세요 => ask where? act.exist who=place.market => Where is the market?
+|병원이 여기서 멀어요? => ask quality.far who=place.hospital where=place.here => Is the hospital far here?
+|이 근처에 은행 있어요? => ask act.exist who=place.bank where=this place.near => Is there a bank near here?
+|길 좀 물어볼게요 => call => Excuse me.
+|실례지만 우체국이 어디예요? => call | ask where? act.exist who=place.post => Excuse me. Where is the post office?
+|저 좀 데려다 주실 수 있어요? => request act.take_along who=you to=me => Please take me there.
+|시장에 가고 싶은데요 => ask how? act.go who=you to=place.market => How do I get to the market?
+|버스는 어디서 타요? => ask where? act.ride who=you what=item.bus => Where do you take a bus?
+hospital|발목을 삐었어요 => tell act.sprain[past] who=me what=body.ankle => I sprained my ankle.
+pharmacy|감기에 걸렸어요 => tell feeling.sick who=me what=body.cold => I have a cold.
+pharmacy|감기 걸렸어요 => tell feeling.sick who=me what=body.cold => I have a cold.
+pharmacy|체했어요 => tell feeling.sick who=me what=body.indigestion => I have indigestion.
+pharmacy|소화가 안 돼요 => tell feeling.sick who=me what=body.indigestion => I have indigestion.
+hospital|감기 기운이 있어요 => tell act.have who=me what=body.cold => I have an a cold.
+hospital|진료 받으러 왔어요 => tell feeling.sick who=me => I’m unwell.
+pharmacy|머리 아플 때 먹는 약 있어요? => ask act.have who=you what=item.medicine how=body.head => Do you have medicine for a sore head?
+hospital|여기가 아파요 => tell feeling.sick who=me where=place.here => It hurts here.
+hospital|기침이 나요 => tell act.happen who=body.cough => I have a cough.
+hospital|어제부터 열이 나요 => tell act.happen who=body.fever when=time.yesterday => I have a fever yesterday.
+hospital|토했어요 => tell act.vomit[past] who=me => I threw up.
+hospital|손을 다쳤어요 => tell act.be_hurt[past] who=me what=body.hand => I hurt my hand.
+police|여권을 잃어버렸어요 => report act.lose[past] who=me what=item.passport => I lost my passport.
+police|길을 잃었어요 => report act.get_lost[past] who=me => I’m lost.
+police|지갑을 주웠어요 => report act.pick_up[past] who=me what=item.wallet => I picked up a wallet.
+police|누가 제 가방을 훔쳐 갔어요 => report act.steal[past] who=person.thief what=item.bag of me => A thief stole my bag.
+police|도둑맞았어요 => report act.be_robbed[past] who=me => I was robbed.
+police|신고하러 왔어요 => report act.happen => I’d like to report something.
+home|뛰지 마 => forbid act.run who=you => Don’t run.
+home|가지 마 => forbid act.go who=you => Don’t go.
+home|먹지 마 => forbid act.eat who=you => Don’t eat.
+home|만지지 마 => forbid act.touch who=you => Don’t touch.
+home|밥 먹어 => request act.eat who=you what=food.cooked_rice => Eat.
+home|옷 입어 => request act.wear who=you what=item.clothes => Wear clothes.
+home|빨리 일어나 => request act.get_up who=you => Get up.
+home|엄마한테 말해 => request act.say who=you to=family.mother => Say to your mother.
+home|이리 와 => request act.come who=you to=place.here => Come here.
+home|양치해 => request act.brush_teeth who=you => Brush your teeth.
+home|자, 이거 먹어 => request act.eat who=you what=this item.thing => Eat this.
+home|손 씻어 => request act.wash who=you what=body.hand => Wash your hands.
+home|숙제 했어? => ask act.homework[past] who=you => Did you do homework?
+home|안 자? => ask !act.sleep who=you => Don’t you sleep?
+|밥 먹었어 => tell act.eat[past] who=me what=food.cooked_rice => I have eaten.
+|나 지금 집에 가 => tell act.go who=me to=place.home when=time.now => I’m going home.
+restaurant|물 좀 줄래요? => order drink.water×1 => One water, please.
+restaurant|커피 한 잔 줄래요? => order drink.coffee×1 => One cup of coffee, please.
+|번호 좀 줄래요? => request act.give who=you what=person.phone_number to=me => Please give me a phone number.
+|제가 살게요 => promise act.buy[future] who=me => I’ll pay for it.
+|제가 커피 살게요 => promise act.buy[future] who=me what=drink.coffee => I’ll buy coffee.
+cafe|화장실 좀 써도 돼요? => ask act.use(may) who=me what=place.toilet => May I use the toilet?
+|택시 불러 주세요 => request act.call who=you what=item.taxi to=me => Please call a taxi.
+|경찰 불러 주세요 => request act.call who=you what=job.police_officer to=me => Please call a police officer.
+|비켜 주세요 => request act.step_aside who=you to=me => Please move out of the way.
+|잘 지내요 => ask how? feeling.fine who=you => How are you?
+|잘 지내요? => ask how? feeling.fine who=you => How are you?
+|전화 좀 써도 될까요? => ask act.use(may) who=me what=item.phone => May I use a mobile phone?
+|네, 제가 맡을게요 => yes | promise act.take_on[future] who=me => Yes. I’ll do.
+restaurant|파전 한 장 주세요 => order food.pancake×1 => One sheet of savoury pancake, please.
+convenience|라면 세 개 주세요 => order food.ramyeon×3 => Three instant noodles, please.
+convenience|생수 두 개 주세요 => order drink.water×2 => Two waters, please.
+cafe|커피 두 개 주세요 => order drink.coffee×2 => Two coffees, please.
+convenience|맥주 두 개 주세요 => order drink.beer×2 => Two beers, please.
+|자장가 불러 줄게 => offer act.sing[future] who=me what=topic.lullaby => I’ll sing the lullaby for you.
+convenience|휴지 한 개 주세요 => order item.tissue×1 => One tissue, please.
+home|이불 한 채 => order item.blanket×1 => One blanket, please.
+market|딸기 한 팩 주세요 => order food.strawberry×1 => One pack of strawberries, please.
+market|버섯 한 팩 주세요 => order food.mushroom×1 => One pack of mushrooms, please.
+|저는 배가 고파요 => tell feeling.hungry who=me => I’m hungry.
+|배고파 죽겠어요 => tell feeling.hungry who=me => I’m hungry.
+|추워요 => tell feeling.cold who=me => I’m cold.
+|저는 이 동네에 처음 왔어요 => tell act.come[past] who=me to=this place.village => I came to this neighbourhood.
+|이사 왔어요 => tell act.move_in[past] who=me => I moved in.
+|어제 이사 왔어요 => tell act.move_in[past] who=me when=time.yesterday => I moved in yesterday.
+|커피 좋아하세요? => ask act.like who=you what=drink.coffee => Do you like coffee?
+|방을 구하고 있어요 => rent place.room => I’m looking for a room.
+|이 동네에 친구가 없어요 => tell !act.have who=me what=person.friend where=this place.village => I don’t have a friend at this neighbourhood.
+|저는 아직 친구가 없어요 => tell !act.have who=me what=person.friend => I don’t have a friend.
+|여기는 어떤 동네예요? => ask how? act.be who=place.here => What’s this place like?
+agency|월급이 얼마예요? => ask how_many? job.wage who=you => How much is the pay?
+home|뭐 드실래요? => ask what? act.eat(want) who=you => What would you like to eat?
+home|뭐 먹을래요? => ask what? act.eat(want) who=you => What would you like to eat?
+|약 사다 드릴까요? => offer act.buy who=me what=item.medicine to=you => Shall I buy medicine?
+|제가 한번 가 볼게요 => promise act.visit[future] who=me => I’ll visit.
+|혼자 살아요 => tell act.live who=me with=person.nobody => I live alone.
+|외로워요 => tell feeling.lonely who=me => I’m lonely.
+|한국어를 배우고 있어요 => tell act.learn who=me what=topic.korean => I’m learning Korean.
+|한국말 잘 못해요 => tell !act.speak(can) who=me what=topic.korean => I can’t speak Korean.
+|한국말 잘하시네요 => compliment topic.korean of you => Your Korean is very good.
+|취미가 뭐예요? => ask what? person.hobby who=you => What are your hobbies?
+|주말에 보통 뭐 하세요? => ask what? act.do[habit] who=you when=time.weekend => What do you do at the weekend?
+|언제 만날까요? => ask when? act.meet who=us => When shall we meet?
+|몇 시에 만날까요? => ask when? act.meet who=us => When shall we meet?
+|어디에서 만날까요? => ask where? act.meet who=us => Where shall we meet?
+|우리 언제 만나기로 했죠? => ask when? act.meet[future] who=us => When will we meet?
+|저 기억하세요? => ask act.remember who=you what=me => Do you remember me?
+|저 기억나세요? => ask act.remember who=you what=me => Do you remember me?
+|제 이름은 민준이에요 => introduce "민준" => I’m Minjun.
+|저는 마이클이고 미국에서 왔어요 => introduce "마이클" | introduce from place.usa => I’m Maikeul. I’m from the United States.
+|오늘 날씨 좋네요 => tell quality.good who=topic.weather when=time.today => The weather is good today.
+|날씨가 춥네요 => tell feeling.cold who=topic.weather => The weather is cold.
+|주말 잘 보내세요 => wish time.weekend => Have a good weekend.
+|수고하세요 => farewell => Goodbye.
+|수고하셨습니다 => thank => Thank you.
+|돈이 없어요 => tell !act.have who=me what=item.money => I don’t have money.
+|돈 좀 빌려주실 수 있어요? => request act.lend who=you what=item.money to=me => Please lend me money.
+|지갑을 잃어버렸어요 => tell act.lose[past] who=me what=item.wallet => I lost my wallet.
+|피곤해요 => tell feeling.tired who=me => I’m tired.
+|잠을 못 잤어요 => tell !act.sleep(can)[past] who=me => I couldn’t sleep.
+|강아지 있어요? => ask act.have who=you what=topic.dogs => Do you have dogs?
+|강아지 키우세요? => ask act.raise who=you what=topic.dogs => Do you raise dogs?
+|맛있는 식당 추천해 주세요 => request act.recommend who=you what=place.restaurant to=me how=quality.tasty => Please recommend a delicious restaurant.
+|맛집 있어요? => ask act.exist who=place.restaurant => Is there a restaurant?
+|밥 먹었어요? => ask act.eat[past] who=you what=food.cooked_rice => Have you eaten?
+|식사하셨어요? => ask act.eat[past] who=you => Did you eat?
+|몇 시에 문 열어요? => ask when? act.open who=you => When do you open?
+|몇 시까지 해요? => ask when? act.close who=you => When do you close?
+|오늘 문 열어요? => ask act.open who=you when=time.today => Do you open today?
+|여기 자주 오세요? => ask act.come[habit] who=you to=place.here => Do you come here?
+|사진 찍어도 돼요? => ask act.photograph(may) who=me => May I take a picture?
+|사진 좀 찍어 주세요 => request act.photograph who=you to=me => Please take a picture.
+|여기 앉아도 될까요? => ask act.sit(may) who=me where=place.here => May I sit here?
+|자리 있어요? => ask act.exist who=place.seat => Is there a free seat?
+|두 명 자리 있어요? => ask act.exist who=place.seat n=2 => Is there a free seat for two people?
+|와이파이 비밀번호가 뭐예요? => ask what? act.be who=topic.wifi_password => What is the wifi password?
+|일자리 있어요? => apply => I’d like to work here.
+restaurant|여기서 일하고 싶은데요, 사람 구하세요? => apply => I’d like to work here.
+restaurant|일하고 싶어요 => apply => I’d like to work here.
+bath|목욕하고 싶어요 => order item.ticket×1 => One ticket, please.
+bath|목욕탕 표 한 장 주세요 => order item.ticket×1 => One ticket, please.
+bath|어른 한 명이요 => order item.ticket×1 => One ticket, please.
+|왜 울어? => ask why? act.cry who=you => Why are you crying?
+|무슨 일이야? => ask what? act.happen to=you => What’s the matter?
+|왜 그래? => ask what? act.happen to=you => What’s the matter?
+|길을 잃었어? => ask act.get_lost[past] who=you => Are you lost?
+|괜찮아? => ask how? feeling.fine who=you => How are you?
+|엄마 어디 있어? => ask where? act.exist who=family.mother => Where is your mother?
+|집이 어디야? => ask where? act.live who=you => Where do you live?
+|같이 갈까? => invite act.go who=us => Shall we go?
+|같이 기다리자 => invite act.wait who=us => Shall we wait?
+|제 잘못이에요 => apologize => I’m sorry.
+|몰라서 그랬어요 => apologize for topic.mistake[past] who=me => I’m sorry, I didn’t mean to.
+|약속에 늦어서 죄송해요 => apologize for act.be_late who=me => I’m sorry, I’m late.
+|축하해요 => congratulate => Congratulations!
+|취직했어요 => tell act.start_job[past] who=me => I started a job.
+|일을 구했어요 => tell act.start_job[past] who=me => I started a job.
+|아기가 태어났어요 => tell act.be_born[past] who=person.baby => A baby was born.
+|저 결혼해요 => tell act.get_married who=me => I’m getting married.
+|할머니가 돌아가셨어요 => tell act.die[past] who=family.grandmother => My grandmother died.
+|어머니가 돌아가셨어요 => tell act.die[past] who=family.mother => My mother died.
+restaurant|다음에 올게요 => farewell until time.later => See you later.
+restaurant|잘 먹었습니다 => thank for act.eat[past] who=me => Thank you for the food.
+restaurant|잘 먹겠습니다 => thank for act.eat[future] who=me => Thank you for the food.
+restaurant|너무 맛있어요 => compliment this food.meal quality.tasty => This meal is delicious.
+restaurant|이거 뭐예요? => ask what? act.be who=this item.thing => What is this?
+restaurant|뭐가 맛있어요? => ask what? quality.tasty => What’s delicious?
+restaurant|메뉴 좀 주세요 => order item.menu×1 => One menu, please.
+restaurant|물 좀 주세요 => order drink.water×1 => One water, please.
+restaurant|포장 되나요? => order  takeaway => To take away, please.
+restaurant|카드 돼요? => ask act.pay(may) with=item.card => Can I pay by card?
+restaurant|나갈게요 => promise act.go_out[future] who=me => I’ll go out.
+restaurant|주문할게요 => order  => I’d like to order.
+restaurant|아직 안 정했어요 => tell !act.decide[past] who=me => I didn’t decide.
+restaurant|이거 하나랑 저거 하나 주세요 => order this item.thing×1, that item.thing×1 => This and that, please.
+restaurant|영수증 주세요 => order item.receipt×1 => One receipt, please.
+agency|방 좀 볼 수 있어요? => request act.show who=you what=place.room to=me => Please show me a room.
+agency|바다 가까이에 있는 방 있어요? => rent place.room => I’m looking for a room near the sea.
+agency|더 싼 방 있어요? => rent place.room => I’m looking for a cheap room.
+agency|다른 방 있어요? => rent place.room => I’m looking for another room.
+agency|계약할게요 => rent => I’ll take it. I’d like to sign.
+agency|네, 계약할게요 => yes | rent => Yes. I’ll take it. I’d like to sign.
+agency|언제 들어갈 수 있어요? => ask when? act.enter(can) who=me => When can I go in?
+agency|월세가 얼마예요? => ask_price topic.rent => How much is the monthly rent?
+agency|보증금은 얼마예요? => ask_price topic.deposit => How much is the deposit?
+agency|이 방으로 할게요 => rent this place.room => I’ll take this room.
+agency|생각해 볼게요 => promise act.think[future] who=me => I’ll think about it.
+cafe|아메리카노 네 잔 주세요 >> 아니요, 네 잔 말고 두 잔 주세요 => no | order [to] drink.americano×2 => No. Make it two cups of americano.
+cafe|아메리카노 네 잔 주세요 >> 두 잔만 주세요 => order [to] drink.americano×2 => Make it two cups of americano.
+cafe|아메리카노 네 잔 주세요 >> 아니, 두 잔이요 => no | order [to] drink.americano×2 => No. Make it two cups of americano.
+cafe|아메리카노 네 잔 주세요 >> 아니요, 아메리카노 두 잔이요 => no | order [to] drink.americano×2 => No. Make it two cups of americano.
+cafe|아메리카노 네 잔 주세요 >> 두 잔 더 주세요 => order drink.americano×2 => Two cups of americano, please.
+market|사과 다섯 개 주세요 >> 두 개는 빼 주세요 => order [less] food.apple×2 => Take off two apples.
+market|사과 다섯 개 주세요 >> 사과는 빼 주세요 => cancel food.apple×all => Please cancel the apple.
+restaurant|비빔밥 하나 주세요 >> 고추장은 빼 주세요 => request act.make who=you what=that item.thing how=-food.chilli_paste => Please make it without chilli paste.
+cafe|유자차 한 잔 주세요 >> 아, 죄송해요. 커피로 바꿔 주세요 => apologize | order drink.coffee×1 instead of item.thing => I’m sorry. One coffee instead, please.
+cafe|유자차 한 잔 주세요 >> 유자차 말고 커피 주세요 => order drink.coffee×1 instead of drink.citron_tea => One coffee instead of citron tea, please.
+cafe|유자차 한 잔 주세요 >> 유자차를 커피로 바꿔 주세요 => order drink.coffee×1 instead of drink.citron_tea => One coffee instead of citron tea, please.
+cafe|유자차 한 잔 주세요 >> 커피로 할게요 => order drink.coffee×1 => One coffee, please.
+restaurant|돼지국밥 두 개하고 공깃밥 하나요 >> 아니요, 돼지국밥은 한 그릇만 주세요 => no | order [to] food.pork_soup×1 => No. Make it one bowl of pork and rice soup.
+restaurant|떡볶이 하나 주세요 >> 떡볶이는 취소할게요 => cancel food.spicy_rice_cakes×all => Please cancel the spicy rice cakes.
+restaurant|떡볶이 하나 주세요 >> 아니에요, 떡볶이 말고 순대 주세요 => no | order food.blood_sausage×1 instead of food.spicy_rice_cakes => No. One Korean blood sausage instead of spicy rice cakes, please.
+restaurant|김밥 두 줄 주세요 >> ~더 필요한 거 있으세요? >> 아니요, 괜찮아요 => no | decline => No, thank you.
+|~잘 지내셨어요? >> 네, 잘 지내요 => yes | tell feeling.fine who=me => Yes. I’m fine.
+|~뭐 해? >> 밥 먹어 => tell act.eat who=me what=food.cooked_rice => I eat rice.
+|밥 먹어 => request act.eat who=you what=food.cooked_rice => Eat.
+!|밥 먹어 => request act.eat who=you what=food.cooked_rice => Eat.
+!|빨리 와 => request act.come who=you => Come.
+|커피 마셔 => request act.drink who=you what=drink.coffee => Drink coffee.
+|공부해 => request act.study who=you => Study.
+!|공부해 => request act.study who=you => Study.
+!|학교 가 => request act.go who=you to=place.school => Go to the school.
+|빨리 와 => request act.come who=you => Come.
+bath|어른 두 명이요 => order item.ticket×2 => Two tickets, please.
+|안 자? => ask !act.sleep who=you => Don’t you sleep?
+|어머니가 편찮으세요 => tell feeling.sick who=family.mother => My mother is unwell.
+|친구 만나러 가요 => tell act.meet who=me what=person.friend => I meet a friend.
+|시장에 어떻게 가야 해요? => ask how? act.go(must) who=you to=place.market => How do I get to the market?
+|몇 번 버스 타야 돼요? => ask which? act.ride who=me what=item.bus => Which bus do I take?
+|아직 안 먹었어요 => tell !act.eat[past] who=me => I didn’t eat.
+|길을 잃었어요 => help_me => Please help me. I’m lost.
+|~커피 드실래요? >> 네, 주세요 => yes | accept => Yes, all right.
+|~커피 드실래요? >> 아니요, 괜찮아요 => no | decline => No, thank you.
+restaurant|이거 안 시켰어요 => tell !act.order[past] who=me what=this item.thing => I didn’t order this.
+restaurant|주문한 거 아직 안 나왔어요 => complain !act.come_out[past] who=act.order => My order didn’t come out.
+restaurant|커피가 식었어요 => complain quality.cold who=drink.coffee => The coffee is too cold.
+|집주인이 누구예요? => ask who? act.be who=person.owner => Who is an owner?
+|보일러가 안 돼요 => complain act.break_down[past] who=item.heater => The boiler is broken.
+|뜨거운 물이 안 나와요 => complain !act.come_out who=drink.hot_water => The hot water doesn’t come out.
+|옆집이 너무 시끄러워요 => complain quality.noisy who=place.next_door => Next door is too noisy.
+|조용히 해 주세요 => request act.be_quiet who=you to=me => Please be quiet.
+|우산 좀 빌려주세요 => request act.lend who=you what=item.umbrella to=me => Please lend me an umbrella.
+|명함 있으세요? => ask act.have who=you what=item.business_card => Do you have a business card?
+|전화번호가 어떻게 되세요? => ask what? person.phone_number who=you => What’s your phone number?
+|연락처 좀 알려 주세요 => request act.inform who=you what=person.phone_number to=me => Please tell me a phone number.
+|나중에 연락할게요 => promise act.phone[future] who=me => I’ll phone.
+|같이 가도 돼요? => invite act.go(may) who=us => Shall we go?
+|데려가 주세요 => request act.take_along who=you to=me => Please take me there.
+|내일 몇 시에 시작해요? => ask when? act.begin when=time.tomorrow => When does it begin tomorrow?
+|어제 왜 안 왔어요? => ask why? !act.come[past] who=you when=time.yesterday => Why didn’t you come yesterday?
+|기다렸어요 => tell act.wait[past] who=me => I waited.
+|보고 싶었어요 => tell feeling.miss[past] who=me what=you => I missed you.
+|생일이 언제예요? => ask when? person.birthday who=you => When is your birthday?
+|몇 살이세요? => ask how_many? person.age who=you => How old are you?
+|고향이 어디예요? => ask where? act.exist who=place.hometown of you => Where is your home town?
+|여기서 태어났어요? => ask act.be_born[past] who=you where=place.here => Were you born here?
+|여기 산 지 얼마나 됐어요? => ask how_many? act.live[past] who=you where=place.here => How long have you lived here?
+|한국 음식 좋아해요 => tell act.like who=me what=food.food of place.korea => I like Korean food.
+|매운 거 못 먹어요 => tell !act.eat(can) who=me what=quality.spicy => I can’t eat spicy food.
+|채식주의자예요 => tell act.be who=me what=person.vegetarian => I’m a vegetarian.
+|술 안 마셔요 => tell !act.drink who=me what=drink.alcohol => I don’t drink alcohol.
+|담배 안 피워요 => tell !act.smoke who=me what=item.cigarette => I don’t smoke cigarettes.
+|이거 어떻게 먹어요? => ask how? act.eat who=you what=this item.thing => How do you eat this?
+|천천히 말씀해 주세요 => repair slower => Could you speak more slowly?
+|한 번 더 말해 주세요 => repair repeat => Sorry, could you say that again?
+|이해했어요 => tell act.understand[past] who=me => I understood.
+|알겠어요 => accept => All right, good.
+|재미있어요 => compliment this item.thing quality.fun => This is fun.
+|피곤해 보여요 => tell feeling.tired who=you => You are tired.
+|괜찮으세요? => ask how? feeling.fine who=you => How are you?
+|도와드릴까요? => offer act.help who=me to=you => Can I help you?
+|들어 드릴까요? => offer act.carry who=me to=you => Shall I carry it?
+|제가 할게요 => promise act.do[future] who=me => I’ll do it.
+|걱정하지 마세요 => comfort => It’ll be all right.
+|힘들죠? => ask feeling.exhausted who=you => Are you having a hard time?
+|수고 많으셨어요 => thank => Thank you.
+|오랜만이에요 => greet => Hello.
+|저 왔어요 => tell act.come[past] who=me => I came.
+restaurant|주문한 음식이 안 나왔어요 => complain !act.come_out[past] who=food.food => The food didn’t come out.
+|피곤해 보이세요 => tell feeling.tired who=you => You are tired.
+|여기 산 지 오래됐어요? => ask act.live[past] who=you where=place.here => Did you live here?
+|여기 산 지 얼마나 되셨어요? => ask how_many? act.live[past] who=you where=place.here => How long have you lived here?
+|저 다음 주에 이사 가요 => tell act.move_house who=me when=time.next_week => I’m moving house next week.
+|월요일에 쉬어요? => ask act.rest who=you when=time.monday => Do you rest on Monday?
+|언제 쉬세요? => ask when? act.rest who=you => When do you rest?
+|언제 끝나요? => ask when? act.end => When does it end?
+|일 언제 끝나세요? => ask when? act.end who=job.job => When does work end?
+|오늘 뭐 했어요? => ask what? act.do[past] who=you when=time.today => What did you do today?
+|어제 뭐 하셨어요? => ask what? act.do[past] who=you when=time.yesterday => What did you do yesterday?
+|어디 가세요? => ask to? act.go who=you => Where are you going?
+|어디 갔다 왔어요? => ask to? act.go[past] who=you | ask act.come[past] who=you => Where did you go? Did you come?
+|영화 보러 갈래요? => invite act.see who=us what=topic.film => Shall we see film?
+|제가 저녁 살게요 => promise act.buy[future] who=me when=time.evening => I’ll pay for it.
+|우리 집에 놀러 오세요 => invite act.come who=you to=place.home of us => Come and see us at home.
+|저희 집에서 저녁 드실래요? => invite act.eat who=us what=food.dinner where=place.home of us => Shall we eat dinner at our home?
+|내일 일곱 시에 우리 집에서 봐요 => invite act.meet who=us where=place.home of us when=@19 => Shall we meet at our home at 7 p.m.?
+|늦을 것 같아요 => tell act.be_late[future] who=me => I will be late.
+|못 갈 것 같아요 => tell !act.go(can)[future] who=me => I can’t go.
+|비가 올 것 같아요 => tell weather.rain[future] => It will rain.
+|아픈 것 같아요 => tell feeling.sick who=me => I’m unwell.
+|맛있을 것 같아요 => tell quality.tasty[future] => It will be delicious.
+|급한 일이 생겼어요 => tell act.happen[past] who=job.job => Something came up.
+|다음에 가요 => tell act.go who=me when=time.next => I’m going next time.
+|다음에 만나요 => farewell until time.next => See you next time.
+|바빠요 => tell feeling.busy who=me => I’m busy.
+|시간이 없어요 => tell !act.have who=me what=time.time => I don’t have time.
+|그 사람 알아요? => ask act.know who=you what=that person.person => Do you know that person?
+|이웃이 누구예요? => ask who? act.be who=person.neighbour => Who is a neighbour?
+|조심하세요 => request act.be_careful who=you => Please be careful.
+|비 와요 => tell weather.rain => It’s raining.
+|우산 있어요? => ask act.have who=you what=item.umbrella => Do you have an umbrella?
+|문 좀 닫아 주세요 => request act.close who=you what=item.door to=me => Please close the door.
+|에어컨 좀 켜 주세요 => request act.turn_on who=you what=item.air_conditioner to=me => Please turn on the air conditioner.
+|저 외국인이에요 => introduce person.foreigner => I’m a foreigner.
+|저는 의사가 아니에요 => tell !act.be who=me what=job.doctor => I’m not a doctor.
+|저 결혼 안 했어요 => tell !act.get_married[past] who=me => I didn’t get married.
+|남자친구 있어요? => ask act.have who=you what=person.boyfriend => Do you have a boyfriend?
+|여자친구 없어요 => tell !act.have who=me what=person.girlfriend => I don’t have a girlfriend.
+|아이가 아파요 => tell feeling.sick who=person.child => A child is unwell.
+|아이를 찾고 있어요 => tell act.look_for who=me what=person.child => I’m looking for a child.
+|제 지갑 봤어요? => ask act.see[past] who=you what=item.wallet of me => Did you see my wallet?
+|이거 제 거예요 => tell act.be who=this item.thing what=item.thing of me => This is mine.
+|이거 누구 거예요? => ask who? act.own what=this item.thing => Whose is this?
+|이 지갑 주인이 누구예요? => ask who? act.own what=this item.wallet => Whose wallet is this?
+|감동했어요 => tell feeling.moved[past] who=me => I was moved.
+|화나셨어요? => ask feeling.angry who=you => Are you angry?
+|기분이 안 좋아요 => tell !feeling.good who=me => I’m not in a good mood.
+|기분이 좋아요 => tell feeling.good who=me => I’m in a good mood.
+|슬퍼요 => tell feeling.sad who=me => I’m sad.
+|무서워요 => tell feeling.afraid who=me => I’m scared.
+|아무도 없어요 => tell !act.exist who=person.nobody => There is nobody here.
+|문이 안 열려요 => tell !act.be_open who=item.door => A door doesn’t open.
+|열쇠를 잃어버렸어요 => tell act.lose[past] who=me what=item.key => I lost my key.
+|옆집에 살아요 => tell act.live who=me where=place.next_door => I live next door.
+|위층에 새로 이사 왔어요 => tell act.move_in[past] who=me to=place.upstairs => I moved in to upstairs.
+|잘 부탁드려요 => greet => Hello.
+|뭐 필요한 거 있어요? => ask what? act.need who=you => What do you need?
+|이 근처에 싼 식당 있어요? => ask act.exist who=place.restaurant where=this place.near how=quality.cheap => Is there a cheap restaurant near here?
+|한국 드라마를 좋아해요 => tell act.like who=me what=topic.drama of place.korea => I like Korean TV drama.
+|커피 한 잔 어때요? => invite act.drink who=us what=drink.coffee => Shall we drink coffee?
+|건배 => wish drink.toast => Cheers!
+|맛있게 드세요 => wish act.eat => Enjoy your meal.
+|제가 도와드릴게요 => offer act.help[future] who=me to=you => I’ll help you.
+|이거 받으세요 => request act.receive who=you what=this item.thing => Please receive this.
+|선물이에요 => give item.gift => Here, a gift.
+|이거 드릴게요 => give this item.thing => Here, this is for you.
+|빵 좀 드세요 => request act.eat who=you what=food.bread => Please eat bread.
+|사진 보여 주세요 => request act.show who=you what=item.photo to=me => Please show me a photo.
+|안 추워요? => ask !feeling.cold who=you => Aren’t you cold?
+|배 안 고파요? => ask !feeling.hungry who=you => Aren’t you hungry?
+|목 안 말라요? => ask !feeling.thirsty who=you => Aren’t you thirsty?
+|hello => greet => Hello.
+|thank you => thank => Thank you.
+|sorry => apologize => I’m sorry.
+|yes => yes => Yes.
+|no => no => No.
+|bye => farewell => Goodbye.

@@ -1,0 +1,72 @@
+{
+ "page": 9,
+ "cells": [
+  {
+   "ground": "dark",
+   "land": [
+    0.42,
+    0,
+    0.58,
+    1
+   ],
+   "port": [
+    0,
+    0,
+    1,
+    0.54
+   ],
+   "animals": [
+    {
+     "who": "hound",
+     "kind": "dog",
+     "color": "white",
+     "height": 74,
+     "facing": "right"
+    },
+    {
+     "who": "mare",
+     "kind": "horse",
+     "color": "white",
+     "height": 100,
+     "facing": "left"
+    }
+   ],
+   "people": [],
+   "text": [
+    {
+     "say": "犬非馬。"
+    }
+   ]
+  },
+  {
+   "ground": "dark",
+   "land": [
+    0,
+    0,
+    0.42,
+    1
+   ],
+   "port": [
+    0,
+    0.54,
+    1,
+    0.46
+   ],
+   "animals": [
+    {
+     "who": "mare",
+     "kind": "horse",
+     "color": "white",
+     "height": 100,
+     "facing": "left"
+    }
+   ],
+   "people": [],
+   "text": [
+    {
+     "say": "白馬非黑馬。"
+    }
+   ]
+  }
+ ]
+}

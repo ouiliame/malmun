@@ -1,0 +1,68 @@
+@font-face{font-family:Wen;src:url(hanzi.woff2)}
+@font-face{font-family:Serif4;src:url(serif.woff2)}
+@font-face{font-family:Serif4;font-style:italic;src:url(serif-it.woff2)}
+:root{--ink:#1e1a17;--paper:#eadfc7;--red:#ab2a18;--grey:#6a6053;--table:#b9ab8e;--shadow:rgba(50,36,16,.5)}
+@media (prefers-color-scheme:dark){:root{--table:#12100e;--shadow:rgba(0,0,0,.8)}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--table);overscroll-behavior:none}
+body{font-family:Serif4,Wen,"Songti TC","Noto Serif CJK TC",Georgia,serif;color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+#table{position:fixed;inset:0;perspective:2600px;touch-action:none;user-select:none;-webkit-user-select:none}
+#sheet{position:absolute;inset:max(8px,1.1vmin);background:var(--paper);box-shadow:0 1px 1px var(--shadow),0 10px 26px -6px var(--shadow),-3px 3px 0 -1px #d8ccb1,-3px 4px 2px -1px var(--shadow);overflow:hidden}
+.leaf{position:absolute;inset:0;transform-origin:0 0}
+.leaf>canvas{position:absolute;inset:0;width:100%;height:100%}
+.strip{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0}
+#front.go,#flap{will-change:transform,clip-path}
+#flap{filter:drop-shadow(0 0 1px rgba(60,40,10,.6))}
+.ch{position:absolute;border-radius:3px;outline-offset:2px}
+.ch>span,.ans>span{position:absolute;inset:0;overflow:hidden;color:transparent;font-family:Wen;pointer-events:none}
+.ch:focus-visible,.ans:focus-visible{outline:2px solid currentColor}
+.dark{color:var(--paper)}.pale{color:var(--ink)}
+.guess{position:absolute;left:calc(100% + 3px);top:1px;height:calc(100% - 2px);display:flex;align-items:center;font-style:normal;writing-mode:vertical-rl;line-height:1.25;white-space:nowrap;font-family:Serif4,"Songti TC","Noto Serif CJK TC",Georgia,serif;pointer-events:none}
+.guess span{background:#f6eeda;color:var(--ink);padding:3px 0;box-shadow:0 1px 2px rgba(20,12,4,.4)}
+.guess .full{display:none}
+.ch:hover,.ch:focus-visible{z-index:3}
+.ch:hover .full,.ch:focus-visible .full{display:block}.ch:hover .short,.ch:focus-visible .short{display:none}
+.red{position:absolute;right:101%;top:16%;width:27%;height:68%;color:#e25a3f;pointer-events:none;overflow:visible}
+.red.big{right:104%;top:0;width:52%;height:100%}
+.pale .red{color:var(--red)}
+.red .sign{transition:opacity .9s ease,transform 1s cubic-bezier(.3,.7,.2,1);transform-origin:0 0}
+.red .gone{opacity:0}
+.ans{position:absolute;transition:background .3s}
+.ans[aria-pressed=true]::after{content:"";position:absolute;inset:-7px;border:2.500px solid var(--ink)}
+#over{position:absolute;right:max(16px,2.5vmin);bottom:max(16px,2.500vmin);width:44px;height:44px;display:grid;place-items:center;color:var(--red);z-index:5}
+#over svg{width:30px;height:30px;filter:drop-shadow(0 0 1.500px var(--paper))}
+#over:focus-visible{outline:2px solid var(--red)}
+#slip{position:absolute;z-index:6;width:128px;background:#f3ead6;color:var(--ink);box-shadow:0 1px 1px var(--shadow),0 8px 20px -4px var(--shadow);padding:12px 12px 14px;animation:slip .28s cubic-bezier(.2,.8,.2,1)}
+#slip b{display:block;font:400 40px/1.05 Wen;text-align:center;margin-bottom:6px}
+#slip textarea{display:block;width:100%;height:81px;border:0;outline:0;resize:none;border-radius:0;background:repeating-linear-gradient(transparent 0 26px,#b9a988 26px 27px);font:17px/27px Serif4,"Songti TC","Noto Serif CJK TC",Georgia,serif;color:var(--ink);padding:0 2px;user-select:text;-webkit-user-select:text}
+@keyframes slip{from{transform:translateX(26px);opacity:0}}
+
+/* the back of the sheet */
+#proof{position:absolute;inset:0;overflow:auto;display:grid;touch-action:pan-y;background:var(--paper);font-size:17px;line-height:1.5;user-select:text;-webkit-user-select:text}
+#proof>canvas{grid-area:1/1;position:sticky;top:0;align-self:start;display:block;width:100%;height:var(--h);transform:scaleX(-1)}
+#back{grid-area:1/1;min-width:0;position:relative;min-height:var(--h);display:flex;flex-direction:column;padding:var(--top) clamp(16px,3.6vw,60px)}
+#lines{color:var(--red);max-width:1050px;}
+#lines p{display:grid;grid-template-columns:3.1em 1.900em 1fr;align-items:baseline;margin-bottom:.42em}
+#lines p i{font-style:normal}
+#lines .w,.zi{font-family:Wen;font-size:1.35em;line-height:1;color:var(--ink)}
+#lines .wide{grid-template-columns:3.1em 1fr}
+#lines .diff{display:block;border-top:1px solid var(--red);padding-top:.5em;margin-top:.7em;max-width:44em}
+#lift{color:var(--red);border-bottom:1px solid;margin:auto 0 0 var(--lab);align-self:flex-start;padding:.35em 0 .1em}
+#lift:focus-visible,.thumb:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#plot{position:relative;padding-top:24px}
+#thumbs{display:grid;grid-template-columns:repeat(12,1fr);margin-left:var(--lab)}
+.thumb{position:relative;display:block;padding:0 7%;transition:transform .45s cubic-bezier(.3,1.300,.5,1),opacity .4s}
+.thumb canvas{display:block;width:100%;box-shadow:0 1px 3px rgba(60,40,10,.45)}
+.thumb i{display:block;font-style:normal;font-size:13px;line-height:20px;color:var(--ink);text-align:center}
+.thumb[aria-current=true]{z-index:1}.thumb[aria-current=true] canvas{outline:2.500px solid var(--red);outline-offset:2px}
+.thumb.out{transform:translateY(-20px) rotate(-5deg)}.thumb.out canvas{opacity:.34}.thumb.out i{text-decoration:line-through;color:var(--red)}
+#threads{display:block;width:100%;overflow:visible}
+#threads text{font:17px Wen;fill:var(--ink)}
+#threads path{fill:none;stroke:var(--red);stroke-linecap:round}
+#note .zi{font-size:1em}
+#note{margin-top:14px;font-size:13.500px;line-height:1.45;color:#4b4238;display:grid;grid-template-columns:1fr auto;gap:4px 40px;padding-right:62px}
+#note p{max-width:78ch;text-wrap:pretty}#note p+p{max-width:36ch}
+@media(max-width:700px){#proof{font-size:15.500px}#lines p{grid-template-columns:2.700em 1.700em 1fr}#lines .wide{grid-template-columns:2.700em 1fr}#lift{margin-top:1.2em}#back{padding-inline:14px}#plot{display:grid;grid-template-columns:132px 1fr;gap:10px}#thumbs{grid-template-columns:1fr;row-gap:9px;padding-bottom:18px}.thumb{padding:0 0 0 16px}.thumb i{position:absolute;left:0;top:0;font-size:12px;line-height:1.2}.thumb.out{transform:rotate(-4deg)}#threads{position:absolute;right:0;top:0;width:calc(100% - 142px)}#threads text{font-size:17px}#note{display:block;padding-right:52px}#note p+p{margin-top:8px}#over{right:12px;bottom:12px}#slip{width:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

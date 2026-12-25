@@ -1,0 +1,13 @@
+import { curve, lerp, shot, smooth, spring } from '../rig';
+/** One walk, never cut: five, eight, eleven, fifteen, grown. The street turns through a year, the sentence overhead gets longer, and the lens stays at the height of the walker's own eyes. */
+export default shot({ id: 'test-ages', idea: 'your age is your level', seconds: 10, setting: { month: 4, weekday: 2, hour: 15.6, sky: 'clear', before: 1.5, alone: true }, play(s) {
+  const { me } = s, age = curve([[-2, 5], [1, 5.6], [3, 8], [5, 11.5], [7, 15.5], [8.6, 21], [10, 31]]), way: [number, number][] = [[122.9, 62], [123.2, 76], [123.8, 100], [124.9, 125], [126.4, 160]];
+  // Pace grows with the legs; the distance is the pace added up.
+  const pace = (t: number) => lerp(1.15, 1.5, smooth(5, 18, age(t))), D: number[] = [18]; for (let i = 1; i < 60 * 14; i++) D.push(D[i - 1] + pace(i / 60 - 2) / 60); const m = (t: number) => { const x = (t + 2) * 60, i = Math.max(0, Math.min(D.length - 2, Math.floor(x))); return D[i] + (D[i + 1] - D[i]) * (x - i); };
+  me.walk(way, m).ages(age).hair('fringe').hair('crop', 2.6, 1.6).hair('side', 6.2, 2).feel({ smile: 0.5 });
+  me.wears({ pieces: ['tee', 'shorts', 'sneakers', 'backpack'], top: 0xe7b53c, bottom: 0x3f5f7c, shoes: 0xd8483a, accent: 0xcf4a22 }).wears({ pieces: ['hoodie', 'jeans', 'sneakers', 'backpack'], top: 0x3c7a68, bottom: 0x4a6584, shoes: 0xf1eee6, accent: 0x2b5f8f }, 2.2, 0.9)
+    .wears({ pieces: ['shirt', 'vest', 'trousers', 'sneakers', 'backpack'], top: 0xf4f1e8, top2: 0x24344a, bottom: 0x3d4654, shoes: 0xf1eee6, accent: 0x33363c }, 4.9, 0.9).wears({ pieces: ['shirt', 'jacket', 'jeans', 'leather', 'satchel'], top: 0xf0ebe0, top2: 0x6a7a68, bottom: 0x35495f, shoes: 0x5a4030, accent: 0x7a4a2c }, 7.0, 0.9).wears({ pieces: ['shirt', 'coat', 'trousers', 'leather', 'scarf'], top: 0xf0ebe0, top2: 0x2b2f36, bottom: 0x1f2226, shoes: 0x2a2a2d, accent: 0xc8553d }, 8.7, 0.9);
+  s.season(t => curve([[-2, 4.6], [0, 4.7], [3.4, 8], [6.4, 10.9], [8.4, 11.9], [10, 13]])(t)); s.weather(t => ({ cloud: lerp(0.15, 0.7, smooth(8, 9.6, t)), snow: 0.6 * smooth(8.4, 9.4, t), cover: 0.75 * smooth(8.6, 10, t), wind: 0.25 }));
+  const l = s.label({ text: '나 혼자 갈 수 있어, 걱정하지 마, 도착하면 전화할게', size: 0.115, pages: true }); l.page([0.4, 1.6, 2.9, 3.4, 3.9, 5.6, 6.0, 7.7, 8.2]).wind(0.5); s.over(l, me, { up: 0.12, lag: 0.16 });
+  const push = (t: number) => spring(t - 0.2, 0.2, 0.1); s.camera(t => { const p = me.along(t - 0.04), a = age(t), tall = a < 17 ? lerp(1.02, 1.72, smooth(4, 17.5, a)) : 1.72, k = tall / 1.05, eye = tall * 0.9; return { eye: [p[0] - 3.05 * k, p[1] + eye, p[2] + lerp(0.9, 1.9, push(t)) * k], aim: [p[0], p[1] + eye * 0.98, p[2] + 0.34 * k], mm: 32, f: 1.6, focus: me.eyes, hand: 0.25 }; });
+} });

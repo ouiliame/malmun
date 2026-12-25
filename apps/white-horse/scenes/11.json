@@ -1,0 +1,127 @@
+{
+ "page": 11,
+ "cells": [
+  {
+   "ground": "dark",
+   "land": [
+    0.62,
+    0,
+    0.38,
+    1
+   ],
+   "port": [
+    0,
+    0,
+    1,
+    0.3
+   ],
+   "animals": [],
+   "people": [
+    {
+     "who": "buyer",
+     "halter": "empty"
+    }
+   ],
+   "text": [
+    {
+     "say": "求白馬。",
+     "by": "buyer"
+    }
+   ]
+  },
+  {
+   "ground": "pale",
+   "land": [
+    0,
+    0,
+    0.62,
+    0.5
+   ],
+   "port": [
+    0,
+    0.3,
+    1,
+    0.35
+   ],
+   "animals": [
+    {
+     "who": "stallion",
+     "kind": "horse",
+     "color": "black",
+     "height": 104,
+     "facing": "left"
+    }
+   ],
+   "people": [
+    {
+     "who": "buyer",
+     "halter": "empty",
+     "takes": false
+    },
+    {
+     "who": "groom",
+     "leads": true
+    }
+   ],
+   "text": [
+    {
+     "say": "可乎？",
+     "by": "groom",
+     "of": "stallion"
+    },
+    {
+     "say": "不可。",
+     "by": "buyer",
+     "of": "stallion"
+    }
+   ]
+  },
+  {
+   "ground": "dark",
+   "land": [
+    0,
+    0.5,
+    0.62,
+    0.5
+   ],
+   "port": [
+    0,
+    0.65,
+    1,
+    0.35
+   ],
+   "animals": [
+    {
+     "who": "mare",
+     "kind": "horse",
+     "color": "white",
+     "height": 100,
+     "facing": "left"
+    }
+   ],
+   "people": [
+    {
+     "who": "buyer",
+     "halter": "on the mare",
+     "takes": true
+    },
+    {
+     "who": "groom",
+     "leads": false
+    }
+   ],
+   "text": [
+    {
+     "say": "可乎？",
+     "by": "groom",
+     "of": "mare"
+    },
+    {
+     "say": "可。",
+     "by": "buyer",
+     "of": "mare"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""finish            puts both films together from the masters of the shots: cut, sound, web versions, contact sheets; then checks them
+   finish --check    only the checks
+   finish --wide     only the wide film (--tall: only the upright one)"""
+import json, os, pathlib, re, subprocess as sp, sys
+HERE = pathlib.Path(__file__).resolve().parent; OUT = HERE/'out'; FILM = HERE.parent; EDIT = json.loads((FILM/'edit.json').read_text()); FPS = 60
+FRAMES = sum(round(x['out']*FPS)-round(x.get('in', 0)*FPS) for x in EDIT); MIX = OUT/'sound/mix.wav'
+FILMS = {'wide': ('shots', 'malmun-trailer', 1920, 1080, []), 'tall': ('tall', 'malmun-trailer-phone', 1080, 1920, ['--tall'])}
+def run(*a, **k): sp.run([str(x) for x in a], check=True, **k)
+def out(*a): r = sp.run([str(x) for x in a], capture_output=True, text=True); return r.stdout+r.stderr
+def ff(*a): run('ffmpeg', '-v', 'error', '-y', *a)
+def masters(kind):
+    d, bad = OUT/FILMS[kind][0], []
+    for x in EDIT:
+        m, f = d/x['shot']/'master.mov', FILM/'shots'/f"{x['shot']}.ts"
+        if not m.exists(): bad.append(f"{x['shot']} has no master")
+        elif m.stat().st_mtime < f.stat().st_mtime: bad.append(f"{x['shot']}: the master is older than the shot")
+    if bad: sys.exit(f"{kind}:\n  "+'\n  '.join(bad))
+COLOUR = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv']
+def make(kind):
+    d, name, W, H, flag = FILMS[kind]; masters(kind); cutname = f'final-{kind}'; run(FILM/'cut', '--master', *flag, '--name', cutname); src = OUT/'cut'/f'{cutname}.mov'
+    ff('-i', src, '-i', MIX, '-map', '0:v', '-map', '1:a', '-vf', 'scale=in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', *COLOUR, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', OUT/f'{name}.mp4')
+    # As good as 24 MB can be: the bits go where the picture needs them, in two passes.
+    rate = int((23.4e6*8/(FRAMES/FPS)-192e3)/1000); log = OUT/'cut'/f'pass-{kind}'; size = f'{W}x{H}'; v = ['-vf', 'scale=in_color_matrix=bt709:out_color_matrix=bt709,format=yuv420p', '-s', size, '-c:v', 'libx264', '-preset', 'slower', '-b:v', f'{rate}k', '-maxrate', f'{rate*3}k', '-bufsize', f'{rate*4}k', '-profile:v', 'high', *COLOUR, '-passlogfile', log]
+    ff('-i', src, *v, '-pass', '1', '-an', '-f', 'mp4', '/dev/null'); ff('-i', src, '-i', MIX, '-map', '0:v', '-map', '1:a', *v, '-pass', '2', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT/f'{name}-web.mp4')
+    for p in (OUT/'cut').glob(f'pass-{kind}*'): p.unlink()
+    n = -(-FRAMES//30); cols = 12 if kind == 'wide' else 20; rows = -(-n//cols); sheet = OUT/('contact-sheet.jpg' if kind == 'wide' else 'contact-sheet-phone.jpg')
+    ff('-i', OUT/f'{name}.mp4', '-vf', f"select='not(mod(n,30))',scale={400 if kind == 'wide' else 240}:-2,drawtext=text='%{{pts\\:hms}}':x=6:y=6:fontsize=15:fontcolor=white:box=1:boxcolor=black@0.55,tile={cols}x{rows}:padding=4:color=0x17353a", '-fps_mode', 'passthrough', '-frames:v', '1', '-q:v', '3', sheet)
+    if kind == 'wide': (OUT/'cut-pairs.jpg').write_bytes((OUT/'cut'/f'{cutname}-cuts.jpg').read_bytes())
+def check(f, W, H):
+    p = json.loads(out('ffprobe', '-v', 'error', '-count_frames', '-show_streams', '-show_format', '-of', 'json', f)); v, a = (next(s for s in p['streams'] if s['codec_type'] == t) for t in ('video', 'audio')); bad = []
+    def want(what, got, ok): print(f"  {'ok ' if ok else 'BAD'} {what}: {got}"); ok or bad.append(what)
+    print(f.name); want('size', f"{v['width']}x{v['height']}", (v['width'], v['height']) == (W, H)); want('frames', f"{v['nb_read_frames']} of {FRAMES}", int(v['nb_read_frames']) == FRAMES); want('rate', v['r_frame_rate'], v['r_frame_rate'] == '60/1'); d = float(v['duration'])-float(a['duration']); want('picture and sound end together', f'{d*1000:.0f} ms apart', abs(d) < .05)
+    want('they begin together', f"{v['start_time']} and {a['start_time']}", abs(float(v['start_time'])-float(a['start_time'])) < .002); mb = int(p['format']['size'])/1e6; want('megabytes', f'{mb:.1f}', '-web' not in f.name or mb < 25)
+    e = out('ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-').split('Summary:')[-1]; I, P = float(re.search(r'I:\s+(-?[\d.]+)', e)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', e)[1]); want('loudness', f'{I} LUFS', abs(I+14) < .5); want('true peak', f'{P} dBTP', P <= -.8)
+    b = re.findall(r'black_start:([\d.]+) black_end:([\d.]+)', out('ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vf', 'blackdetect=d=0.016:pix_th=0.03:pic_th=0.995', '-an', '-f', 'null', '-')); end = FRAMES/FPS; want('black only in the title and at the end', ', '.join(f'{x} to {y}' for x, y in b) or 'none', all(float(x) > 65.5 for x, _ in b) and any(float(y) > end-.05 for _, y in b))
+    # A frame that repeats the one before it while the pictures on both sides move is a dropped one.
+    y = [float(q) for q in re.findall(r'lavfi\.signalstats\.YDIF=([\d.]+)', out('ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vf', 'scale=320:-2,signalstats,metadata=print:file=-', '-an', '-f', 'null', '-'))]; stuck = [i for i in range(2, len(y)-2) if y[i] < .02 and min(y[i-1], y[i+1]) > .25]; want('no frame stands still among moving ones', stuck or 'none', not stuck)
+    return [f'{f.name}: {b}' for b in bad]
+if '--check' not in sys.argv:
+    kinds = [k for k in FILMS if f'--{k}' in sys.argv] or list(FILMS); [masters(k) for k in kinds]; run(HERE/'sound/fit', '--stems-only'); [make(k) for k in kinds]
+bad = [b for _, n, W, H, _ in FILMS.values() for s in ('', '-web') if (OUT/f'{n}{s}.mp4').exists() for b in check(OUT/f'{n}{s}.mp4', W, H)]; sys.exit('\n'.join(bad) if bad else print('All good.'))

@@ -1,0 +1,410 @@
+bakery|Je voudrais deux croissants, mais pas trop cuits. => {act:order lines:[{what:food.croissant qty:x2 mods:[{concept:quality.cooked not:true}]}]} polite => I’d like two croissants, not too cooked, please.
+bakery|Un croissant, mais pas trop cuit => {act:order lines:[{what:food.croissant qty:x1 mods:[{concept:quality.cooked not:true}]}]} unmarked => I’d like a croissant, not too cooked, please.
+bakery|Un croissant, mais pas trop cuit >> J'en voudrais trois => {act:order lines:[{what:food.croissant qty:x3}]} polite => I’d like three croissants, please.
+|Je t'aime bien, mais pas comme ça => {act:decline} casual => No thanks.
+|Je voudrais bien, mais pas aujourd'hui => {act:decline} polite => No, thank you.
+grocer|Une boîte de maïs => {act:order lines:[{what:food.corn qty:x1number.box}]} unmarked => I’d like a box of sweetcorns, please.
+grocer|Une boite de mais => {act:order lines:[{what:food.corn qty:x1number.box}]} unmarked => I’d like a box of sweetcorns, please.
+grocer|Du maïs, s'il vous plaît => {act:order lines:[{what:food.corn qty:x1some}]} polite => I’d like some sweetcorns, please.
+|Je n'ai plus d'argent. => {act:tell prop:{pred:act.have who:me what:item.money not:true}} unmarked => I don’t have any money.
+|On n'a plus de pain à la maison. => {act:tell prop:{pred:act.have who:us what:food.bread not:true where:place.home}} unmarked => We don’t have any bread at home.
+|Je n'ai plus faim, merci => {act:tell prop:{pred:feeling.hungry who:me not:true}} {act:thank} unmarked => I am not hungry. Thank you very much.
+|Tu n'as plus peur ? => {act:ask prop:{pred:feeling.afraid who:you not:true}} casual => Aren’t you afraid?
+|Je n'ai plus mal => {act:tell prop:{pred:body.pain who:me not:true}} unmarked => I don’t have pain.
+|Je n'en ai plus besoin => {act:tell prop:{pred:act.need who:me not:true}} unmarked => I don’t need.
+bakery|Il n'y en a plus ? => {act:ask prop:{pred:act.exist not:true}} unmarked => Isn’t there any left?
+|J'ai plus de monnaie => {act:tell prop:{pred:act.have who:me what:item.change not:true}} unmarked => I don’t have any change.
+|Il a plu hier => {act:tell prop:{pred:weather.rain tense:past when:{concept:time.yesterday}}} unmarked => It was raining yesterday.
+|À plus ! => {act:farewell until:{concept:time.later}} casual => Bye!
+|Excusez-moi, pour aller à la gare, s'il vous plaît ? => {act:call} {act:ask prop:{pred:act.be who:place.station} seek:where} polite => Excuse me. Where is the station?
+|Comment on va à la gare ? => {act:ask prop:{pred:act.be who:place.station} seek:where} unmarked => Where is the station?
+|Comment je vais à la gare ? => {act:ask prop:{pred:act.be who:place.station} seek:where} unmarked => Where is the station?
+|Comment aller à la gare ? => {act:ask prop:{pred:act.be who:place.station} seek:where} unmarked => Where is the station?
+|Vous pouvez m'indiquer le chemin de la gare ? => {act:ask prop:{pred:act.be who:place.station} seek:where} polite => Where is the station?
+|Vous pouvez me dire où est la gare ? => {act:ask prop:{pred:act.be who:place.station} seek:where} polite => Where is the station?
+|Vous savez où est la gare ? => {act:ask prop:{pred:act.be who:place.station} seek:where} polite => Where is the station?
+|Je cherche la gare => {act:ask prop:{pred:act.be who:place.station} seek:where} unmarked => Where is the station?
+|Je cherche la rue Haute => {act:ask prop:{pred:act.be who:place.street:rue Haute} seek:where} unmarked => Where is the rue Haute?
+|Le métro ferme à quelle heure ? => {act:ask prop:{pred:act.close who:place.metro} seek:when} unmarked => What time does the metro close?
+|ou est la gare => {act:ask prop:{pred:act.be who:place.station} seek:where} unmarked | spelling:ou>où => Where is the station?
+|C'est ou la gare ? => {act:ask prop:{pred:act.be who:place.station} seek:where} unmarked | spelling:ou>où => Where is the station?
+|sa va => {act:greet} unmarked => Hello.
+|sa va ? => {act:ask prop:{pred:feeling.fine who:you} seek:how} unmarked => How are you?
+|La gare, s'il vous plaît ? => {act:ask prop:{pred:act.be who:place.station} seek:where} polite => Where is the station?
+|C'est loin, la gare ? => {act:ask prop:{pred:quality.far who:place.station}} unmarked => Is the station far?
+|C'est à combien de minutes à pied ? => {act:ask prop:{pred:act.last} seek:how_many} unmarked => How long does it take?
+|Il y a une pharmacie près d'ici ? => {act:ask prop:{pred:act.exist what:place.pharmacy where:quality.near}} unmarked => Is there a pharmacy nearby?
+|Où est-ce que je peux acheter du pain ? => {act:ask prop:{pred:act.buy who:me what:food.bread mode:can} seek:where} unmarked => Where can I buy any bread?
+|Où sont les toilettes ? => {act:ask prop:{pred:act.be who:item.toilet} seek:where} unmarked => Where are the toilets?
+bakery|Je peux payer par carte ? => {act:ask prop:{pred:act.pay who:me what:item.bank_card mode:may}} unmarked => Can I pay by card?
+cafe|Je peux m'asseoir ? => {act:ask prop:{pred:act.sit who:me mode:may}} unmarked => Can I sit down?
+|Je peux entrer ? => {act:ask prop:{pred:act.enter who:me mode:may}} unmarked => Can I come in?
+|Je peux vous poser une question ? => {act:ask prop:{pred:act.ask who:me to:you mode:may}} polite => Can I ask you something?
+agency|Je peux visiter ? => {act:ask prop:{pred:act.visit_place who:me mode:may}} unmarked => Can I visit?
+agency|Est-ce que je peux visiter l'appartement ? => {act:ask prop:{pred:act.visit_place who:me what:place.apartment mode:may}} unmarked => Can I visit the flat?
+|Je peux y aller en métro ? => {act:ask prop:{pred:act.go who:me what:place.metro mode:may}} unmarked => Can I go the metro?
+|Ma mère est morte. => {act:tell prop:{pred:act.die who:family.mother<me> tense:past}} unmarked => My mother died.
+|Mon père est mort. => {act:tell prop:{pred:act.die who:family.father<me> tense:past}} unmarked => My father died.
+|Mon chien est mort hier => {act:tell prop:{pred:act.die who:person.dog<me> tense:past when:{concept:time.yesterday}}} unmarked => My dog died yesterday.
+restaurant|Je suis allergique aux noix. => {act:tell prop:{pred:quality.allergic who:me what:food.walnut}} unmarked => I am allergic to walnuts.
+|J'ai trouvé un travail. => {act:tell prop:{pred:act.find who:me what:job.work tense:past}} unmarked => I found some work.
+|Je me suis perdue. => {act:tell prop:{pred:feeling.lost who:me}} unmarked => I am lost.
+|Je me suis perdu => {act:tell prop:{pred:feeling.lost who:me}} unmarked => I am lost.
+|Je suis perdue => {act:tell prop:{pred:feeling.lost who:me}} unmarked => I am lost.
+cafe|Le café est froid. => {act:complain prop:{pred:quality.cold who:drink.coffee}} unmarked => The coffee is cold.
+|J'en ai marre => {act:tell prop:{pred:feeling.angry who:me}} unmarked => I am annoyed.
+|J'ai hâte => {act:tell prop:{pred:feeling.happy who:me}} unmarked => I am pleased.
+|Vous avez une belle voix => {act:compliment what:body.voice<you> quality:quality.beautiful} polite => Your voice is really beautiful.
+|Attention ! => {act:request prop:{pred:act.be_careful who:you}} unmarked => Be careful!
+|J'ai une faim de loup => {act:tell prop:{pred:feeling.hungry who:me}} unmarked => I am hungry.
+|Il faut que tu viennes => {act:tell prop:{pred:act.come who:you mode:must}} casual => You have to come.
+|Il faut que je parte. => {act:tell prop:{pred:act.leave who:me mode:must}} unmarked => I have to leave.
+|Je viens d'emménager => {act:tell prop:{pred:act.move_in who:me tense:past}} unmarked => I moved in.
+|Je viens d'arriver => {act:tell prop:{pred:act.arrive who:me tense:past}} unmarked => I arrived.
+|J'ai emménagé hier => {act:tell prop:{pred:act.move_in who:me tense:past when:{concept:time.yesterday}}} unmarked => I moved in yesterday.
+market|Une livre de tomates => {act:order lines:[{what:food.tomato qty:x0.5number.kg}]} unmarked => I’d like half a kilo of tomatoes, please.
+|Fous-moi la paix => {act:forbid prop:{pred:act.bother who:you to:me}} unmarked => Don’t bother me!
+|Vous désirez ? => {act:ask prop:{pred:act.want who:you} seek:what} polite => What do you want?
+agency|Le dépôt de garantie, c'est combien ? => {act:ask_price what:topic.deposit} unmarked => How much is the deposit?
+agency|Et la caution ? => {act:ask_price what:topic.deposit} unmarked => How much is the deposit?
+|Je loue un studio => {act:rent what:place.studio} unmarked => I’d like to rent a one-room flat.
+|Il y a une brocante dimanche => {act:tell prop:{pred:act.exist what:event.second_hand_market when:{from:5356800 concept:time.sunday}}} unmarked => There is a second-hand market on Sunday.
+|Il est radin => {act:tell prop:{pred:quality.stingy who:?il}} unmarked => He is stingy.
+bakery|Quatre croissants, pas deux. => {act:order lines:[{what:food.croissant qty:x4}]} unmarked => I’d like four croissants, please.
+bakery|Quatre croissants >> Non, pardon, deux croissants, pas quatre. => {act:no} {act:call} {act:order lines:[{what:food.croissant qty:x2 change:to}]} unmarked => No. Excuse me. Make it two croissants.
+bakery|Quatre croissants >> Non, finalement, juste deux croissants => {act:no} {act:order lines:[{what:food.croissant qty:x2 change:to}]} unmarked => No. Make it two croissants.
+bakery|Quatre croissants >> Non, deux => {act:no} {act:order lines:[{what:food.croissant qty:x2 change:to}]} unmarked => No. Make it two croissants.
+bakery|Quatre croissants >> Plutôt deux => {act:order lines:[{what:food.croissant qty:x2 change:to}]} unmarked => Make it two croissants.
+bakery|Deux croissants et une baguette >> Finalement, pas de baguette => {act:cancel lines:[{what:food.baguette qty:x1all}]} unmarked => Actually, without a baguette.
+bakery|Deux croissants et une baguette >> Sans la baguette, finalement => {act:cancel lines:[{what:food.baguette qty:x1all}]} unmarked => Actually, without a baguette.
+bakery|Un croissant >> Plutôt un pain au chocolat => {act:order lines:[{what:food.chocolate_pastry qty:x1 instead:food.croissant}]} unmarked => A pain au chocolat instead of the croissant.
+bakery|Un croissant >> Un pain au chocolat à la place du croissant => {act:order lines:[{what:food.chocolate_pastry qty:x1 instead:food.croissant}]} unmarked => A pain au chocolat instead of the croissant.
+bakery|Quatre croissants >> Deux de moins => {act:order lines:[{what:food.croissant qty:x1some}]} unmarked => I’d like some croissants, please.
+bakery|Quatre croissants >> Deux de plus => {act:order lines:[{what:food.croissant qty:x1some}]} unmarked => I’d like some croissants, please.
+bakery|juste une baguette => {act:order lines:[{what:food.baguette qty:x1}]} unmarked => I’d like a baguette, please.
+cafe|un steak-frites et un verre de rouge => {act:order lines:[{what:food.steak_and_chips qty:x1} {what:drink.red_wine qty:x1number.glass}]} unmarked => I’d like a steak and chips and a glass of red wine, please.
+cafe|deux cafés et un verre de blanc => {act:order lines:[{what:drink.coffee qty:x2} {what:drink.white_wine qty:x1number.glass}]} unmarked => I’d like two coffees and a glass of white wine, please.
+bakery|~Et avec ceci ? >> Donnez-m'en deux => {act:tell prop:{pred:act.give what:? amount:x2 to:me}} unmarked => Someone gives me that.
+bakery|Un croissant >> Donnez-m'en deux => {act:tell prop:{pred:act.give what:food.croissant amount:x2 to:me}} unmarked => Someone gives me two croissants.
+|Il y a un voleur dans la rue ! => {act:report prop:{pred:act.exist what:person.thief where:place.street}} unmarked => There is a thief in the street.
+|Mon voisin est un menteur. => {act:tell prop:{pred:act.lie who:person.neighbour<me> tense:habit}} unmarked => My neighbour lies.
+|Quel idiot, j'ai oublié mes clés ! => {act:tell prop:{pred:act.forget who:me what:item.key<me> tense:past}} unmarked => I forgot my key.
+clothes|Je voudrais un chapeau. => {act:order lines:[{what:item.hat qty:x1}]} polite => I’d like a hat, please.
+restaurant|C'est trop bon ! => {act:compliment what:item.thing~here quality:quality.good} unmarked => It’s really good.
+restaurant|C'est trop beau ! => {act:compliment what:item.thing~here quality:quality.beautiful} unmarked => It’s really beautiful.
+market|C'est un peu cher, non ? => {act:complain prop:{pred:quality.expensive who:item.thing~here}} unmarked => This is expensive.
+restaurant|Vous cherchez quelqu'un pour la cuisine, non ? => {act:apply} polite => I’m looking for work. Are you hiring?
+|Vous êtes un idiot ! => {act:insult} polite => You really have no manners!
+|Espèce d'idiot => {act:insult} unmarked => You really have no manners!
+|Idiot ! => {act:insult} unmarked => You really have no manners!
+cafe|Une carafe d'eau, s'il vous plaît. => {act:order lines:[{what:drink.water qty:x1number.jug}]} polite => I’d like a jug of water, please.
+cafe|Un verre d'eau => {act:order lines:[{what:drink.water qty:x1number.glass}]} unmarked => I’d like a glass of water, please.
+restaurant|Une table pour deux, s'il vous plaît. => {act:order lines:[{what:item.table qty:x2number.person}]} polite => A table for two, please.
+restaurant|Une table pour une personne => {act:order lines:[{what:item.table qty:x1number.person}]} unmarked => A table for one, please.
+restaurant|On est deux => {act:tell prop:{pred:number.person who:us amount:x2number.person}} unmarked => There are two of us.
+bakery|Vous pouvez me la couper en tranches ? => {act:request prop:{pred:act.cut who:you what:item.thing~here to:me}} polite => Can you cut this for me?
+bakery|Une baguette >> Vous pouvez me la couper en tranches ? => {act:request prop:{pred:act.cut who:you what:food.baguette to:me}} polite => Can you cut a baguette for me?
+bakery|Il vous reste des croissants ? => {act:ask prop:{pred:act.have who:you what:food.croissant}} polite => Do you have a croissant?
+bakery|Il reste des croissants ? => {act:ask prop:{pred:act.have who:you what:food.croissant}} unmarked => Do you have a croissant?
+bakery|Vous prenez la carte ? => {act:ask prop:{pred:act.pay who:me what:item.bank_card mode:may}} polite => Can I pay by card?
+bakery|Vous acceptez la carte ? => {act:ask prop:{pred:act.pay who:me what:item.bank_card mode:may}} polite => Can I pay by card?
+bakery|Je peux payer en liquide ? => {act:ask prop:{pred:act.pay who:me what:item.cash mode:may}} unmarked => Can I pay in cash?
+restaurant|On paie séparément. => {act:pay split:true} unmarked => Shall we split it?
+agency|Les charges sont comprises ? => {act:ask prop:{pred:quality.included who:topic.utilities}} unmarked => Are the service charges included?
+agency|C'est à quel étage ? => {act:ask prop:{pred:act.be who:item.thing~here what:place.floor} seek:which} unmarked => Which floor is it on?
+agency|Il y a un ascenseur ? => {act:ask prop:{pred:act.exist what:place.elevator}} unmarked => Is there a lift?
+agency|C'est meublé ? => {act:ask prop:{pred:quality.furnished who:item.thing~here}} unmarked => Is this furnished?
+agency|Vous pouvez baisser un peu le loyer ? => {act:haggle less:true} polite => Could you give me a little off?
+agency|Je le prends => {act:rent} unmarked => I’ll take it.
+agency|C'est d'accord pour la chambre => {act:accept} unmarked => All right.
+agency|Vous avez autre chose ? => {act:ask prop:{pred:act.have who:you what:item.thing how:[{concept:quality.other}]}} polite => Do you have anything else?
+agency|Vous avez moins cher ? => {act:rent what:place.room} polite => Do you have anything cheaper?
+agency|Quand est-ce que je peux emménager ? => {act:ask prop:{pred:act.move_in who:me mode:can} seek:when} unmarked => When can I move in?
+|Ça te dit de boire un verre ce soir ? => {act:invite prop:{pred:act.drink who:us when:{concept:time.tonight}}} casual => Feel like it? We could have a drink this evening.
+|Ça vous dirait de boire un café demain ? => {act:invite prop:{pred:act.drink who:us what:drink.coffee when:{concept:time.tomorrow}}} polite => If you like, we could drink some coffee tomorrow.
+|On prend un café demain ? => {act:invite prop:{pred:act.drink who:us what:drink.coffee when:{concept:time.tomorrow}}} unmarked => If you like, we could drink some coffee tomorrow.
+|On va boire un verre ? => {act:invite prop:{pred:act.drink who:us tense:future}} unmarked => If you like, we could have a drink.
+|Tu veux boire un café ? => {act:invite prop:{pred:act.drink who:us what:drink.coffee}} casual => Feel like it? We could drink some coffee.
+|On mange ensemble ce soir ? => {act:invite prop:{pred:act.eat who:us when:{concept:time.tonight}}} unmarked => If you like, we could eat this evening.
+|Tu viens dîner chez moi samedi ? => {act:invite prop:{pred:act.have_dinner who:you when:{from:5270400 concept:time.saturday} where:place.home<me>}} casual => Do you want to have dinner at my place on Saturday?
+|On se voit quand ? => {act:ask prop:{pred:act.see who:us} seek:when} unmarked => When do we see each other?
+|On se retrouve où ? => {act:ask prop:{pred:act.meet who:us} seek:where} unmarked => Where do we meet?
+|À quelle heure on se retrouve ? => {act:ask prop:{pred:act.meet who:us} seek:when} unmarked => What time do we meet?
+|Je m'appelle Camille => {act:introduce who:me name:Camille} unmarked => My name is Camille.
+|Moi, c'est Camille => {act:introduce who:me name:Camille} unmarked => My name is Camille.
+|Moi c'est Thomas => {act:introduce who:me name:Thomas} unmarked => My name is Thomas.
+|Je suis Claire => {act:introduce who:me name:Claire} unmarked => My name is Claire.
+|Je m'appelle Hugo => {act:introduce who:me name:Hugo} unmarked => My name is Hugo.
+|Je m'appelle Hélène Moreau => {act:introduce who:me name:Hélène Moreau} unmarked => My name is Hélène Moreau.
+|Moi, c'est Rose => {act:introduce who:me name:Rose} unmarked => My name is Rose.
+|je m'appelle claire => {act:introduce who:me name:Claire} unmarked => My name is Claire.
+grocer|Il me faut des œufs, du beurre et un paquet de pâtes. => {act:order lines:[{what:food.egg qty:x1some} {what:food.butter qty:x1some} {what:food.pasta qty:x1number.pack}]} unmarked => I’d like some eggs, some butter and a packet of pasta, please.
+grocer|Des œufs >> Et avec ça, du beurre => {act:order lines:[{what:food.butter qty:x1some}]} unmarked => I’d like some butter, please.
+grocer|du fromage => {act:order lines:[{what:food.cheese qty:x1some}]} unmarked => I’d like some cheese, please.
+grocer|de la confiture => {act:order lines:[{what:food.jam qty:x1some}]} unmarked => I’d like some jam, please.
+|Vous avez un chien ? => {act:ask prop:{pred:act.have who:you what:person.dog}} polite => Do you have a dog?
+|J'ai perdu mon portefeuille => {act:tell prop:{pred:act.lose who:me what:item.wallet<me> tense:past}} unmarked => I lost my wallet.
+police|On m'a volé mon portefeuille ! => {act:report prop:{pred:act.steal what:item.wallet<me> tense:past to:me}} unmarked => Someone stole my wallet from me.
+police|J'ai perdu mon passeport hier dans le métro. => {act:report prop:{pred:act.lose who:me what:item.passport<me> tense:past when:{concept:time.yesterday} where:place.metro}} unmarked => I lost my passport at the metro yesterday.
+|Vous vous souvenez de moi ? => {act:ask prop:{pred:act.remember who:you to:me}} polite => Do you remember me?
+|Tu te souviens de moi ? => {act:ask prop:{pred:act.remember who:you to:me}} casual => Do you remember me?
+|C'est loin d'ici ? => {act:ask prop:{pred:quality.far who:item.thing~here}} unmarked => Is this far?
+|Vous ouvrez à quelle heure ? => {act:ask prop:{pred:act.open who:you} seek:when} polite => What time do you open?
+|Vous fermez à quelle heure ? => {act:ask prop:{pred:act.close who:you} seek:when} polite => What time do you close?
+|Vous êtes ouvert demain ? => {act:ask prop:{pred:quality.open who:you when:{concept:time.tomorrow}}} polite => Are you open tomorrow?
+|Vous connaissez les voisins ? => {act:ask prop:{pred:act.know_person who:you what:person.neighbour}} polite => Do you know the neighbour?
+|Qu'est-ce que vous faites ce week-end ? => {act:ask prop:{pred:act.do who:you when:{concept:time.weekend}} seek:what} polite => What are you doing this weekend?
+|Tu fais quoi ce week-end ? => {act:ask prop:{pred:act.do who:you when:{concept:time.weekend}} seek:what} casual => What are you doing this weekend?
+|J'ai plus d'argent => {act:tell prop:{pred:act.have who:me what:item.money not:true}} unmarked => I don’t have any money.
+|Je suis malade => {act:tell prop:{pred:feeling.ill who:me}} unmarked => I am ill.
+|J'ai mal à la tête => {act:tell prop:{pred:body.pain who:me what:body.head}} unmarked => My head hurts.
+pharmacy|J'ai mal à la gorge => {act:tell prop:{pred:body.pain who:me what:body.throat}} unmarked => My throat hurts.
+pharmacy|Je tousse => {act:tell prop:{pred:act.cough who:me}} unmarked => I cough.
+pharmacy|Vous avez quelque chose pour le rhume ? => {act:ask prop:{pred:act.have who:you what:?quelque chose to:body.cold}} polite => Do you have something for the cold?
+pharmacy|Je voudrais quelque chose contre le mal de tête => {act:tell prop:{pred:act.want who:me what:?quelque chose to:body.headache mode:want}} polite => I would like something for the headache.
+|Tenez, voilà le médicament => {act:give what:item.medicine} unmarked => Here, a medicine for you.
+|Je vous ai apporté un médicament => {act:give what:item.medicine} polite => Here, a medicine for you.
+|Vous pouvez m'y emmener ? => {act:request prop:{pred:act.take_along who:you to:me}} polite => Can you take me?
+|Vous pouvez m'accompagner ? => {act:request prop:{pred:act.accompany who:you to:me}} polite => Can you go with me?
+|J'ai froid => {act:tell prop:{pred:feeling.cold who:me}} unmarked => I am cold.
+|J'ai faim => {act:tell prop:{pred:feeling.hungry who:me}} unmarked => I am hungry.
+|J'habite ici depuis hier => {act:tell prop:{pred:act.live who:me when:{from:5131800} where:place.here}} unmarked => I have lived here for one day.
+|Je suis nouveau ici => {act:tell prop:{pred:act.arrive who:me tense:past}} unmarked => I arrived.
+|Je suis nouvelle dans le quartier => {act:tell prop:{pred:act.arrive who:me tense:past}} unmarked => I arrived.
+|Je ne connais personne => {act:tell prop:{pred:act.have who:me what:person.friend not:true}} unmarked => I don’t have any friends.
+|Je cherche du travail => {act:apply} unmarked => I’m looking for work. Are you hiring?
+|Je cherche un logement => {act:rent what:place.home} unmarked => I’d like to rent a house.
+|Je suis français => {act:tell prop:{pred:quality.french who:me}} unmarked => I am French.
+|Je suis coréenne => {act:tell prop:{pred:quality.korean who:me}} unmarked => I am Korean.
+|Je viens de Séoul => {act:introduce who:me from:Séoul} unmarked => My name is Anna Kim, I come from Séoul.
+|Vous venez d'où ? => {act:ask prop:{pred:act.come_from who:you} seek:where} polite => Where are you from?
+|C'est quoi, votre nom ? => {act:ask prop:{pred:person.name who:you} seek:what} polite => What’s your name?
+|Vous faites quoi dans la vie ? => {act:ask prop:{pred:act.work who:you tense:habit} seek:what} polite => What do you do?
+|Il fait beau aujourd'hui => {act:tell prop:{pred:weather.fine when:{concept:time.today}}} unmarked => It is fine today.
+|Bonne journée => {act:farewell} unmarked => Goodbye.
+|Bon courage => {act:comfort} unmarked => Don’t worry, it will be all right.
+|Merci pour hier => {act:thank} unmarked => Thank you very much.
+|Merci de m'avoir aidé => {act:thank for:{pred:act.help who:you to:me tense:past}} polite => Thank you for helping me.
+|Merci pour votre aide => {act:thank for:{pred:act.give who:you what:topic.help<you> tense:past}} polite => Thank you for your help.
+|Excusez-moi de vous déranger => {act:call} polite => Excuse me.
+|Je suis en retard, désolé => {act:apologize for:{pred:time.late who:me}} {act:apologize} polite => I’m sorry. I’m sorry.
+|Désolée, je ne peux pas => {act:apologize} {act:decline prop:{pred:act.come who:me mode:can not:true}} unmarked => I’m sorry. Sorry, I can’t.
+|Félicitations pour le bébé => {act:congratulate} unmarked => Congratulations!
+|C'est mon anniversaire => {act:tell prop:{pred:act.be who:item.thing~here what:person.birthday<me>}} unmarked => This is my birthday.
+|Je me marie samedi => {act:tell prop:{pred:act.get_married who:me when:{from:5270400 concept:time.saturday}}} unmarked => I am getting married on Saturday.
+|Je suis enceinte => {act:tell prop:{pred:feeling.pregnant who:me}} unmarked => I am pregnant.
+|Dommage => {act:tell prop:{pred:feeling.sad who:item.thing~here}} unmarked => This is sad.
+|Tant mieux => {act:tell prop:{pred:feeling.happy who:me}} unmarked => I am pleased.
+|Tant pis => {act:decline} unmarked => No, thank you.
+|Ça dépend => {act:dont_know} unmarked => I don’t know.
+|Ce n'est pas grave => {act:forgive} unmarked => It’s all right.
+|Je ne comprends pas => {act:repair want:meaning} unmarked => I didn’t quite understand. What do you mean?
+|Je comprends => {act:tell prop:{pred:act.understand who:me}} unmarked => I understand.
+|Vous pouvez répéter ? => {act:repair want:repeat} polite => Sorry? Can you say that again?
+|Moins vite, s'il vous plaît => {act:repair want:slower} polite => Can you speak more slowly?
+|Arrête de pleurer => {act:forbid prop:{pred:act.cry who:you}} casual => Don’t cry, please.
+|Ne cours pas ! => {act:forbid prop:{pred:act.run who:you}} casual => Don’t run, please.
+|Viens ici => {act:request prop:{pred:act.come who:you where:place.here}} casual => Come here, please.
+|Range ta chambre => {act:request prop:{pred:act.tidy who:you what:place.room<you>}} casual => Tidy your room, please.
+|Tu as fait tes devoirs ? => {act:ask prop:{pred:act.do who:you what:topic.homework<you> tense:past}} casual => Did you do your homework?
+|Pourquoi tu pleures ? => {act:ask prop:{pred:act.cry who:you} seek:why} casual => Why are you crying?
+|Où est ta maman ? => {act:ask prop:{pred:act.be who:family.mother<you>} seek:where} casual => Where is your mother?
+|Tu es perdu ? => {act:ask prop:{pred:feeling.lost who:you}} casual => Are you lost?
+|N'aie pas peur => {act:comfort} unmarked => Don’t worry, it will be all right.
+|On rentre à la maison ? => {act:invite prop:{pred:act.go_home who:us where:place.home}} unmarked => If you like, we could go home.
+|le métro ferme => {act:tell prop:{pred:act.close who:place.metro}} unmarked => The metro closes.
+|Le train part à quelle heure ? => {act:ask prop:{pred:act.leave who:vehicle.train} seek:when} unmarked => What time does the train leave?
+|La boulangerie ouvre quand ? => {act:ask prop:{pred:act.open who:place.bakery} seek:when} unmarked => What time does the bakery open?
+|Le magasin ferme à midi => {act:tell prop:{pred:act.close who:place.shop when:{at:5227200}}} unmarked => The shop closes at 12 p.m.
+|La boulangerie ferme quand ? => {act:ask prop:{pred:act.close who:place.bakery} seek:when} unmarked => What time does the bakery close?
+|Bonjour, je suis nouveau ici, je cherche un appartement => {act:greet time:time.day} {act:tell prop:{pred:act.arrive who:me tense:past}} {act:rent what:place.apartment} unmarked => Hello. I arrived. I’d like to rent a flat.
+|Vous connaissez un bon restaurant ? => {act:request prop:{pred:act.recommend who:you what:place.restaurant to:me}} polite => Can you recommend a restaurant to me?
+|Vous savez où je peux trouver du travail ? => {act:apply} polite => I’m looking for work. Are you hiring?
+|Vous savez s'il y a du travail ? => {act:apply} polite => I’m looking for work. Are you hiring?
+|Qui embauche ici ? => {act:apply} unmarked => I’m looking for work. Are you hiring?
+|Je n'ai pas de travail => {act:tell prop:{pred:act.have who:me what:job.work not:true}} unmarked => I don’t have any work.
+|Je n'ai pas compris => {act:repair want:meaning} unmarked => I didn’t quite understand. What do you mean?
+|Je ne parle pas bien français => {act:tell prop:{pred:act.speak who:me what:topic.french not:true mode:can}} unmarked => I can’t speak French.
+|J'apprends le français => {act:tell prop:{pred:act.learn who:me what:topic.french}} unmarked => I learn French.
+|Vous parlez trop vite pour moi => {act:repair want:slower} polite => Can you speak more slowly?
+|Ça fait longtemps que vous habitez ici ? => {act:ask prop:{pred:act.live who:you where:place.here tense:past} seek:how_many} polite => Have you lived here long?
+|Vous habitez ici depuis longtemps ? => {act:ask prop:{pred:act.live who:you where:place.here tense:past} seek:how_many} polite => Have you lived here long?
+|Ça fait combien de temps que vous habitez ici ? => {act:ask prop:{pred:act.live who:you where:place.here tense:past} seek:how_many} polite => Have you lived here long?
+|Vous êtes d'ici ? => {act:ask prop:{pred:act.come_from who:you} seek:where} polite => Where are you from?
+|Vous avez des enfants ? => {act:ask prop:{pred:act.have who:you what:family.child amount:x1some}} polite => Do you have any children?
+|Vous êtes marié ? => {act:ask prop:{pred:quality.married who:you}} polite => Are you married?
+|Vous aimez votre travail ? => {act:ask prop:{pred:act.like who:you what:job.work<you>}} polite => Do you like your work?
+|Vous aimez le café ? => {act:ask prop:{pred:act.like who:you what:drink.coffee}} polite => Do you like coffee?
+|Moi aussi => {act:yes} unmarked => Yes.
+|Moi non plus => {act:yes} unmarked => Yes.
+|Pas moi => {act:no} unmarked => No.
+|Moi j'aime le thé => {act:tell prop:{pred:act.like who:me what:drink.tea}} unmarked => I like tea.
+|J'adore cette ville => {act:tell prop:{pred:act.like who:me what:place.city~here mode:like}} unmarked => I like this town.
+|C'est joli ici => {act:tell prop:{pred:quality.pretty who:place.here where:place.here}} unmarked => This is pretty here.
+|C'est calme, ici => {act:tell prop:{pred:quality.quiet who:place.here where:place.here}} unmarked => This is quiet here.
+|Il fait froid => {act:tell prop:{pred:weather.cold}} unmarked => It is cold.
+|Il pleut encore => {act:tell prop:{pred:weather.rain}} unmarked => It is raining.
+|Vous avez un parapluie ? => {act:ask prop:{pred:act.have who:you what:item.umbrella}} polite => Do you have an umbrella?
+|Je peux vous emprunter un parapluie ? => {act:request prop:{pred:act.lend who:you what:item.umbrella to:me}} polite => Can you lend me an umbrella?
+|Je vous dois combien ? => {act:ask_price} polite => How much is it?
+|Je vous rends l'argent demain => {act:tell prop:{pred:act.give_back who:me what:item.money when:{concept:time.tomorrow} to:you}} polite => I give back some money to you tomorrow.
+|Vous pouvez me prêter vingt euros ? => {act:request prop:{pred:act.lend who:you to:me money:2000}} polite => Can you lend me €20.00?
+|Merci, c'est gentil => {act:thank} polite => Thank you very much.
+|C'est très gentil de votre part => {act:thank} polite => Thank you very much.
+|Vous êtes très gentille => {act:compliment what:you quality:quality.kind} polite => You’re really kind.
+|Je vous en prie => {act:yes} polite => Yes.
+|Je suis désolé pour hier => {act:apologize} unmarked => I’m sorry.
+|Je suis désolé d'être en retard => {act:apologize for:{pred:time.late who:me}} unmarked => I’m sorry.
+|J'ai oublié notre rendez-vous => {act:tell prop:{pred:act.forget who:me what:event.appointment<us> tense:past}} unmarked => I forgot our appointment.
+|Excusez-moi, je me suis trompé => {act:call} {act:tell prop:{pred:act.be_mistaken who:me tense:past}} polite => Excuse me. I made a mistake.
+|Je ne l'ai pas fait exprès => {act:apologize} unmarked => I’m sorry.
+|Je me sens seul => {act:tell prop:{pred:feeling.lonely who:me}} unmarked => I am lonely.
+|Je suis fatiguée => {act:tell prop:{pred:feeling.tired who:me}} unmarked => I am tired.
+|J'ai mangé une pomme => {act:tell prop:{pred:act.eat who:me what:food.apple tense:past}} unmarked => I ate an apple.
+|J'ai déjà mangé => {act:tell prop:{pred:act.eat who:me tense:past}} unmarked => I ate.
+|Pas encore => {act:no} unmarked => No.
+|Pas maintenant => {act:decline} unmarked => No, thank you.
+|Peut-être demain => {act:decline} unmarked => No, thank you.
+|Une autre fois => {act:decline} unmarked => No, thank you.
+|Je dois y aller => {act:farewell} unmarked => Goodbye.
+|Je dois travailler demain => {act:tell prop:{pred:act.work who:me when:{concept:time.tomorrow} mode:must}} unmarked => I have to work tomorrow.
+|Je travaille à la boulangerie => {act:tell prop:{pred:act.work who:me where:place.bakery}} unmarked => I work at the bakery.
+|Je travaille demain à huit heures => {act:tell prop:{pred:act.work who:me when:{at:5299200}}} unmarked => I am working tomorrow at 8 a.m.
+|Je suis étudiant => {act:introduce who:me job:job.student} unmarked => My name is Anna Kim, I am a student.
+|Je suis boulangère => {act:introduce who:me job:job.baker} unmarked => My name is Anna Kim, I am a baker.
+|Je suis végétarien => {act:tell prop:{pred:quality.vegetarian who:me}} unmarked => I am vegetarian.
+restaurant|Je ne mange pas de viande => {act:tell prop:{pred:act.eat who:me what:food.meat not:true}} unmarked => I don’t eat any meat.
+restaurant|Vous avez quelque chose sans viande ? => {act:ask prop:{pred:act.have who:you what:?quelque chose how:[{concept:food.meat not:true}]}} polite => Do you have something without meat?
+restaurant|Vous avez un plat végétarien ? => {act:ask prop:{pred:act.have who:you what:food.dish how:[{concept:quality.vegetarian}]}} polite => Do you have a vegetarian dish?
+restaurant|Qu'est-ce que vous me conseillez ? => {act:ask prop:{pred:quality.good} seek:what} polite => What do you recommend?
+restaurant|Le plat du jour, s'il vous plaît => {act:order lines:[{what:food.dish_of_the_day qty:x1}]} polite => I’d like a dish of the day, please.
+restaurant|Je vais prendre le plat du jour => {act:order lines:[{what:food.dish_of_the_day qty:x1}]} unmarked => I’d like a dish of the day, please.
+restaurant|Pour moi, un steak-frites => {act:order lines:[{what:food.steak_and_chips qty:x1}]} unmarked => I’d like a steak and chips, please.
+restaurant|L'addition, s'il vous plaît => {act:ask_bill} polite => The bill, please.
+restaurant|C'était très bon => {act:compliment what:item.thing~here quality:quality.good} unmarked => It’s really good.
+restaurant|Je peux avoir du pain ? => {act:order lines:[{what:food.bread qty:x1some}]} unmarked => I’d like some bread, please.
+restaurant|Encore un peu de pain, s'il vous plaît => {act:order lines:[{what:food.bread qty:x1some}]} polite => I’d like some bread, please.
+restaurant|Ce n'est pas ce que j'ai commandé => {act:complain prop:{pred:quality.wrong who:item.thing~here}} unmarked => This is wrong.
+restaurant|La viande est trop cuite => {act:complain prop:{pred:quality.cooked who:food.meat amount:x2many}} unmarked => The meat is too cooked.
+restaurant|C'est froid => {act:complain prop:{pred:quality.cold who:item.thing~here}} unmarked => This is cold.
+restaurant|Vous pouvez le réchauffer ? => {act:request prop:{pred:act.heat who:you what:item.thing~here}} polite => Can you heat up this?
+restaurant|C'est complet ? => {act:ask prop:{pred:quality.full who:item.thing~here}} unmarked => Is this full?
+restaurant|Vous avez une table de libre ? => {act:order lines:[{what:item.table qty:x1number.person}]} polite => A table for one, please.
+restaurant|J'ai réservé => {act:tell prop:{pred:act.book who:me tense:past}} unmarked => I booked.
+restaurant|Je voudrais réserver une table pour ce soir => {act:tell prop:{pred:act.book who:me what:item.table when:{concept:time.tonight} mode:want}} polite => I would like to book a table this evening.
+cafe|Un café, s'il vous plaît => {act:order lines:[{what:drink.coffee qty:x1}]} polite => I’d like a coffee, please.
+cafe|Un café et un croissant => {act:order lines:[{what:drink.coffee qty:x1} {what:food.croissant qty:x1}]} unmarked => I’d like a coffee and a croissant, please.
+cafe|Un café, mais sans sucre => {act:order lines:[{what:drink.coffee qty:x1 mods:[{concept:food.sugar not:true}]}]} unmarked => I’d like a coffee without sugar, please.
+cafe|Un café sans sucre => {act:order lines:[{what:drink.coffee qty:x1 mods:[{concept:food.sugar not:true}]}]} unmarked => I’d like a coffee without sugar, please.
+cafe|C'est pour emporter => {act:order how:takeaway} unmarked => To take away.
+cafe|Sur place => {act:order how:here} unmarked => For here.
+cafe|En terrasse => {act:order how:here} unmarked => For here.
+cafe|Je peux avoir le wifi ? => {act:ask prop:{pred:act.have who:me what:topic.wifi mode:may}} unmarked => Can I have any wifi?
+bakery|Une baguette bien cuite => {act:order lines:[{what:food.baguette qty:x1 mods:[{concept:quality.cooked}]}]} unmarked => I’d like a cooked baguette, please.
+bakery|Une baguette pas trop cuite, s'il vous plaît => {act:order lines:[{what:food.baguette qty:x1 mods:[{concept:quality.cooked not:true}]}]} polite => I’d like a baguette, not too cooked, please.
+bakery|Ce sera tout, merci => {act:no} {act:thank} unmarked => No. Thank you very much.
+bakery|C'est tout => {act:no} unmarked => No.
+bakery|Avec ça, une tarte aux pommes => {act:order lines:[{what:food.apple_tart qty:x1}]} unmarked => I’d like an apple tart, please.
+bakery|Vous n'avez plus de croissants ? => {act:ask prop:{pred:act.have who:you what:food.croissant not:true}} polite => Don’t you have any croissants?
+bakery|Elle est fraîche ? => {act:ask prop:{pred:quality.fresh who:item.thing~here}} unmarked => Is this fresh?
+bakery|C'est du jour ? => {act:ask prop:{pred:quality.fresh who:item.thing~here}} unmarked => Is this fresh?
+bakery|Tenez => {act:give what:item.thing~here} unmarked => Here, this is for you.
+bakery|Gardez la monnaie => {act:give what:topic.tip} unmarked => Here, a tip for you.
+bakery|Il me manque dix centimes => {act:tell prop:{pred:act.need who:me money:10}} unmarked => I’m €0.10 short.
+bakery|Vous m'avez rendu trop de monnaie => {act:tell prop:{pred:act.give_back who:you what:item.change tense:past to:me}} polite => You gave back some change to me.
+market|Trois tomates et un kilo de pommes => {act:order lines:[{what:food.tomato qty:x3} {what:food.apple qty:x1number.kg}]} unmarked => I’d like three tomatoes and a kilo of apples, please.
+market|Un demi-kilo de fraises => {act:order lines:[{what:food.strawberry qty:x0.5number.kg}]} unmarked => I’d like half a kilo of strawberries, please.
+market|C'est combien le kilo ? => {act:ask_price} unmarked => How much is it?
+market|Je peux goûter ? => {act:ask prop:{pred:act.taste who:me mode:may}} unmarked => Can I taste?
+market|C'est trop cher pour moi => {act:complain prop:{pred:quality.expensive who:item.thing~here amount:x2many to:me}} unmarked => This is too expensive.
+market|Dix euros les trois ? => {act:haggle offer:1000} unmarked => €10.00, is that all right?
+market|Vous me les faites à dix euros ? => {act:haggle offer:1000 what:item.thing~here} polite => €10.00, is that all right?
+market|Je vous en donne dix euros => {act:haggle offer:1000} polite => €10.00, is that all right?
+agency|Je cherche un studio pas cher => {act:rent what:place.studio} unmarked => I’d like to rent a one-room flat.
+agency|Je cherche une chambre près de la gare => {act:rent what:place.room} unmarked => I’d like to rent a room.
+agency|C'est combien par mois ? => {act:ask_price} unmarked => How much is it?
+agency|On peut le visiter ? => {act:ask prop:{pred:act.visit_place who:us what:item.thing~here mode:may}} unmarked => Can we visit this?
+agency|Je vais réfléchir => {act:tell prop:{pred:act.think_over who:me tense:future}} unmarked => I will think it over.
+agency|C'est trop cher => {act:complain prop:{pred:quality.expensive who:item.thing~here amount:x2many}} unmarked => This is too expensive.
+agency|Il y a une salle de bain ? => {act:ask prop:{pred:act.exist what:place.bathroom}} unmarked => Is there a bathroom?
+agency|Je le prends, merci => {act:rent} {act:thank} unmarked => I’ll take it. Thank you very much.
+agency|D'accord, je signe => {act:accept} {act:tell prop:{pred:act.sign who:me}} unmarked => All right. I sign.
+police|Je voudrais signaler un vol => {act:report prop:{pred:event.theft}} polite => There is a theft.
+police|On a volé mon vélo => {act:report prop:{pred:act.steal what:item.bicycle<me> tense:past to:me}} unmarked => Someone stole my bicycle from me.
+police|J'ai trouvé un portefeuille => {act:tell prop:{pred:act.find who:me what:item.wallet tense:past}} unmarked => I found a wallet.
+police|Mon fils a disparu => {act:tell prop:{pred:act.disappear who:family.son<me> tense:past}} unmarked => My son disappeared.
+hospital|Je me suis tordu la cheville => {act:tell prop:{pred:body.pain who:me what:body.ankle}} unmarked => My ankle hurts.
+hospital|Je me suis coupé => {act:tell prop:{pred:body.pain who:me}} unmarked => I have pain.
+hospital|J'ai de la fièvre depuis hier => {act:tell prop:{pred:body.fever who:me when:{from:5131800}}} unmarked => I have a fever for one day.
+hospital|J'ai vomi => {act:tell prop:{pred:act.vomit who:me tense:past}} unmarked => I vomited.
+hospital|J'ai besoin d'un médecin => {act:tell prop:{pred:act.need who:me what:job.doctor}} unmarked => I need a doctor.
+hospital|C'est grave ? => {act:ask prop:{pred:quality.serious who:item.thing~here}} unmarked => Is this serious?
+|Comment va votre fils ? => {act:ask prop:{pred:feeling.fine who:family.son<you>} seek:how} polite => How is your son?
+|Comment va votre mère ? => {act:ask prop:{pred:feeling.fine who:family.mother<you>} seek:how} polite => How is your mother?
+|Elle va mieux ? => {act:ask prop:{pred:feeling.fine who:?elle} seek:how} unmarked => Is she better?
+|Il est où, Karim ? => {act:ask prop:{pred:act.be who:p:2} seek:where} unmarked => Where is Mr Haddad?
+|Tu connais Karim ? => {act:ask prop:{pred:act.know_person who:you what:p:2}} casual => Do you know Karim?
+|Karim est gentil => {act:tell prop:{pred:quality.kind who:p:2}} unmarked => Mr Haddad is kind.
+|Tu as entendu la nouvelle ? => {act:ask prop:{pred:event.news} seek:what} casual => Any news?
+|Quoi de neuf ? => {act:ask prop:{pred:feeling.fine who:you} seek:how} unmarked => How are you?
+|Raconte-moi => {act:request prop:{pred:act.tell who:you to:me}} casual => Tell me, please.
+|C'est vrai ? => {act:ask prop:{pred:quality.true who:item.thing~here}} unmarked => Really?
+|Vraiment ? => {act:ask prop:{pred:quality.true who:item.thing~here}} unmarked => Really?
+|Ah bon ? => {act:ask prop:{pred:quality.true who:item.thing~here}} unmarked => Really?
+|Je vois => {act:yes} unmarked => Yes.
+|Je t'invite => {act:invite prop:{pred:act.come who:you}} casual => Do you want to come?
+|C'est moi qui paie => {act:promise prop:{pred:act.pay who:me}} unmarked => I promise, I will pay.
+|C'est pour moi => {act:tell prop:{pred:act.be who:item.thing~here to:me}} unmarked => This is me.
+|On y va ensemble ? => {act:invite prop:{pred:act.go who:us}} unmarked => Shall we go?
+|Je t'accompagne => {act:tell prop:{pred:act.accompany who:me to:you}} casual => I go with you.
+|Je peux t'aider ? => {act:offer prop:{pred:act.help who:me to:you mode:can}} casual => Do you want a hand?
+|Tu as besoin d'aide ? => {act:ask prop:{pred:act.need who:you what:topic.help}} casual => Do you need help?
+|Laisse-moi t'aider => {act:request prop:{pred:act.help who:you}} casual => Help, please.
+|Tu me manques => {act:tell prop:{pred:act.miss who:you to:me}} casual => I miss you.
+|Je pense à toi => {act:flirt} casual => You’re lovely when you smile.
+|Tu es jolie => {act:compliment what:you quality:quality.pretty} casual => You’re really pretty.
+|Tu as l'air fatigué => {act:tell prop:{pred:feeling.tired who:you}} casual => You are tired.
+|Tu as l'air triste => {act:tell prop:{pred:feeling.sad who:you}} casual => You are sad.
+|Qu'est-ce qui ne va pas ? => {act:ask prop:{pred:act.happen to:you} seek:what} unmarked => What’s the matter?
+|Je suis là pour toi => {act:comfort} casual => It’s going to be all right, I’m here.
+|Je reviens demain => {act:farewell until:{concept:time.tomorrow}} polite => See you tomorrow!
+|Je reviendrai => {act:farewell until:{concept:time.later}} unmarked => Goodbye.
+|À demain matin => {act:farewell until:{concept:time.tomorrow}} unmarked => See you tomorrow!
+|Bon week-end => {act:farewell} unmarked => Goodbye.
+|Dors bien => {act:farewell} {act:wish what:time.night} unmarked => Goodbye. Good night!
+|Fais de beaux rêves => {act:farewell} {act:wish what:time.night} unmarked => Goodbye. Good night!
+|Mets tes chaussures => {act:request prop:{pred:act.put who:you what:item.shoe<you>}} casual => Put your shoe, please.
+|Mange ta soupe => {act:request prop:{pred:act.eat who:you what:food.soup<you>}} casual => Eat your soup, please.
+|Il est l'heure de dormir => {act:request prop:{pred:act.sleep who:you}} unmarked => Can you sleep?
+|Lave-toi les mains => {act:request prop:{pred:act.wash who:you what:body.hand}} casual => Wash your hands, please.
+|On va être en retard => {act:tell prop:{pred:time.late who:us tense:future}} unmarked => We will be late.
+|Donne-moi la main => {act:request prop:{pred:act.give who:you what:body.hand to:me}} casual => Give me your hand, please.
+|C'est bien, mon grand => {act:compliment what:item.thing~here quality:quality.good} casual => It’s really good.
+|Où sont mes clés ? => {act:ask prop:{pred:act.be who:item.key<me>} seek:where} unmarked => Where is my key?
+|J'ai perdu mes clés => {act:tell prop:{pred:act.lose who:me what:item.key<me> tense:past}} unmarked => I lost my key.
+|La chaudière est en panne => {act:complain prop:{pred:quality.broken who:item.boiler}} unmarked => The boiler is broken.
+|Il y a une fuite => {act:report prop:{pred:act.exist what:event.leak}} unmarked => There is a leak.
+|Il n'y a pas d'eau chaude => {act:tell prop:{pred:act.exist what:drink.water not:true how:[{concept:quality.hot}]}} unmarked => There isn’t any hot water.
+|Vous faites trop de bruit => {act:complain prop:{pred:act.make_noise who:you}} polite => You’re making too much noise.
+|Vous pouvez baisser la musique ? => {act:request prop:{pred:act.turn_down who:you what:topic.music}} polite => Can you turn down the music?
+|Je suis votre nouveau voisin => {act:tell prop:{pred:act.be who:me what:person.neighbour<you>}} polite => I am your neighbour.
+|J'habite au deuxième étage => {act:tell prop:{pred:act.live who:me where:place.floor amount:x2}} unmarked => I live on floor 2.
+|J'habite au-dessus => {act:tell prop:{pred:act.live who:me where:place.up}} unmarked => I live upstairs.
+|Vous voulez entrer ? => {act:ask prop:{pred:act.enter who:you mode:want}} polite => Do you want to come in?
+|Entrez, je vous en prie => {act:invite prop:{pred:act.enter who:you}} {act:yes} polite => Come in, please. Yes.
+|C'est qui ? => {act:ask prop:{pred:act.be who:person.person~there} seek:who} unmarked => Who is that person?
+|C'est moi => {act:tell prop:{pred:act.be who:item.thing~here what:me}} unmarked => It’s me.
+|Qui est là ? => {act:ask prop:{pred:act.be where:place.there} seek:who} unmarked => Who is it?
+|Il est quelle heure ? => {act:ask prop:{pred:time.hour} seek:when} unmarked => What time is it?
+|On est quel jour ? => {act:ask prop:{pred:time.day} seek:what} unmarked => What day is it?
+|Le bus passe à quelle heure ? => {act:ask prop:{pred:act.pass who:vehicle.bus} seek:when} unmarked => What time does the bus pass?
+|C'est où, l'arrêt de bus ? => {act:ask prop:{pred:act.be who:place.bus_stop} seek:where} unmarked => Where is the bus stop?
+|Quel bus va à la gare ? => {act:ask prop:{pred:act.go who:vehicle.bus where:place.station} seek:which} unmarked => Which one does the bus go to the station?
+|Un ticket, s'il vous plaît => {act:order lines:[{what:item.ticket qty:x1}]} polite => I’d like a ticket, please.
+|Je descends ici => {act:tell prop:{pred:act.go_down who:me where:place.here}} unmarked => I go down here.
+|Emmenez-moi à la gare => {act:request prop:{pred:act.take_along who:you to:me where:place.station}} polite => Can you take me to the station?
+|Tenez, c'est pour vous => {act:give what:item.thing~here} polite => Here, this is for you.
+|yes => {act:yes} unmarked => Yes.
+|no => {act:no} unmarked => No.
+|hello => {act:greet} unmarked => Hello.
+|un café please => {act:order lines:[{what:drink.coffee qty:x1}]} polite => I’d like a coffee, please.

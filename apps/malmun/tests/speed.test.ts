@@ -1,0 +1,3 @@
+import { expect, it } from 'vitest'; import { cpuUsage } from 'node:process'; import { Sim } from '../src/core'; import { modules } from '../src/modules';
+const cpu = (f: () => void) => { const a = cpuUsage(); f(); return cpuUsage(a).user / 1000; };
+it('starts a city and steps it quickly (processor time, so a busy machine does not matter)', () => { let s!: Sim; const start = cpu(() => { s = new Sim('yunpo', 'one', modules); }), live = cpu(() => { for (let i = 0; i < 1000; i++) s.step(); }) / 1000; console.log(`start ${start.toFixed(0)} ms, step ${live.toFixed(2)} ms`); expect(start).toBeLessThan(4000); expect(live).toBeLessThan(8); });

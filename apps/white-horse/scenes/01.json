@@ -1,0 +1,36 @@
+{
+ "page": 1,
+ "cells": [
+  {
+   "ground": "dark",
+   "land": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "port": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "animals": [
+    {
+     "who": "mare",
+     "kind": "horse",
+     "color": "white",
+     "height": 100,
+     "facing": "left"
+    }
+   ],
+   "people": [],
+   "text": [
+    {
+     "say": "馬",
+     "of": "mare"
+    }
+   ]
+  }
+ ]
+}

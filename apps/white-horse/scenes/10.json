@@ -1,0 +1,174 @@
+{
+ "page": 10,
+ "cells": [
+  {
+   "ground": "dark",
+   "land": [
+    0.5,
+    0,
+    0.5,
+    0.5
+   ],
+   "port": [
+    0,
+    0,
+    1,
+    0.22
+   ],
+   "animals": [],
+   "people": [
+    {
+     "who": "buyer",
+     "halter": "empty"
+    }
+   ],
+   "text": [
+    {
+     "say": "求馬。",
+     "by": "buyer"
+    }
+   ]
+  },
+  {
+   "ground": "pale",
+   "land": [
+    0,
+    0,
+    0.5,
+    0.5
+   ],
+   "port": [
+    0,
+    0.22,
+    1,
+    0.26
+   ],
+   "animals": [
+    {
+     "who": "stallion",
+     "kind": "horse",
+     "color": "black",
+     "height": 104,
+     "facing": "left"
+    }
+   ],
+   "people": [
+    {
+     "who": "buyer",
+     "halter": "empty",
+     "takes": true
+    },
+    {
+     "who": "groom",
+     "leads": true
+    }
+   ],
+   "text": [
+    {
+     "say": "可乎？",
+     "by": "groom",
+     "of": "stallion"
+    },
+    {
+     "say": "可。",
+     "by": "buyer",
+     "of": "stallion"
+    }
+   ]
+  },
+  {
+   "ground": "dark",
+   "land": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "port": [
+    0,
+    0.48,
+    1,
+    0.26
+   ],
+   "animals": [
+    {
+     "who": "mare",
+     "kind": "horse",
+     "color": "white",
+     "height": 100,
+     "facing": "left"
+    }
+   ],
+   "people": [
+    {
+     "who": "buyer",
+     "halter": "empty",
+     "takes": true
+    },
+    {
+     "who": "groom",
+     "leads": true
+    }
+   ],
+   "text": [
+    {
+     "say": "可乎？",
+     "by": "groom",
+     "of": "mare"
+    },
+    {
+     "say": "可。",
+     "by": "buyer",
+     "of": "mare"
+    }
+   ]
+  },
+  {
+   "ground": "pale",
+   "land": [
+    0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "port": [
+    0,
+    0.74,
+    1,
+    0.26
+   ],
+   "animals": [
+    {
+     "who": "bitch",
+     "kind": "dog",
+     "color": "black",
+     "height": 36,
+     "facing": "left"
+    }
+   ],
+   "people": [
+    {
+     "who": "buyer",
+     "halter": "empty",
+     "takes": false
+    },
+    {
+     "who": "groom",
+     "leads": true
+    }
+   ],
+   "text": [
+    {
+     "say": "可乎？",
+     "by": "groom",
+     "of": "bitch"
+    },
+    {
+     "say": "不可。",
+     "by": "buyer",
+     "of": "bitch"
+    }
+   ]
+  }
+ ]
+}

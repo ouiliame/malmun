@@ -1,0 +1,31 @@
+import type { Module } from './core';
+import engine from './engine/index';
+import gazetteer from './places/gazetteer/index';
+import streets from './world/streets/index';
+import interiors from './places/interiors/index';
+import move from './move/index';
+import body from './life/body/index';
+import mind from './people/mind/index';
+import society from './people/society/index';
+import ko from './lang/ko/index';
+import fr from './lang/fr/index';
+import talk from './lang/talk/index';
+import work from './life/work/index';
+import family from './life/family/index';
+import errands from './life/errands/index';
+import bodies from './people/bodies/index';
+import look from './look/index';
+// The childhood. Each does nothing in a life that began at the station.
+import kid from './kid/index';
+import self from './kid/self/index';
+import hearing from './kid/hearing/index';
+import home from './kid/family/index';
+import school from './kid/school/index';
+import town from './kid/town/index';
+import touch from './kid/touch/index';
+import needs from './kid/needs/index';
+import pets from './kid/pets/index';
+import days from './kid/days/index';
+import brain from './brain/index';
+/** Every simulation module. Each owner edits only their own folder; this list is complete. */
+export const modules: Module[] = [engine, gazetteer, streets, interiors, move, body, mind, society, ko, fr, talk, work, family, errands, bodies, look, kid, self, hearing, home, school, town, touch, needs, pets, days, brain];

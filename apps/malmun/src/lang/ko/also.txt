@@ -1,0 +1,297 @@
+#n
+food.rice_raw 쌀|rice, uncooked|kg
+food.spring_onion 대파|green onion|bunch
+food.clams 바지락|clams|kg
+food.onion_soup 양파수프|onion soup|bowl
+food.omelette 오믈렛|omelette|plate
+food.leek 리크|leek|piece
+food.cooked_ramyeon 끓인 라면|cooked instant noodles|bowl
+food.egg_rice 계란밥|rice with egg|bowl
+food.squid_stir_fry 오징어볶음|stir-fried squid|portion
+food.clam_soup 조개탕|clam soup|bowl
+food.grilled_mackerel 고등어구이|grilled mackerel|portion
+food.potato_gratin 감자 그라탱|potato gratin|portion
+food.tomato_pasta 토마토 파스타|tomato pasta|portion
+food.crepe 크레이프|crêpe|piece
+food.roast_chicken 통닭|roast chicken|animal
+food.fishcake 어묵|fish cake|piece
+food.fish_bread 붕어빵|fish-shaped bun with red bean|piece
+food.clementine 귤|tangerine|piece
+food.salt_bread 소금빵|salt bread roll|piece
+food.cold_raw_fish_soup 물회|cold raw fish soup|bowl
+food.green_onion_pancake 파전|green onion pancake|piece
+food.steak 스테이크|steak|portion
+food.cup_noodles 컵라면|cup noodles|piece
+food.tteokbokki 떡볶이|spicy rice cakes|portion
+food.dish 요리|dish|plate
+food.sweet 간식|snack, something sweet|piece
+food.oysters 굴|oysters|kg
+drink.makgeolli 막걸리|makgeolli|bottle
+drink.herbal_tea 허브차|herbal tea|cup
+drink.red_wine 레드 와인|red wine|cup
+drink.fresh_orange_juice 생오렌지주스|fresh orange juice|cup
+drink.coffee_with_milk 카페라떼|coffee with milk|cup
+item.pain_patch 파스|pain relief patch|pack
+item.flu_medicine 독감약|flu medicine|pack
+item.hangover_drink 숙취해소제|hangover drink|bottle
+item.medical_bill 진료비 영수증|medical bill|sheet
+item.home_proof 거주 증명서|proof of address|sheet
+item.travel_card 교통카드|transit card|sheet
+item.bank_card 체크카드|bank card|sheet
+item.id_photo 증명사진|ID photo|sheet
+item.certificate 증명서|certificate|sheet
+item.papers 서류|papers|sheet
+item.proof 증명서|proof|sheet
+item.boiler 보일러|boiler|vehicle
+item.heating 난방|heating
+item.radiator 라디에이터|radiator|vehicle
+item.t_shirt 티셔츠|T-shirt|garment
+item.novel 소설책|novel|book
+item.exercise_book 공책|exercise book|book
+item.laundry_token 세탁 코인|laundry token
+item.cough_syrup 기침약|cough syrup|bottle
+item.paracetamol 해열진통제|paracetamol|pack
+item.quilt 솜이불|quilt|garment
+item.saucepan 냄비|saucepan
+item.dishes 설거지|dishes
+item.laundry 빨래|laundry
+item.rubbish 쓰레기|rubbish
+item.bin 쓰레기통|bin
+item.dish 그릇|dish
+item.furniture 가구|furniture
+item.room 방|room|room
+item.other 다른 거|another one
+item.any 아무거나|any
+body.nausea 메스꺼움|nausea
+body.medicine 약|medicine|pill
+body.throat 목|throat
+body.hangover 숙취|hangover
+body.illness 병|illness
+body.body_aches 몸살,몸살 기운|body aches
+body.muscle 근육|muscle
+body.heatstroke 더위|heatstroke
+body.sprain 염좌|sprain
+body.pain 통증|pain
+body.ache 통증|ache
+body.belly 배|belly
+body.temperature 체온|temperature
+body.migraine 편두통|migraine
+body.sore_throat 목감기|sore throat
+body.indigestion 소화불량|indigestion
+body.stomach_ache 복통|stomach ache
+body.dizziness 현기증|dizziness
+job.server 종업원|waiter
+job.office_worker 회사원|office worker
+job.office_clerk 사무직원|office clerk
+job.pensioner 은퇴한 사람|pensioner
+job.police 경찰|police
+job.station_master 역장님|station master
+job.section_head 과장님|section head
+job.station_staff 역무원|station staff
+job.station_attendant 역무원|station attendant
+job.ticket_clerk 매표원|ticket clerk
+job.porter 짐꾼|porter
+job.kitchen_hand 주방 보조|kitchen hand
+job.courier 택배 기사|courier
+job.gardener 정원사|gardener
+job.mayor 시장님|mayor
+job.tutor 과외 선생님|tutor
+job.trader 상인|trader
+job.market_trader 시장 상인|market trader
+job.florist 꽃집 주인|florist
+job.bookseller 서점 직원|bookseller
+job.bank_clerk 은행원|bank clerk
+job.postal_worker 우체국 직원|postal worker
+job.factory_worker 공장 직원|factory worker
+job.docker 부두 일꾼|docker
+job.dock_worker 부두 일꾼|dock worker
+job.librarian 사서|librarian
+job.attendant 관리인|attendant
+job.launderer 세탁소 주인|launderer
+job.principal 교장 선생님|headteacher
+job.headteacher 교장 선생님|headteacher
+job.lighthouse_keeper 등대지기|lighthouse keeper
+job.butcher 정육점 주인|butcher
+job.greengrocer 채소 가게 주인|greengrocer
+job.grocer 슈퍼 주인|grocer
+job.school_cook 급식 조리사|school cook
+job.shop_clerk 가게 점원|shop assistant
+job.bartender 바텐더|bartender
+job.restaurateur 식당 주인|restaurant owner
+job.estate_agent 부동산 중개인|housing agent
+job.bath_keeper 목욕탕 주인|bathhouse keeper
+job.childminder 아이 돌보미|childminder
+job.receptionist 접수원|receptionist
+job.civil_servant 공무원|civil servant
+job.curator 학예사|curator
+job.trainer 헬스 트레이너|trainer
+job.projectionist 영사 기사|projectionist
+job.caretaker 관리인|caretaker
+job.hotelier 호텔 주인|hotel owner
+job.winegrower 포도 농부|winegrower
+job.taxi_driver 택시 기사|taxi driver
+job.student 학생|student
+job.work 일|work
+job.holidays 휴가|holiday
+family.parent 부모님|parent
+family.grandparent 할머니 할아버지|grandparents
+family.child 아이|child
+family.baby 아기|baby
+family.partner 애인|partner
+family.spouse 배우자|spouse
+person.girl 여자아이|girl
+person.people 사람들|people
+event.noise 소음|noise
+event.found 주운 물건|something found
+event.lost 잃어버린 물건|something lost
+event.holiday 명절|holiday
+event.news 소식|news
+event.anniversary 기념일|anniversary
+event.birth 출산|birth
+event.trip 여행|trip
+event.appointment 약속|appointment
+event.unpaid_rent 밀린 월세|unpaid rent
+event.unpaid_bill 밀린 요금|unpaid bill
+event.breakdown 고장|breakdown
+event.new_year 새해|New Year
+place.quarter 동네|quarter
+place.neighbourhood 동네|neighbourhood
+place.studio 원룸|studio flat|room
+place.bedroom 침실|bedroom|room
+place.forest 숲|forest
+place.courtyard 마당|courtyard
+place.building 건물|building
+place.downtown 시내|town centre
+place.over_there 저기|over there
+place.everywhere 여기저기|everywhere
+place.opposite 맞은편|opposite
+place.up 위|up
+place.down 아래|down
+place.floor 층|floor
+place.flat 아파트|flat
+place.convenience_store 편의점|convenience store
+place.housing_agency 부동산|housing agency
+topic.cats 고양이|cats|animal
+topic.dogs 강아지,개|dogs|animal
+topic.sea 바다|the sea
+topic.cars 자동차|cars
+topic.rugby 럭비|rugby
+topic.wine 와인|wine
+topic.tip 팁|tip
+topic.bird 새|bird|animal
+time.year 해|year
+time.birthday 생일|birthday
+time.holiday 휴일|holiday
+number.glass 잔|glass
+number.jar 병|jar
+#v
+act.rent 빌리다|rent
+act.carry 들어 주다|carry
+act.tell 말해 주다|tell|h
+act.say_tu 말을 놓다|speak casually|x
+act.deposit 입금하다|deposit
+act.withdraw 돈을 찾다|withdraw money|x
+act.guide 안내하다|guide
+act.break 깨뜨리다|break
+act.marry 결혼하다|marry|and
+act.garden 텃밭을 가꾸다|garden|x
+act.stroll 산책하다|stroll|x
+act.drive_badly 운전을 험하게 하다|drive badly|x
+act.take 가져가다|take
+act.sign 서명하다|sign
+act.cycle 자전거를 타다|cycle|x
+act.retire 은퇴하다|retire|x
+act.inherit 물려받다|inherit
+act.come_from 오다|come from
+act.hurt 다치다|hurt
+act.own 가지고 있다|own
+act.register 등록하다|register
+act.fare_dodge 무임승차하다|ride without paying|x
+act.ride_without_ticket 무임승차하다|ride without a ticket|x
+act.speeding 과속하다|speed|x
+act.tip 팁을 주다|tip|h
+act.bring_home 집에 가져오다|bring home
+act.accompany 같이 가 주다|go along with|and
+act.treat 한턱내다|treat|x
+act.live_together 같이 살다|live together|x
+act.adopt 입양하다|adopt
+act.laundry 빨래하다|do the laundry|x
+act.launder 빨래하다|do the laundry|x
+act.lunch 점심을 먹다|have lunch|x
+act.breakfast 아침을 먹다|have breakfast|x
+act.supper 저녁을 먹다|have supper|x
+act.snack 간식을 먹다|have a snack|x
+act.homework 숙제하다|do homework|x
+act.pray 기도하다|pray|x
+act.separate 별거하다|separate|x
+act.leave_town 이 도시를 떠나다|leave town|x
+act.rescue 구해 주다|rescue
+act.pay_fine 벌금을 내다|pay a fine|x
+act.bother 귀찮게 하다|bother
+act.be_at 있다|be|x
+act.misunderstand 오해하다|misunderstand
+act.interrupt 말을 끊다|interrupt|x
+act.sneeze 재채기하다|sneeze|x
+act.lift 들다|lift
+act.decline 거절하다|decline
+act.reward 사례하다|reward|h
+act.keep_safe 잘 보관하다|keep safe
+act.fix 고치다|fix
+act.prank 장난치다|play a prank|x
+act.betray 배신하다|betray
+act.neglect 소홀히 하다|neglect
+act.care 돌보다|care for
+act.follow 따라가다|follow
+act.haggle 값을 깎다|haggle|x
+act.share 나누다|share
+act.sweep 쓸다|sweep
+act.take_to_school 학교에 데려다주다|take to school
+act.fetch_from_school 학교에 데리러 가다|fetch from school
+act.host 손님을 초대하다|have guests|x
+act.meet_friend 친구를 만나다|meet a friend|x
+act.watch 보다|watch
+act.look 보다|look at
+act.watch_film 영화를 보다|watch a film|x
+act.watch_tv 텔레비전을 보다|watch television|x
+act.haircut 머리를 자르다|have a haircut|x
+act.see_doctor 병원에 가다|see a doctor|x
+act.expect_child 아기를 가지다|expect a baby|x
+act.finish_school 학교를 졸업하다|finish school|x
+act.take_over 이어받다|take over
+act.start_work 일을 시작하다|start work|x
+act.promote 승진시키다|promote
+act.joyride 차를 몰래 몰다|joyride|x
+act.function 작동하다|work|x
+act.hire 뽑다|hire
+act.fee 수수료를 내다|pay a fee|x
+act.steal_car 차를 훔치다|steal a car|x
+act.be_called 불리다|be called|x
+body.sneeze 재채기하다|sneeze|x
+body.cold 감기에 걸리다|have a cold|x
+#a
+quality.wrong 틀리다|wrong
+quality.fine 괜찮다|fine
+quality.broken 고장 나다|broken
+quality.available 가능하다|available
+quality.right 맞다|right
+quality.awful 끔찍하다|awful
+quality.terrible 끔찍하다|terrible
+quality.raw 덜 익다|raw
+quality.mean 못되다|mean
+quality.stupid 멍청하다|stupid
+quality.silly 바보 같다|silly
+quality.late 늦다|late
+quality.nice_to_meet 반갑다|pleased to meet you
+feeling.lucky 운이 좋다|lucky
+feeling.well 건강하다|well
+feeling.sorry 미안하다|sorry
+feeling.ill 아프다|ill
+feeling.better 낫다|better
+feeling.nauseous 속이 안 좋다|nauseous
+feeling.feverish 열이 나다|feverish
+feeling.good 기분이 좋다|in a good mood
+feeling.okay 괜찮다|all right
+feeling.brave 용감하다|brave
+feeling.like 좋아하다|fond
+weather.cold 날이 춥다|cold
+weather.hot 날이 덥다|hot

@@ -1,0 +1,24 @@
+[
+ {
+  "shot": "test-waking",
+  "in": 0,
+  "out": 5.5,
+  "tail": 0.4
+ },
+ {
+  "shot": "test-run",
+  "in": 0.2,
+  "out": 5,
+  "lead": 0.3
+ },
+ {
+  "shot": "test-ages",
+  "in": 0,
+  "out": 10,
+  "over": 6
+ },
+ {
+  "shot": "not-made-yet",
+  "out": 1.5
+ }
+]

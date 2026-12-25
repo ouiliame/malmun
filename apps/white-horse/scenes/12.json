@@ -1,0 +1,36 @@
+{
+ "page": 12,
+ "cells": [
+  {
+   "ground": "dark",
+   "land": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "port": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "animals": [
+    {
+     "who": "mare",
+     "kind": "horse",
+     "color": "white",
+     "height": 100,
+     "facing": "left"
+    }
+   ],
+   "people": [],
+   "text": [
+    {
+     "say": "白馬非馬，可乎？",
+     "asks": "reader"
+    }
+   ]
+  }
+ ]
+}
